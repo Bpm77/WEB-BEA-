@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bea · Aprender a mirar, aprender a crear</title>
+  <meta name="description" content="Bea crea, enseña y acompaña a través del arte, la imagen, el juego y la comunicación.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400;1,9..40,700&family=Archivo+Narrow:wght@700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- INICIO -->
+  <header class="hero" id="inicio">
+    <div class="hero__inner">
+      <h1 class="hero__title">Aprender a mirar, aprender a crear</h1>
+      <p class="hero__mode"><span>Escoge tu modo de juego:</span></p>
+      <nav class="hero__buttons" aria-label="Modo de juego">
+        <a class="pill" href="#nueva-partida">Nueva partida</a>
+        <a class="pill" href="#que-hago">Continuar</a>
+        <a class="pill" href="#trabaja-conmigo">Trabaja conmigo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- NUEVA PARTIDA -->
+    <section class="about" id="nueva-partida">
+      <div class="about__text">
+        <h2 class="about__label">Nueva Partida:</h2>
+        <p>Encantada, soy <strong>Bea</strong>,</p>
+        <p>Las presentaciones siempre me han parecido muy <span class="underline">curiosas</span> porque parece que cuando empezamos a contar nuestra historia a alguien tenemos que empezar por el trabajo, ¿y la de cosas que nos perdemos de las historias por colocarlo todo en <span class="inverse">blanco</span> o <strong>negro</strong>?</p>
+        <p>¿Y si nos preguntáramos qué es lo que más nos gusta o nos apasiona?</p>
+        <p><strong>Empiezo.</strong></p>
+        <p>Soy una friki de las <span class="circle">mezclas</span>, las historias y sus <span class="circle">matices</span>, me encanta investigar a través mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>, las identidades y las historias que hay detrás de esas palabras.</p>
+        <p class="gap">Nací en el 1993, he crecido entre lo analógico y digital,</p>
+        <p>supongo que por eso me encanta la dualidad:</p>
+        <ul class="duality">
+          <li><span class="underline">Entre crear y acompañar,</span></li>
+          <li><span class="underline">Dentro de aprender y enseñar,</span></li>
+          <li><span class="underline">A través del arte, la comunicación, los juegos, las emociones, la tecnología…</span></li>
+          <li>…en el fondo, todo va de aprender a mirar y aprender a crear.</li>
+        </ul>
+        <p class="gap">y el resto de mi historia te lo dejo <a class="link-red" href="#sobre-mi">por aquí →</a></p>
+        <p class="gap"><strong>Encantada de que estés aquí. Bienvenida a la partida.</strong></p>
+      </div>
+      <figure class="about__photo">
+        <img src="img/bea.jpg" alt="Retrato de Bea con los brazos cruzados" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ¿QUÉ HAGO? -->
+    <section class="what" id="que-hago">
+      <div class="what__text">
+        <h2 class="what__title">¿Qué&nbsp; hago?</h2>
+
+        <div class="accordion">
+          <details open>
+            <summary>Crear</summary>
+            <div class="accordion__body">
+              <p><em>Cada proyecto tiene su propio universo de imágenes. Mi trabajo es encontrarlo. Mis imágenes empiezan en papel y acaban en una pantalla. Cine, fotografía, animación, vídeo experimental… cualquier medio audiovisual sirve para encontrar las palabras de quién tiene algo de verdad que contar.</em></p>
+              <p><em>Para personas o proyectos.</em></p>
+              <p><a href="#proyectos"><em>Ver proyectos →</em></a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Enseñar</summary>
+            <div class="accordion__body">
+              <p>Aprender ha sido mi pócima mágica para ir cambiando mi historia. Me encanta el intercambio que se produce al enseñar y lo que se genera en un espacio donde se puede crear con paciencia.</p>
+              <p>Hago <em>Talleres presenciales en mi estudio, y donde me propongan, estoy creando un canal de tv gratuito aquí.</em></p>
+              <p><em>Para quien ha tenido pocos espacios donde aprender con mimo.</em></p>
+              <p><a href="#aprender"><em>Aprender →</em></a></p>
+            </div>
+          </details>
+          <details>
+            <summary>Acompañar</summary>
+            <div class="accordion__body">
+              <p><em>Antes de encender la cámara y ponerme a crear, escucho: qué quieres contar, a quién y por qué tú. Después buscamos juntas el universo visual de tu proyecto.</em></p>
+              <p><em>Retratos, sesiones creativas y acompañamiento de proyectos para personas, marcas y organizaciones.</em></p>
+              <p><a href="#trabaja-conmigo"><em>Trabaja conmigo →</em></a></p>
+            </div>
+          </details>
+        </div>
+
+        <a class="pill pill--outline" href="#trabaja-conmigo" id="trabaja-conmigo">Trabaja conmigo</a>
+      </div>
+      <figure class="what__photo">
+        <img src="img/estudio.jpg" alt="Bea pintando en su estudio" loading="lazy">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Bea · Aprender a mirar, aprender a crear</p>
+  </footer>
+
+  <script>
+    // Solo un acordeón abierto a la vez, como en la web actual
+    document.querySelectorAll('.accordion details').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        document.querySelectorAll('.accordion details').forEach(function (o) {
+          if (o !== d) o.open = false;
+        });
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
