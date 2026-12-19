@@ -4,253 +4,226 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bea · Aprender a mirar, aprender a crear</title>
-  <meta name="description" content="Bea crea, enseña y acompaña a través de la imagen, el juego y la comunicación. Y emite Beavisión, su canal de tele para aprender a mirar.">
+  <meta name="description" content="Bea: artista, creadora audiovisual y profe. Portfolio, Beavisión, talleres y Antonia Estudio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Space+Mono:ital,wght@0,700;1,700&family=Silkscreen&family=VT323&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen:wght@400;700&family=Abril+Fatface&family=Alfa+Slab+One&family=DM+Serif+Display:ital@0;1&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/escritorio.css">
 </head>
 <body>
 
-  <!-- MENÚ: barra de ventana -->
-  <header class="menubar">
-    <a class="menubar__logo" href="#inicio">bea<span>.</span></a>
-    <button class="menubar__toggle" aria-expanded="false" aria-controls="menu">Menú</button>
-    <nav id="menu" class="menubar__nav" aria-label="Principal">
-      <a href="#nueva-partida">Sobre mí</a>
-      <a href="#que-hago">Proyectos</a>
-      <a href="#beavision" class="menubar__tv"><span class="rec" aria-hidden="true"></span>Beavisión</a>
-      <a href="#trabaja-conmigo">Trabaja conmigo</a>
-      <a href="#club" class="menubar__club">Club</a>
-    </nav>
-  </header>
+<!-- Filtro SVG para bordes de papel recortado -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="papel">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
-  <!-- INICIO: la tele -->
-  <section class="hero" id="inicio">
-    <div class="tv">
-      <div class="tv__screen">
-        <img src="img/estudio.jpg" alt="" class="tv__img">
-        <div class="tv__overlay">
-          <span class="tv__ch">CH 01</span>
-          <span class="tv__live">● EN DIRECTO</span>
-          <h1 class="tv__title">Aprender a mirar,<br>aprender a crear</h1>
-          <p class="tv__blink">Escoge tu modo de juego</p>
-        </div>
-      </div>
-      <div class="tv__panel" aria-hidden="true">
-        <span class="tv__brand">beavisión</span>
-        <span class="tv__knob"></span><span class="tv__knob"></span>
-      </div>
-    </div>
+<!-- ============ PANTALLA PRESS START ============ -->
+<div class="start" id="start" role="dialog" aria-label="Pantalla de inicio">
+  <div class="start__card paper">
+    <p class="start__hi">hola, soy</p>
+    <h1 class="pixel-title">BEA</h1>
+    <p class="ransom" aria-label="Aprender a mirar, aprender a crear">
+      <span class="r r1">a</span><span class="r r2">p</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r5">n</span><span class="r r6">d</span><span class="r r1">e</span><span class="r r3">r</span>
+    </p>
+    <p class="start__duo"><span class="pix">a mirar</span> <span class="amp">&amp;</span> <span class="cut">a crear</span></p>
+    <button class="start__btn" id="startBtn">▶ Press start</button>
+    <p class="start__hint">o pulsa Enter</p>
+  </div>
+</div>
 
-    <nav class="modes" aria-label="Modo de juego">
-      <a class="btn btn--red" href="#nueva-partida">▶ Nueva partida</a>
-      <a class="btn btn--blue" href="#que-hago">▶ Continuar</a>
-      <a class="btn btn--yellow" href="#trabaja-conmigo">▶ Trabaja conmigo</a>
-    </nav>
-  </section>
+<!-- ============ ESCRITORIO ============ -->
+<div class="desktop" id="desktop">
 
-  <!-- marquesina -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>Crear ✦ Enseñar ✦ Acompañar ✦ Cine ✦ Fotografía ✦ Animación ✦ Vídeo experimental ✦ Talleres ✦ Beavisión ✦ </span>
-      <span>Crear ✦ Enseñar ✦ Acompañar ✦ Cine ✦ Fotografía ✦ Animación ✦ Vídeo experimental ✦ Talleres ✦ Beavisión ✦ </span>
-    </div>
+  <!-- paisaje de papel -->
+  <div class="scene" aria-hidden="true">
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+    <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
   </div>
 
-  <main>
-    <!-- NUEVA PARTIDA: ventana de bloc de notas + collage -->
-    <section class="about" id="nueva-partida">
-      <div class="window about__window">
-        <div class="window__bar">
-          <span>nueva_partida.txt</span>
-          <span class="window__btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+  <!-- ventana-cartel principal -->
+  <div class="hero paper">
+    <div class="hero__bar"><span class="dot"></span></div>
+    <p class="hero__pixel">aprender a mirar</p>
+    <p class="hero__cut">
+      <span class="word"><span class="r r4">a</span><span class="r r2">p</span><span class="r r5">r</span><span class="r r1">e</span><span class="r r6">n</span><span class="r r3">d</span><span class="r r2">e</span><span class="r r5">r</span></span>
+      <span class="word"><span class="r r6">a</span></span>
+      <span class="word"><span class="r r1">c</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r2">a</span><span class="r r5">r</span></span>
+    </p>
+  </div>
+
+  <!-- iconos -->
+  <nav class="icons" aria-label="Secciones">
+    <button class="icon" data-open="sobremi">
+      <span class="icon__img ic-txt"></span><span class="icon__label">sobremi.txt</span>
+    </button>
+    <button class="icon" data-open="portfolio">
+      <span class="icon__img ic-vhs"></span><span class="icon__label">Portfolio</span>
+    </button>
+    <button class="icon" data-open="beavision">
+      <span class="icon__img ic-tv"></span><span class="icon__label">beavision.exe</span>
+    </button>
+    <button class="icon" data-open="aprender">
+      <span class="icon__img ic-pencil"></span><span class="icon__label">Aprender</span>
+    </button>
+    <button class="icon" data-open="colabora">
+      <span class="icon__img ic-cart"></span><span class="icon__label">Colabora</span>
+    </button>
+    <button class="icon" data-open="antonia">
+      <span class="icon__img ic-house"></span><span class="icon__label">Antonia Estudio</span>
+    </button>
+    <button class="icon" data-open="club">
+      <span class="icon__img ic-mail"></span><span class="icon__label">club.exe</span>
+    </button>
+    <button class="icon" data-open="logros">
+      <span class="icon__img ic-trophy"></span><span class="icon__label">Logros</span>
+    </button>
+  </nav>
+
+  <!-- ============ VENTANAS ============ -->
+
+  <section class="win" id="w-sobremi" data-title="sobremi.txt" hidden>
+    <div class="win__body win__body--split">
+      <div>
+        <h2>Nueva partida:</h2>
+        <p>Encantada, soy <strong>Bea</strong>. Soy una friki de las <mark>mezclas</mark>, las historias y sus <mark>matices</mark>. Me encanta investigar a través de mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>.</p>
+        <p>Nací en el 1993, he crecido entre lo analógico y lo digital, supongo que por eso me encanta la dualidad: entre crear y acompañar, dentro de aprender y enseñar…</p>
+        <p><em>…en el fondo, todo va de aprender a mirar y aprender a crear.</em></p>
+        <a class="pbtn" href="#">Leer mi historia completa →</a>
+      </div>
+      <figure class="polaroid">
+        <img src="img/bea.jpg" alt="Retrato de Bea">
+        <figcaption>player 1</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="win win--wide" id="w-portfolio" data-title="Portfolio · videoteca" hidden>
+    <div class="win__body">
+      <p class="note">Cada proyecto es una cinta. Elige una para verla.</p>
+      <div class="shelf">
+        <a class="vhs v1" href="#"><span class="vhs__label">Nobody is perfect</span><span class="vhs__year">2017</span></a>
+        <a class="vhs v2" href="#"><span class="vhs__label">Amalgama</span><span class="vhs__year">2022</span></a>
+        <a class="vhs v3" href="#"><span class="vhs__label">Ecomedia</span><span class="vhs__year">—</span></a>
+        <a class="vhs v4" href="#"><span class="vhs__label">Proyecto 04</span><span class="vhs__year">por definir</span></a>
+        <a class="vhs v5" href="#"><span class="vhs__label">Proyecto 05</span><span class="vhs__year">por definir</span></a>
+      </div>
+      <div class="filters" aria-label="Filtros de ejemplo">
+        <span>Todo</span><span>Cine</span><span>Foto</span><span>Animación</span><span>Educación</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-beavision" data-title="beavision.exe" hidden>
+    <div class="win__body">
+      <div class="tv">
+        <div class="tv__screen">
+          <span class="tv__ch">CH 01</span>
+          <span class="tv__live">● ON AIR</span>
+          <p class="tv__logo">BEAVISIÓN</p>
+          <p class="tv__now">Ahora: <b>Pixel y Papel</b></p>
         </div>
-        <div class="window__body">
-          <h2 class="kicker">Nueva partida:</h2>
-          <p>Encantada, soy <strong>Bea</strong>,</p>
-          <p>Las presentaciones siempre me han parecido muy <span class="mark-u">curiosas</span> porque parece que cuando empezamos a contar nuestra historia a alguien tenemos que empezar por el trabajo, ¿y la de cosas que nos perdemos de las historias por colocarlo todo en <span class="inverse">blanco</span> o <strong>negro</strong>?</p>
-          <p>¿Y si nos preguntáramos qué es lo que más nos gusta o nos apasiona?</p>
-          <p><strong>Empiezo.</strong></p>
-          <p>Soy una friki de las <span class="mark-o">mezclas</span>, las historias y sus <span class="mark-o">matices</span>, me encanta investigar a través de mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>, las identidades y las historias que hay detrás de esas palabras.</p>
-          <p>Nací en el 1993, he crecido entre lo analógico y lo digital, supongo que por eso me encanta la dualidad:</p>
-          <ul class="checklist">
-            <li>Entre crear y acompañar,</li>
-            <li>dentro de aprender y enseñar,</li>
-            <li>a través del arte, la comunicación, los juegos, las emociones, la tecnología…</li>
-          </ul>
-          <p>…en el fondo, todo va de aprender a mirar y aprender a crear.</p>
-          <p><strong>Encantada de que estés aquí. Bienvenida a la partida.</strong></p>
-          <a class="btn btn--small" href="#sobre-mi">Leer mi historia →</a>
-        </div>
       </div>
+      <ul class="guide">
+        <li><b>Pixel y Papel</b><span>collage, píxel y manualidades</span></li>
+        <li><b>Programa 02</b><span>por definir</span></li>
+        <li><b>Programa 03</b><span>por definir</span></li>
+      </ul>
+      <a class="pbtn pbtn--pink" href="#">▶ Ver en YouTube</a>
+    </div>
+  </section>
 
-      <div class="collage" aria-hidden="false">
-        <figure class="polaroid">
-          <img src="img/bea.jpg" alt="Retrato de Bea con los brazos cruzados">
-          <figcaption>player 1: bea</figcaption>
-        </figure>
-        <div class="sticker sticker--star">since<br>1993</div>
-        <div class="sticker sticker--card">
-          <b>Ficha de personaje</b>
-          <span>Clase: creadora audiovisual</span>
-          <span>Habilidades: cámara, juego, educación</span>
-          <span>Base: Baix Llobregat</span>
-        </div>
-      </div>
-    </section>
+  <section class="win" id="w-aprender" data-title="Aprender" hidden>
+    <div class="win__body">
+      <h2>Enseñar</h2>
+      <p>Aprender ha sido mi pócima mágica para ir cambiando mi historia. Me encanta el intercambio que se produce al enseñar y lo que se genera en un espacio donde se puede crear con paciencia.</p>
+      <p><em>Para quien ha tenido pocos espacios donde aprender con mimo.</em></p>
+      <ul class="list">
+        <li>Talleres presenciales</li>
+        <li>Beavisión, canal gratuito</li>
+        <li>Academia online <span class="soon">próximamente</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- ¿QUÉ HAGO?: tres cartuchos -->
-    <section class="what grid-paper" id="que-hago">
-      <h2 class="title">¿Qué hago?</h2>
-      <p class="lead">Elige un cartucho.</p>
-      <div class="carts">
-        <article class="cart cart--red">
-          <div class="cart__label">
-            <span class="cart__tag">Cartucho 01</span>
-            <h3>Crear</h3>
-          </div>
-          <p>Cada proyecto tiene su propio universo de imágenes. Mi trabajo es encontrarlo. Mis imágenes empiezan en papel y acaban en una pantalla: cine, fotografía, animación, vídeo experimental…</p>
-          <p class="cart__for">Para personas o proyectos.</p>
-          <a href="#proyectos">Ver proyectos →</a>
-        </article>
-        <article class="cart cart--blue">
-          <div class="cart__label">
-            <span class="cart__tag">Cartucho 02</span>
-            <h3>Enseñar</h3>
-          </div>
-          <p>Aprender ha sido mi pócima mágica para ir cambiando mi historia. Hago talleres presenciales en mi estudio y donde me propongan, y estoy creando un canal de tele gratuito: Beavisión.</p>
-          <p class="cart__for">Para quien ha tenido pocos espacios donde aprender con mimo.</p>
-          <a href="#beavision">Aprender →</a>
-        </article>
-        <article class="cart cart--purple">
-          <div class="cart__label">
-            <span class="cart__tag">Cartucho 03</span>
-            <h3>Acompañar</h3>
-          </div>
-          <p>Antes de encender la cámara, escucho: qué quieres contar, a quién y por qué tú. Después buscamos juntas el universo visual de tu proyecto.</p>
-          <p class="cart__for">Retratos, sesiones creativas y acompañamiento para personas, marcas y organizaciones.</p>
-          <a href="#trabaja-conmigo">Trabaja conmigo →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- BEAVISIÓN -->
-    <section class="bv" id="beavision">
-      <div class="bv__head">
-        <p class="bv__onair"><span class="rec"></span> On air</p>
-        <h2 class="bv__logo">Beavisión</h2>
-        <p class="bv__claim">Tu canal de tele gratuito para aprender a mirar y aprender a crear.</p>
-      </div>
-
-      <h3 class="bv__guide">Parrilla de programación</h3>
-      <div class="tapes">
-        <a class="tape" href="#beavision">
-          <span class="tape__label">Programa 01</span>
-          <span class="tape__meta">Nombre por definir · ejemplo: taller en directo</span>
-        </a>
-        <a class="tape tape--b" href="#beavision">
-          <span class="tape__label">Programa 02</span>
-          <span class="tape__meta">Nombre por definir · ejemplo: detrás de la cámara</span>
-        </a>
-        <a class="tape tape--c" href="#beavision">
-          <span class="tape__label">Programa 03</span>
-          <span class="tape__meta">Nombre por definir · ejemplo: referencias y cultura visual</span>
-        </a>
-        <a class="tape tape--d" href="#beavision">
-          <span class="tape__label">Programa 04</span>
-          <span class="tape__meta">Nombre por definir · ejemplo: entrevistas</span>
-        </a>
-      </div>
-      <a class="btn btn--red btn--center" href="#beavision">▶ Ver Beavisión en YouTube</a>
-    </section>
-
-    <!-- TRABAJA CONMIGO: selección de modo -->
-    <section class="work" id="trabaja-conmigo">
-      <h2 class="title title--light">Trabaja conmigo</h2>
-      <p class="lead lead--light">Cada proyecto tiene su propio modo de juego.</p>
-      <div class="select">
-        <article class="mode">
+  <section class="win win--wide" id="w-colabora" data-title="Colabora conmigo · elige modo" hidden>
+    <div class="win__body">
+      <div class="modes">
+        <article class="mode m1">
           <h3>Misión conjunta</h3>
-          <p class="mode__sub">Dirección y creación audiovisual</p>
-          <dl>
-            <dt>Dificultad</dt><dd>alta</dd>
-            <dt>Duración</dt><dd>varias fases</dd>
-            <dt>Recompensa</dt><dd>épica y duradera</dd>
-          </dl>
-          <a class="btn btn--small" href="#club">Iniciar misión →</a>
+          <p>Dirección y creación audiovisual. Esto no es un encargo, es una colaboración.</p>
+          <dl><dt>Dificultad</dt><dd>alta</dd><dt>Duración</dt><dd>varias fases</dd><dt>Recompensa</dt><dd>épica y duradera</dd></dl>
         </article>
-        <article class="mode">
-          <h3>Partida rápida</h3>
-          <p class="mode__sub">Fotografía y videografía</p>
-          <dl>
-            <dt>Dificultad</dt><dd>accesible</dd>
-            <dt>Duración</dt><dd>una sesión</dd>
-            <dt>Recompensa</dt><dd>tu imagen, de verdad</dd>
-          </dl>
-          <a class="btn btn--small" href="#club">Empezar partida →</a>
-        </article>
-        <article class="mode">
+        <article class="mode m2">
           <h3>Modo exploración</h3>
-          <p class="mode__sub">Acompañamiento creativo, materiales pedagógicos y gamificación</p>
-          <dl>
-            <dt>Dificultad</dt><dd>la que tú marques</dd>
-            <dt>Duración</dt><dd>hasta que el recorrido tenga forma</dd>
-            <dt>Recompensa</dt><dd>claridad y un sistema que funciona</dd>
-          </dl>
-          <a class="btn btn--small" href="#club">Explorar →</a>
+          <p>Acompañamiento creativo, materiales pedagógicos y gamificación.</p>
+          <dl><dt>Dificultad</dt><dd>la que tú marques</dd><dt>Duración</dt><dd>hasta que el recorrido tenga forma</dd><dt>Recompensa</dt><dd>claridad y un sistema que funciona</dd></dl>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- CLUB / NEWSLETTER -->
-    <section class="club" id="club">
-      <div class="window club__window">
-        <div class="window__bar window__bar--blue">
-          <span>club.exe</span>
-          <span class="window__btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
-        </div>
-        <div class="window__body">
-          <h2 class="kicker">Insert coin para continuar</h2>
-          <p>Únete al club: estrenos de Beavisión, talleres y cosas que no cuento en ningún otro sitio.</p>
-          <form name="club" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
-            <p hidden><label>No rellenar: <input name="bot-field"></label></p>
-            <label class="sr-only" for="email">Tu email</label>
-            <input id="email" type="email" name="email" placeholder="tu@email.com" required>
-            <button class="btn btn--red" type="submit">Unirme</button>
-            <label class="consent"><input type="checkbox" name="consentimiento" required> Acepto recibir emails y la <a href="#privacidad">política de privacidad</a>.</label>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
+  <section class="win" id="w-antonia" data-title="Antonia Estudio" hidden>
+    <div class="win__body win__body--antonia">
+      <p class="note">El espacio físico donde trabajo. Aquí vienes y hacemos.</p>
+      <ul class="services">
+        <li><b>Partida rápida</b><span>Sesión de fotos o vídeo: retratos, procesos, obra.</span></li>
+        <li><b>Talleres en el estudio</b><span>Grupos pequeños, con mimo.</span></li>
+        <li><b>El espacio</b><span>Por definir.</span></li>
+      </ul>
+      <a class="pbtn" href="#">Reservar →</a>
+    </div>
+  </section>
 
-  <!-- BARRA DE TAREAS -->
+  <section class="win" id="w-club" data-title="club.exe" hidden>
+    <div class="win__body">
+      <h2>Insert coin para continuar</h2>
+      <p>Únete al club: estrenos de Beavisión, talleres y cosas que no cuento en ningún otro sitio.</p>
+      <form name="club" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
+        <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+        <label class="sr-only" for="email">Tu email</label>
+        <input id="email" type="email" name="email" placeholder="tu@email.com" required>
+        <button class="pbtn pbtn--pink" type="submit">Unirme</button>
+        <label class="consent"><input type="checkbox" name="consentimiento" required> Acepto recibir emails y la <a href="#">política de privacidad</a>.</label>
+      </form>
+    </div>
+  </section>
+
+  <section class="win" id="w-logros" data-title="Logros" hidden>
+    <div class="win__body">
+      <p class="note">Visita todo el escritorio para desbloquear tu premio.</p>
+      <ul class="achievements" id="achList"></ul>
+      <p class="reward" id="reward" hidden>🎉 ¡Partida completada! Tu premio te espera en el <button class="link" data-open="club">club</button>.</p>
+    </div>
+  </section>
+
+  <!-- aviso de logro -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- barra de tareas -->
   <footer class="taskbar">
-    <a class="taskbar__start" href="#inicio">▶ Inicio</a>
-    <span class="taskbar__item">© <span id="year">2026</span> Bea</span>
+    <button class="taskbar__start" id="menuBtn" aria-expanded="false" aria-controls="classic">▶ Inicio</button>
+    <div class="taskbar__tabs" id="tabs"></div>
+    <button class="taskbar__ach" data-open="logros"><span id="achCount">0/7</span> logros</button>
     <span class="taskbar__clock" id="clock">--:--</span>
   </footer>
 
-  <script>
-    // menú móvil
-    var t = document.querySelector('.menubar__toggle');
-    var nav = document.getElementById('menu');
-    t.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      t.setAttribute('aria-expanded', open);
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { nav.classList.remove('is-open'); t.setAttribute('aria-expanded', false); }
-    });
-    // reloj de la barra de tareas
-    function tick() {
-      var d = new Date();
-      document.getElementById('clock').textContent =
-        String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    }
-    tick(); setInterval(tick, 30000);
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <!-- menú clásico, para quien no quiera jugar -->
+  <nav class="classic paper" id="classic" hidden aria-label="Menú">
+    <p class="classic__title">Menú</p>
+    <button data-open="sobremi">Sobre mí</button>
+    <button data-open="portfolio">Portfolio</button>
+    <button data-open="beavision">Beavisión</button>
+    <button data-open="aprender">Aprender</button>
+    <button data-open="colabora">Colabora conmigo</button>
+    <button data-open="club">Club</button>
+    <hr>
+    <button data-open="antonia" class="classic__antonia">Antonia Estudio</button>
+  </nav>
+</div>
+
+<script src="js/escritorio.js"></script>
 </body>
 </html>
