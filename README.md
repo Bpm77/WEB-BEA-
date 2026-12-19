@@ -2,7 +2,7 @@
 
 Web estática (HTML + CSS) publicada en Netlify.
 
-- `index.html`: página de inicio (Inicio, Nueva partida, ¿Qué hago?).
+- `index.html`: página de inicio (tele, Nueva partida, ¿Qué hago?, Beavisión, Trabaja conmigo, Club).
 - `css/styles.css`: estilos.
 - `img/`: imágenes. Las actuales están recortadas de capturas de pantalla y hay que sustituirlas por las originales en buena resolución.
 
