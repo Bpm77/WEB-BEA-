@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bea · Aprender a mirar, aprender a crear</title>
+  <meta name="description" content="Bea: artista, creadora audiovisual y profe. Portfolio, Beavisión, talleres y Antonia Estudio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen:wght@400;700&family=Abril+Fatface&family=Alfa+Slab+One&family=DM+Serif+Display:ital@0;1&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/escritorio.css">
+</head>
+<body>
+
+<!-- Filtro SVG para bordes de papel recortado -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="papel">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ============ PANTALLA PRESS START ============ -->
+<div class="start" id="start" role="dialog" aria-label="Pantalla de inicio">
+  <div class="start__card paper">
+    <p class="start__hi">hola, soy</p>
+    <h1 class="pixel-title">BEA</h1>
+    <p class="ransom" aria-label="Aprender a mirar, aprender a crear">
+      <span class="r r1">a</span><span class="r r2">p</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r5">n</span><span class="r r6">d</span><span class="r r1">e</span><span class="r r3">r</span>
+    </p>
+    <p class="start__duo"><span class="pix">a mirar</span> <span class="amp">&amp;</span> <span class="cut">a crear</span></p>
+    <button class="start__btn" id="startBtn">▶ Press start</button>
+    <p class="start__hint">o pulsa Enter</p>
+  </div>
+</div>
+
+<!-- ============ ESCRITORIO ============ -->
+<div class="desktop" id="desktop">
+
+  <!-- paisaje de papel -->
+  <div class="scene" aria-hidden="true">
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+    <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+  </div>
+
+  <!-- ventana-cartel principal -->
+  <div class="hero paper">
+    <div class="hero__bar"><span class="dot"></span></div>
+    <p class="hero__pixel">aprender a mirar</p>
+    <p class="hero__cut">
+      <span class="word"><span class="r r4">a</span><span class="r r2">p</span><span class="r r5">r</span><span class="r r1">e</span><span class="r r6">n</span><span class="r r3">d</span><span class="r r2">e</span><span class="r r5">r</span></span>
+      <span class="word"><span class="r r6">a</span></span>
+      <span class="word"><span class="r r1">c</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r2">a</span><span class="r r5">r</span></span>
+    </p>
+  </div>
+
+  <!-- iconos -->
+  <nav class="icons" aria-label="Secciones">
+    <button class="icon" data-open="sobremi">
+      <span class="icon__img ic-txt"></span><span class="icon__label">sobremi.txt</span>
+    </button>
+    <button class="icon" data-open="portfolio">
+      <span class="icon__img ic-vhs"></span><span class="icon__label">Portfolio</span>
+    </button>
+    <button class="icon" data-open="beavision">
+      <span class="icon__img ic-tv"></span><span class="icon__label">beavision.exe</span>
+    </button>
+    <button class="icon" data-open="aprender">
+      <span class="icon__img ic-pencil"></span><span class="icon__label">Aprender</span>
+    </button>
+    <button class="icon" data-open="colabora">
+      <span class="icon__img ic-cart"></span><span class="icon__label">Colabora</span>
+    </button>
+    <button class="icon" data-open="antonia">
+      <span class="icon__img ic-house"></span><span class="icon__label">Antonia Estudio</span>
+    </button>
+    <button class="icon" data-open="club">
+      <span class="icon__img ic-mail"></span><span class="icon__label">club.exe</span>
+    </button>
+    <button class="icon" data-open="logros">
+      <span class="icon__img ic-trophy"></span><span class="icon__label">Logros</span>
+    </button>
+  </nav>
+
+  <!-- ============ VENTANAS ============ -->
+
+  <section class="win" id="w-sobremi" data-title="sobremi.txt" hidden>
+    <div class="win__body win__body--split">
+      <div>
+        <h2>Nueva partida:</h2>
+        <p>Encantada, soy <strong>Bea</strong>. Soy una friki de las <mark>mezclas</mark>, las historias y sus <mark>matices</mark>. Me encanta investigar a través de mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>.</p>
+        <p>Nací en el 1993, he crecido entre lo analógico y lo digital, supongo que por eso me encanta la dualidad: entre crear y acompañar, dentro de aprender y enseñar…</p>
+        <p><em>…en el fondo, todo va de aprender a mirar y aprender a crear.</em></p>
+        <a class="pbtn" href="#">Leer mi historia completa →</a>
+      </div>
+      <figure class="polaroid">
+        <img src="img/bea.jpg" alt="Retrato de Bea">
+        <figcaption>player 1</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="win win--wide" id="w-portfolio" data-title="Portfolio · videoteca" hidden>
+    <div class="win__body">
+      <p class="note">Cada proyecto es una cinta. Elige una para verla.</p>
+      <div class="shelf">
+        <a class="vhs v1" href="#"><span class="vhs__label">Nobody is perfect</span><span class="vhs__year">2017</span></a>
+        <a class="vhs v2" href="#"><span class="vhs__label">Amalgama</span><span class="vhs__year">2022</span></a>
+        <a class="vhs v3" href="#"><span class="vhs__label">Ecomedia</span><span class="vhs__year">—</span></a>
+        <a class="vhs v4" href="#"><span class="vhs__label">Proyecto 04</span><span class="vhs__year">por definir</span></a>
+        <a class="vhs v5" href="#"><span class="vhs__label">Proyecto 05</span><span class="vhs__year">por definir</span></a>
+      </div>
+      <div class="filters" aria-label="Filtros de ejemplo">
+        <span>Todo</span><span>Cine</span><span>Foto</span><span>Animación</span><span>Educación</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-beavision" data-title="beavision.exe" hidden>
+    <div class="win__body">
+      <div class="tv">
+        <div class="tv__screen">
+          <span class="tv__ch">CH 01</span>
+          <span class="tv__live">● ON AIR</span>
+          <p class="tv__logo">BEAVISIÓN</p>
+          <p class="tv__now">Ahora: <b>Pixel y Papel</b></p>
+        </div>
+      </div>
+      <ul class="guide">
+        <li><b>Pixel y Papel</b><span>collage, píxel y manualidades</span></li>
+        <li><b>Programa 02</b><span>por definir</span></li>
+        <li><b>Programa 03</b><span>por definir</span></li>
+      </ul>
+      <a class="pbtn pbtn--pink" href="#">▶ Ver en YouTube</a>
+    </div>
+  </section>
+
+  <section class="win" id="w-aprender" data-title="Aprender" hidden>
+    <div class="win__body">
+      <h2>Enseñar</h2>
+      <p>Aprender ha sido mi pócima mágica para ir cambiando mi historia. Me encanta el intercambio que se produce al enseñar y lo que se genera en un espacio donde se puede crear con paciencia.</p>
+      <p><em>Para quien ha tenido pocos espacios donde aprender con mimo.</em></p>
+      <ul class="list">
+        <li>Talleres presenciales</li>
+        <li>Beavisión, canal gratuito</li>
+        <li>Academia online <span class="soon">próximamente</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="win win--wide" id="w-colabora" data-title="Colabora conmigo · elige modo" hidden>
+    <div class="win__body">
+      <div class="modes">
+        <article class="mode m1">
+          <h3>Misión conjunta</h3>
+          <p>Dirección y creación audiovisual. Esto no es un encargo, es una colaboración.</p>
+          <dl><dt>Dificultad</dt><dd>alta</dd><dt>Duración</dt><dd>varias fases</dd><dt>Recompensa</dt><dd>épica y duradera</dd></dl>
+        </article>
+        <article class="mode m2">
+          <h3>Modo exploración</h3>
+          <p>Acompañamiento creativo, materiales pedagógicos y gamificación.</p>
+          <dl><dt>Dificultad</dt><dd>la que tú marques</dd><dt>Duración</dt><dd>hasta que el recorrido tenga forma</dd><dt>Recompensa</dt><dd>claridad y un sistema que funciona</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-antonia" data-title="Antonia Estudio" hidden>
+    <div class="win__body win__body--antonia">
+      <p class="note">El espacio físico donde trabajo. Aquí vienes y hacemos.</p>
+      <ul class="services">
+        <li><b>Partida rápida</b><span>Sesión de fotos o vídeo: retratos, procesos, obra.</span></li>
+        <li><b>Talleres en el estudio</b><span>Grupos pequeños, con mimo.</span></li>
+        <li><b>El espacio</b><span>Por definir.</span></li>
+      </ul>
+      <a class="pbtn" href="#">Reservar →</a>
+    </div>
+  </section>
+
+  <section class="win" id="w-club" data-title="club.exe" hidden>
+    <div class="win__body">
+      <h2>Insert coin para continuar</h2>
+      <p>Únete al club: estrenos de Beavisión, talleres y cosas que no cuento en ningún otro sitio.</p>
+      <form name="club" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
+        <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+        <label class="sr-only" for="email">Tu email</label>
+        <input id="email" type="email" name="email" placeholder="tu@email.com" required>
+        <button class="pbtn pbtn--pink" type="submit">Unirme</button>
+        <label class="consent"><input type="checkbox" name="consentimiento" required> Acepto recibir emails y la <a href="#">política de privacidad</a>.</label>
+      </form>
+    </div>
+  </section>
+
+  <section class="win" id="w-logros" data-title="Logros" hidden>
+    <div class="win__body">
+      <p class="note">Visita todo el escritorio para desbloquear tu premio.</p>
+      <ul class="achievements" id="achList"></ul>
+      <p class="reward" id="reward" hidden>🎉 ¡Partida completada! Tu premio te espera en el <button class="link" data-open="club">club</button>.</p>
+    </div>
+  </section>
+
+  <!-- aviso de logro -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- barra de tareas -->
+  <footer class="taskbar">
+    <button class="taskbar__start" id="menuBtn" aria-expanded="false" aria-controls="classic">▶ Inicio</button>
+    <div class="taskbar__tabs" id="tabs"></div>
+    <button class="taskbar__ach" data-open="logros"><span id="achCount">0/7</span> logros</button>
+    <span class="taskbar__clock" id="clock">--:--</span>
+  </footer>
+
+  <!-- menú clásico, para quien no quiera jugar -->
+  <nav class="classic paper" id="classic" hidden aria-label="Menú">
+    <p class="classic__title">Menú</p>
+    <button data-open="sobremi">Sobre mí</button>
+    <button data-open="portfolio">Portfolio</button>
+    <button data-open="beavision">Beavisión</button>
+    <button data-open="aprender">Aprender</button>
+    <button data-open="colabora">Colabora conmigo</button>
+    <button data-open="club">Club</button>
+    <hr>
+    <button data-open="antonia" class="classic__antonia">Antonia Estudio</button>
+  </nav>
+</div>
+
+<script src="js/escritorio.js"></script>
+</body>
+</html>

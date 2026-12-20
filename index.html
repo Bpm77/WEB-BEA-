@@ -1,229 +1,412 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bea · Aprender a mirar, aprender a crear</title>
-  <meta name="description" content="Bea: artista, creadora audiovisual y profe. Portfolio, Beavisión, talleres y Antonia Estudio.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen:wght@400;700&family=Abril+Fatface&family=Alfa+Slab+One&family=DM+Serif+Display:ital@0;1&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/escritorio.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bocetos · juegos de la web de Bea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e63e2f; --red-2:#f6b3aa; --blue:#2b58d6; --yellow:#ffd23f; --green:#3f9a5e; --lime:#b8e04c;
+  --paper:#f3f0ea; --paper-2:#e6e1d7; --ink:#1a1a1a; --navy:#263a73;
+  --marker:"Permanent Marker",cursive; --pixel:"Silkscreen",monospace; --mono:"Space Mono",monospace; --body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
+    var(--paper);}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header.top{padding:3rem 0 1rem;text-align:center}
+header.top h1{font-family:var(--mono);font-size:clamp(2rem,5vw,3.2rem);margin:0;text-transform:uppercase}
+header.top p{font-family:var(--marker);color:var(--red);font-size:1.3rem;margin:.4rem 0 0}
+.index{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.5rem 0 0}
+.index a{font-family:var(--pixel);font-size:.8rem;text-decoration:none;border:2px solid var(--ink);padding:.3rem .7rem;background:#fff}
+.index a:hover{background:var(--red);color:#fff}
+
+section.demo{padding:4rem 0;border-top:2px dashed #bbb}
+.label{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.label .num{font-family:var(--mono);font-weight:700;color:#fff;background:var(--red);padding:.1rem .7rem;transform:rotate(-3deg);display:inline-block;font-size:1.3rem}
+.label h2{font-family:var(--mono);font-size:clamp(1.4rem,3vw,2rem);margin:0;text-transform:uppercase}
+.where{font-family:var(--pixel);font-size:.75rem;background:var(--yellow);padding:.1rem .5rem}
+.desc{max-width:680px;margin:.4rem 0 2rem}
+.hand{font-family:var(--marker);color:var(--red)}
+.scribble{position:relative;display:inline-block}
+.scribble::after{content:"";position:absolute;inset:-6px -10px;border:3px solid var(--red);border-radius:50% 45% 55% 40%;transform:rotate(-3deg);pointer-events:none}
+
+/* 1. CONSOLA */
+.console-stage{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.handheld{width:320px;background:#ece6d8;border-radius:16px 16px 60px 16px;padding:22px 22px 30px;
+  box-shadow:inset -6px -6px 0 #d4cdbd, 8px 10px 0 rgba(0,0,0,.12);border:3px solid var(--ink);position:relative}
+.slot{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:150px;height:14px;background:var(--ink);border-radius:4px 4px 0 0}
+.hh-screen-frame{background:#6b6f80;border-radius:10px 10px 36px 10px;padding:18px 26px 22px}
+.hh-led{display:flex;align-items:center;gap:.4rem;font-family:var(--pixel);font-size:.55rem;color:#ddd;margin:-8px 0 6px -12px}
+.hh-led i{width:8px;height:8px;border-radius:50%;background:#555}
+.hh-led i.on{background:var(--red);box-shadow:0 0 6px var(--red)}
+.hh-screen{aspect-ratio:10/9;background:#c4d6a0;color:#2c3a1c;font-family:var(--pixel);padding:12px;display:flex;flex-direction:column;justify-content:center;text-align:center;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+.hh-screen h3{margin:0 0 .4rem;font-size:1rem;line-height:1.2}
+.hh-screen p{margin:0;font-size:.62rem;line-height:1.5}
+.hh-screen .blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hh-brand{font-family:var(--marker);color:var(--red);margin:.8rem 0 1rem;font-size:1.1rem}
+.hh-controls{display:flex;justify-content:space-between;align-items:center}
+.dpad{width:84px;height:84px;position:relative}
+.dpad::before,.dpad::after{content:"";position:absolute;background:var(--ink);border-radius:4px}
+.dpad::before{left:30px;top:0;width:24px;height:84px}.dpad::after{top:30px;left:0;height:24px;width:84px}
+.ab{display:flex;gap:12px;transform:rotate(-20deg)}
+.ab button{width:46px;height:46px;border-radius:50%;background:var(--red);border:3px solid var(--ink);color:#fff;font-family:var(--pixel);font-size:.9rem;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.ab button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.carts{display:flex;gap:1.5rem;flex-wrap:wrap}
+.cart{width:150px;height:170px;border:3px solid var(--ink);border-radius:8px 8px 4px 4px;background:var(--c);cursor:pointer;padding:12px;position:relative;
+  box-shadow:5px 6px 0 rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.5,-0.4,.5,1.4);text-align:left;font:inherit}
+.cart::before{content:"";position:absolute;top:8px;left:12px;right:12px;height:10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 4px,transparent 4px 8px)}
+.cart .lbl{position:absolute;left:14px;right:14px;top:28px;bottom:22px;background:#fff;border:2px solid var(--ink);padding:8px;display:flex;flex-direction:column;justify-content:flex-end}
+.cart .lbl b{font-family:var(--mono);font-size:1rem;line-height:1.1;text-transform:uppercase}
+.cart .lbl small{font-family:var(--marker);color:var(--red);font-size:.85rem}
+.cart:hover{transform:translateY(-8px) rotate(-2deg)}
+.cart.in{transform:translateY(-40px) scale(.9);opacity:.35;pointer-events:none}
+.c-red{--c:var(--red)}.c-blue{--c:var(--blue)}.c-yellow{--c:var(--yellow)}
+.hint{font-family:var(--marker);color:var(--red);margin-top:1rem;font-size:1.1rem}
+
+/* 2. TELETEXTO CLARO */
+.ttx{background:#fbfaf5;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.12);font-family:"VT323",monospace;font-size:1.45rem;line-height:1.15;max-width:760px}
+.ttx-head{display:flex;gap:1rem;justify-content:space-between;background:var(--ink);color:#fff;padding:.3rem .8rem}
+.ttx-head .pg{color:var(--yellow)}
+.ttx-body{padding:1rem 1.2rem;min-height:300px}
+.ttx-title{display:inline-block;background:var(--blue);color:#fff;padding:0 .6rem;font-size:2.6rem;margin-bottom:.6rem}
+.ttx-title.r{background:var(--red)}.ttx-title.g{background:var(--green)}
+.ttx-row{display:flex;justify-content:space-between;border-bottom:2px dotted #ccc;padding:.1rem 0;cursor:pointer}
+.ttx-row:hover{background:var(--yellow)}
+.ttx-row span:last-child{color:var(--red)}
+.ttx-bar{display:grid;grid-template-columns:repeat(4,1fr)}
+.ttx-bar button{border:0;font:inherit;padding:.3rem;cursor:pointer;color:#fff}
+.ttx-bar button:nth-child(1){background:var(--red)}.ttx-bar button:nth-child(2){background:var(--green)}
+.ttx-bar button:nth-child(3){background:var(--yellow);color:var(--ink)}.ttx-bar button:nth-child(4){background:var(--blue)}
+.ttx-input{display:flex;gap:.6rem;align-items:center;margin-top:1rem;font-family:var(--pixel);font-size:.8rem}
+.ttx-input input{width:90px;font-family:"VT323",monospace;font-size:1.6rem;border:3px solid var(--ink);padding:0 .4rem;background:#fff}
+
+/* 3. PAINT */
+.paint{max-width:820px;background:#c3c3c3;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.15)}
+.paint-bar{background:var(--navy);color:#fff;font-family:var(--pixel);font-size:.8rem;padding:.3rem .6rem;display:flex;justify-content:space-between}
+.paint-menu{font-size:.85rem;padding:.2rem .6rem;display:flex;gap:1rem;border-bottom:2px solid #888}
+.paint-main{display:grid;grid-template-columns:52px 1fr 260px;gap:6px;padding:6px}
+.tools{display:grid;grid-template-columns:1fr;gap:4px;align-content:start}
+.tools button{height:38px;border:2px solid;border-color:#fff #555 #555 #fff;background:#c3c3c3;font-size:1.05rem;cursor:pointer}
+.tools button.on{border-color:#555 #fff #fff #555;background:#ddd}
+canvas#cv{background:#fff;width:100%;height:320px;border:2px solid;border-color:#555 #fff #fff #555;touch-action:none;cursor:crosshair}
+.paint-form{background:#efefef;padding:.8rem;border:2px solid;border-color:#555 #fff #fff #555;display:flex;flex-direction:column;gap:.5rem}
+.paint-form label{font-family:var(--pixel);font-size:.65rem}
+.paint-form input,.paint-form textarea{font:inherit;font-size:.9rem;border:2px solid var(--ink);padding:.35rem .5rem;width:100%}
+.paint-form textarea{min-height:90px;resize:vertical}
+.paint-form button{font-family:var(--pixel);font-size:.8rem;background:var(--red);color:#fff;border:3px solid var(--ink);padding:.5rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.palette{display:flex;flex-wrap:wrap;gap:3px;padding:6px;border-top:2px solid #888}
+.palette button{width:26px;height:22px;border:2px solid;border-color:#555 #fff #fff #555;cursor:pointer}
+.palette button.on{outline:2px solid var(--ink)}
+.paint-status{font-size:.75rem;padding:.2rem .6rem;border-top:2px solid #888}
+
+/* 4. UNE LOS PUNTOS */
+.dots-stage{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.dots-paper{background:#fff;padding:1rem;transform:rotate(-1.5deg);box-shadow:6px 8px 0 rgba(0,0,0,.12);position:relative;
+  background-image:linear-gradient(#e8e8e8 1px,transparent 1px),linear-gradient(90deg,#e8e8e8 1px,transparent 1px);background-size:22px 22px}
+.dots-paper::before,.dots-paper::after{content:"";position:absolute;top:-10px;width:80px;height:24px;background:rgba(255,210,63,.75)}
+.dots-paper::before{left:10%;transform:rotate(-6deg)}.dots-paper::after{right:10%;transform:rotate(5deg)}
+svg#dots{width:100%;height:auto;display:block}
+.dot{cursor:pointer}
+.dot circle.hit{fill:transparent}
+.dot circle.pt{fill:var(--ink)}
+.dot.done circle.pt{fill:var(--red)}
+.dot.next circle.pt{animation:pulse 1s infinite}
+@keyframes pulse{50%{r:9}}
+.dot text{font-family:var(--mono);font-size:15px;fill:var(--ink);pointer-events:none}
+#line{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.reveal{opacity:0;transition:opacity .8s}
+.reveal.on{opacity:1}
+.dots-copy h3{font-family:var(--mono);font-size:1.6rem;margin:0 0 .6rem;text-transform:uppercase}
+.dots-done{font-family:var(--marker);color:var(--red);font-size:1.6rem;min-height:2.4rem}
+
+/* 5. VHS */
+.shelf{display:flex;gap:10px;align-items:flex-end;padding:2rem 1rem 0;min-height:330px;border-bottom:16px solid #9b6b42;overflow-x:auto}
+.tape{flex:0 0 70px;height:250px;background:#1d1d1d;border-radius:4px;padding:12px 8px;display:flex;flex-direction:column;cursor:pointer;border:0;transition:transform .3s;box-shadow:4px 0 0 rgba(0,0,0,.25)}
+.tape:hover,.tape.out{transform:translateY(-30px)}
+.tape .spine{flex:1;background:var(--c);writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--marker);font-size:1.15rem;display:flex;align-items:center;justify-content:center;padding:.5rem 0;color:var(--ink)}
+.tape .yr{font-family:var(--pixel);font-size:.6rem;color:#fff;margin-top:.5rem}
+.t1{--c:var(--red-2)}.t2{--c:var(--yellow)}.t3{--c:#bfe3f5}.t4{--c:var(--lime)}.t5{--c:#fff}
+.tape-card{margin-top:2rem;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.15);padding:1.2rem 1.4rem;max-width:640px;display:grid;grid-template-columns:120px 1fr;gap:1.2rem;align-items:center}
+.tape-card .cover{aspect-ratio:3/4;background:var(--c,#ddd);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--marker);text-align:center;padding:.5rem}
+.tape-card h3{font-family:var(--mono);margin:0 0 .3rem;text-transform:uppercase}
+.tape-card p{margin:0}
+
+footer.end{padding:3rem 0 4rem;text-align:center;font-family:var(--marker);color:var(--red);font-size:1.2rem}
+
+@media (max-width:820px){
+  .console-stage,.dots-stage{grid-template-columns:1fr;justify-items:center}
+  .paint-main{grid-template-columns:44px 1fr}
+  .paint-form{grid-column:1/-1}
+  .tape-card{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<!-- Filtro SVG para bordes de papel recortado -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="papel">
-    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
-<!-- ============ PANTALLA PRESS START ============ -->
-<div class="start" id="start" role="dialog" aria-label="Pantalla de inicio">
-  <div class="start__card paper">
-    <p class="start__hi">hola, soy</p>
-    <h1 class="pixel-title">BEA</h1>
-    <p class="ransom" aria-label="Aprender a mirar, aprender a crear">
-      <span class="r r1">a</span><span class="r r2">p</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r5">n</span><span class="r r6">d</span><span class="r r1">e</span><span class="r r3">r</span>
-    </p>
-    <p class="start__duo"><span class="pix">a mirar</span> <span class="amp">&amp;</span> <span class="cut">a crear</span></p>
-    <button class="start__btn" id="startBtn">▶ Press start</button>
-    <p class="start__hint">o pulsa Enter</p>
-  </div>
-</div>
-
-<!-- ============ ESCRITORIO ============ -->
-<div class="desktop" id="desktop">
-
-  <!-- paisaje de papel -->
-  <div class="scene" aria-hidden="true">
-    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
-    <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
-  </div>
-
-  <!-- ventana-cartel principal -->
-  <div class="hero paper">
-    <div class="hero__bar"><span class="dot"></span></div>
-    <p class="hero__pixel">aprender a mirar</p>
-    <p class="hero__cut">
-      <span class="word"><span class="r r4">a</span><span class="r r2">p</span><span class="r r5">r</span><span class="r r1">e</span><span class="r r6">n</span><span class="r r3">d</span><span class="r r2">e</span><span class="r r5">r</span></span>
-      <span class="word"><span class="r r6">a</span></span>
-      <span class="word"><span class="r r1">c</span><span class="r r3">r</span><span class="r r4">e</span><span class="r r2">a</span><span class="r r5">r</span></span>
-    </p>
-  </div>
-
-  <!-- iconos -->
-  <nav class="icons" aria-label="Secciones">
-    <button class="icon" data-open="sobremi">
-      <span class="icon__img ic-txt"></span><span class="icon__label">sobremi.txt</span>
-    </button>
-    <button class="icon" data-open="portfolio">
-      <span class="icon__img ic-vhs"></span><span class="icon__label">Portfolio</span>
-    </button>
-    <button class="icon" data-open="beavision">
-      <span class="icon__img ic-tv"></span><span class="icon__label">beavision.exe</span>
-    </button>
-    <button class="icon" data-open="aprender">
-      <span class="icon__img ic-pencil"></span><span class="icon__label">Aprender</span>
-    </button>
-    <button class="icon" data-open="colabora">
-      <span class="icon__img ic-cart"></span><span class="icon__label">Colabora</span>
-    </button>
-    <button class="icon" data-open="antonia">
-      <span class="icon__img ic-house"></span><span class="icon__label">Antonia Estudio</span>
-    </button>
-    <button class="icon" data-open="club">
-      <span class="icon__img ic-mail"></span><span class="icon__label">club.exe</span>
-    </button>
-    <button class="icon" data-open="logros">
-      <span class="icon__img ic-trophy"></span><span class="icon__label">Logros</span>
-    </button>
+<header class="top wrap">
+  <h1>Bocetos de juegos</h1>
+  <p>papel claro + rotulador rojo + un poco de píxel</p>
+  <nav class="index">
+    <a href="#consola">1 · Inicio</a><a href="#teletexto">2 · Beavisión</a><a href="#paint">3 · Contacto</a><a href="#puntos">4 · Sobre mí</a><a href="#vhs">5 · Portfolio</a>
   </nav>
+</header>
 
-  <!-- ============ VENTANAS ============ -->
+<main class="wrap">
 
-  <section class="win" id="w-sobremi" data-title="sobremi.txt" hidden>
-    <div class="win__body win__body--split">
-      <div>
-        <h2>Nueva partida:</h2>
-        <p>Encantada, soy <strong>Bea</strong>. Soy una friki de las <mark>mezclas</mark>, las historias y sus <mark>matices</mark>. Me encanta investigar a través de mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>.</p>
-        <p>Nací en el 1993, he crecido entre lo analógico y lo digital, supongo que por eso me encanta la dualidad: entre crear y acompañar, dentro de aprender y enseñar…</p>
-        <p><em>…en el fondo, todo va de aprender a mirar y aprender a crear.</em></p>
-        <a class="pbtn" href="#">Leer mi historia completa →</a>
-      </div>
-      <figure class="polaroid">
-        <img src="img/bea.jpg" alt="Retrato de Bea">
-        <figcaption>player 1</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="win win--wide" id="w-portfolio" data-title="Portfolio · videoteca" hidden>
-    <div class="win__body">
-      <p class="note">Cada proyecto es una cinta. Elige una para verla.</p>
-      <div class="shelf">
-        <a class="vhs v1" href="#"><span class="vhs__label">Nobody is perfect</span><span class="vhs__year">2017</span></a>
-        <a class="vhs v2" href="#"><span class="vhs__label">Amalgama</span><span class="vhs__year">2022</span></a>
-        <a class="vhs v3" href="#"><span class="vhs__label">Ecomedia</span><span class="vhs__year">—</span></a>
-        <a class="vhs v4" href="#"><span class="vhs__label">Proyecto 04</span><span class="vhs__year">por definir</span></a>
-        <a class="vhs v5" href="#"><span class="vhs__label">Proyecto 05</span><span class="vhs__year">por definir</span></a>
-      </div>
-      <div class="filters" aria-label="Filtros de ejemplo">
-        <span>Todo</span><span>Cine</span><span>Foto</span><span>Animación</span><span>Educación</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="win" id="w-beavision" data-title="beavision.exe" hidden>
-    <div class="win__body">
-      <div class="tv">
-        <div class="tv__screen">
-          <span class="tv__ch">CH 01</span>
-          <span class="tv__live">● ON AIR</span>
-          <p class="tv__logo">BEAVISIÓN</p>
-          <p class="tv__now">Ahora: <b>Pixel y Papel</b></p>
+<!-- 1. CONSOLA -->
+<section class="demo" id="consola">
+  <div class="label"><span class="num">1</span><h2>Consola con cartuchos</h2><span class="where">Inicio</span></div>
+  <p class="desc">Lo primero que se ve. Eliges un cartucho, «entra» en la consola, la pantalla te cuenta qué hay y pulsas <b>A</b> para entrar. <span class="hand">¡Prueba!</span></p>
+  <div class="console-stage">
+    <div class="handheld">
+      <div class="slot"></div>
+      <div class="hh-screen-frame">
+        <div class="hh-led"><i id="led"></i> battery</div>
+        <div class="hh-screen" id="hhScreen">
+          <h3>BEA</h3>
+          <p>aprender a mirar,<br>aprender a crear</p>
+          <p class="blink" style="margin-top:.8rem">inserta un cartucho</p>
         </div>
       </div>
-      <ul class="guide">
-        <li><b>Pixel y Papel</b><span>collage, píxel y manualidades</span></li>
-        <li><b>Programa 02</b><span>por definir</span></li>
-        <li><b>Programa 03</b><span>por definir</span></li>
-      </ul>
-      <a class="pbtn pbtn--pink" href="#">▶ Ver en YouTube</a>
-    </div>
-  </section>
-
-  <section class="win" id="w-aprender" data-title="Aprender" hidden>
-    <div class="win__body">
-      <h2>Enseñar</h2>
-      <p>Aprender ha sido mi pócima mágica para ir cambiando mi historia. Me encanta el intercambio que se produce al enseñar y lo que se genera en un espacio donde se puede crear con paciencia.</p>
-      <p><em>Para quien ha tenido pocos espacios donde aprender con mimo.</em></p>
-      <ul class="list">
-        <li>Talleres presenciales</li>
-        <li>Beavisión, canal gratuito</li>
-        <li>Academia online <span class="soon">próximamente</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="win win--wide" id="w-colabora" data-title="Colabora conmigo · elige modo" hidden>
-    <div class="win__body">
-      <div class="modes">
-        <article class="mode m1">
-          <h3>Misión conjunta</h3>
-          <p>Dirección y creación audiovisual. Esto no es un encargo, es una colaboración.</p>
-          <dl><dt>Dificultad</dt><dd>alta</dd><dt>Duración</dt><dd>varias fases</dd><dt>Recompensa</dt><dd>épica y duradera</dd></dl>
-        </article>
-        <article class="mode m2">
-          <h3>Modo exploración</h3>
-          <p>Acompañamiento creativo, materiales pedagógicos y gamificación.</p>
-          <dl><dt>Dificultad</dt><dd>la que tú marques</dd><dt>Duración</dt><dd>hasta que el recorrido tenga forma</dd><dt>Recompensa</dt><dd>claridad y un sistema que funciona</dd></dl>
-        </article>
+      <p class="hh-brand">bea · portable</p>
+      <div class="hh-controls">
+        <div class="dpad" aria-hidden="true"></div>
+        <div class="ab"><button id="btnB" aria-label="Botón B, sacar cartucho">B</button><button id="btnA" aria-label="Botón A, entrar">A</button></div>
       </div>
     </div>
-  </section>
-
-  <section class="win" id="w-antonia" data-title="Antonia Estudio" hidden>
-    <div class="win__body win__body--antonia">
-      <p class="note">El espacio físico donde trabajo. Aquí vienes y hacemos.</p>
-      <ul class="services">
-        <li><b>Partida rápida</b><span>Sesión de fotos o vídeo: retratos, procesos, obra.</span></li>
-        <li><b>Talleres en el estudio</b><span>Grupos pequeños, con mimo.</span></li>
-        <li><b>El espacio</b><span>Por definir.</span></li>
-      </ul>
-      <a class="pbtn" href="#">Reservar →</a>
+    <div>
+      <div class="carts">
+        <button class="cart c-red" data-mode="0"><span class="lbl"><small>cartucho 01</small><b>Nueva partida</b></span></button>
+        <button class="cart c-blue" data-mode="1"><span class="lbl"><small>cartucho 02</small><b>Continuar</b></span></button>
+        <button class="cart c-yellow" data-mode="2"><span class="lbl"><small>cartucho 03</small><b>Trabaja conmigo</b></span></button>
+      </div>
+      <p class="hint">← elige uno y pulsa A</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="win" id="w-club" data-title="club.exe" hidden>
-    <div class="win__body">
-      <h2>Insert coin para continuar</h2>
-      <p>Únete al club: estrenos de Beavisión, talleres y cosas que no cuento en ningún otro sitio.</p>
-      <form name="club" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
-        <p hidden><label>No rellenar: <input name="bot-field"></label></p>
-        <label class="sr-only" for="email">Tu email</label>
-        <input id="email" type="email" name="email" placeholder="tu@email.com" required>
-        <button class="pbtn pbtn--pink" type="submit">Unirme</button>
-        <label class="consent"><input type="checkbox" name="consentimiento" required> Acepto recibir emails y la <a href="#">política de privacidad</a>.</label>
+<!-- 2. TELETEXTO -->
+<section class="demo" id="teletexto">
+  <div class="label"><span class="num">2</span><h2>Teletexto en claro</h2><span class="where">Beavisión</span></div>
+  <p class="desc">La guía de Beavisión como un teletexto, pero luminoso. Escribe un número de página o pulsa los botones de colores. Cada programa tiene su página, y la de Pixel y Papel abriría el escritorio de collage.</p>
+  <div class="ttx">
+    <div class="ttx-head"><span>BEAVISIÓN <span class="pg" id="ttxPg">P100</span></span><span id="ttxClock">--:--</span></div>
+    <div class="ttx-body" id="ttxBody"></div>
+    <div class="ttx-bar"><button data-pg="100">Inicio</button><button data-pg="200">Pixel y Papel</button><button data-pg="300">Programas</button><button data-pg="400">Club</button></div>
+  </div>
+  <form class="ttx-input" id="ttxForm"><label for="ttxIn">Ir a la página</label><input id="ttxIn" inputmode="numeric" maxlength="3" placeholder="100"><button class="where" style="border:2px solid var(--ink);cursor:pointer">OK</button></form>
+</section>
+
+<!-- 3. PAINT -->
+<section class="demo" id="paint">
+  <div class="label"><span class="num">3</span><h2>Contacto en Paint</h2><span class="where">Contacta conmigo</span></div>
+  <p class="desc">Quien te escribe también crea: te deja su mensaje y un dibujo. El dibujo te llegaría con el formulario. <span class="hand">Dibuja algo →</span></p>
+  <div class="paint">
+    <div class="paint-bar"><span>sin título - Paint · escríbeme</span><span>_ □ ×</span></div>
+    <div class="paint-menu"><span>Archivo</span><span>Edición</span><span>Ver</span><span>Imagen</span><span>Ayuda</span></div>
+    <div class="paint-main">
+      <div class="tools" role="toolbar" aria-label="Herramientas">
+        <button class="on" data-tool="pen" title="Lápiz">✎</button>
+        <button data-tool="big" title="Pincel gordo">●</button>
+        <button data-tool="eraser" title="Goma">▭</button>
+        <button data-tool="clear" title="Borrar todo">✕</button>
+      </div>
+      <canvas id="cv" width="900" height="640" aria-label="Lienzo para dibujar"></canvas>
+      <form class="paint-form" name="contacto" method="POST" data-netlify="true" id="paintForm">
+        <label for="pn">Nombre</label><input id="pn" name="nombre" required>
+        <label for="pe">Email</label><input id="pe" name="email" type="email" required>
+        <label for="pm">Mensaje</label><textarea id="pm" name="mensaje" placeholder="Cuéntame tu proyecto…"></textarea>
+        <input type="hidden" name="dibujo" id="pd">
+        <button type="submit">Enviar dibujo + mensaje</button>
       </form>
     </div>
-  </section>
+    <div class="palette" id="palette"></div>
+    <div class="paint-status">Para obtener ayuda, haz clic en Bea.</div>
+  </div>
+</section>
 
-  <section class="win" id="w-logros" data-title="Logros" hidden>
-    <div class="win__body">
-      <p class="note">Visita todo el escritorio para desbloquear tu premio.</p>
-      <ul class="achievements" id="achList"></ul>
-      <p class="reward" id="reward" hidden>🎉 ¡Partida completada! Tu premio te espera en el <button class="link" data-open="club">club</button>.</p>
+<!-- 4. UNE LOS PUNTOS -->
+<section class="demo" id="puntos">
+  <div class="label"><span class="num">4</span><h2>Une los puntos</h2><span class="where">Sobre mí</span></div>
+  <p class="desc">Un pasatiempo de cuaderno para presentarte. Une los puntos en orden y aparece tu primera cámara. Del mismo estilo podría haber una sopa de letras con «mezclas», «matices», «juego»…</p>
+  <div class="dots-stage">
+    <div class="dots-paper">
+      <svg id="dots" viewBox="0 0 400 300" role="img" aria-label="Pasatiempo: une los puntos para dibujar una cámara">
+        <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+        <polyline id="line" points=""/>
+        <g class="reveal" id="reveal">
+          <circle cx="200" cy="180" r="48" fill="none" stroke="#e63e2f" stroke-width="5" filter="url(#rough)"/>
+          <circle cx="200" cy="180" r="24" fill="#e63e2f" opacity=".25"/>
+          <rect x="290" y="125" width="28" height="14" fill="#e63e2f" opacity=".6"/>
+        </g>
+        <g id="dotGroup"></g>
+      </svg>
     </div>
-  </section>
+    <div class="dots-copy">
+      <h3>Mi primera cámara, 2009</h3>
+      <p>Empecé con una cámara en 2009. El bachillerato artístico me enamoró del arte…</p>
+      <p class="dots-done" id="dotsDone">empieza por el 1 ✎</p>
+    </div>
+  </div>
+</section>
 
-  <!-- aviso de logro -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- 5. VHS -->
+<section class="demo" id="vhs">
+  <div class="label"><span class="num">5</span><h2>Videoteca VHS</h2><span class="where">Portfolio</span></div>
+  <p class="desc">Cada proyecto es una cinta en la estantería: la sacas y ves su ficha. Se puede combinar con un álbum de fotos para los trabajos de fotografía.</p>
+  <div class="shelf" id="shelf">
+    <button class="tape t1" data-i="0"><span class="spine">Nobody is perfect</span><span class="yr">2017</span></button>
+    <button class="tape t2" data-i="1"><span class="spine">Amalgama</span><span class="yr">2022</span></button>
+    <button class="tape t3" data-i="2"><span class="spine">Ecomedia</span><span class="yr">—</span></button>
+    <button class="tape t4" data-i="3"><span class="spine">Proyecto 04</span><span class="yr">????</span></button>
+    <button class="tape t5" data-i="4"><span class="spine">Proyecto 05</span><span class="yr">????</span></button>
+  </div>
+  <div class="tape-card" id="tapeCard">
+    <div class="cover" id="tcCover">elige una cinta</div>
+    <div><h3 id="tcTitle">Videoteca</h3><p id="tcText">Saca una cinta de la estantería para ver el proyecto.</p></div>
+  </div>
+</section>
 
-  <!-- barra de tareas -->
-  <footer class="taskbar">
-    <button class="taskbar__start" id="menuBtn" aria-expanded="false" aria-controls="classic">▶ Inicio</button>
-    <div class="taskbar__tabs" id="tabs"></div>
-    <button class="taskbar__ach" data-open="logros"><span id="achCount">0/7</span> logros</button>
-    <span class="taskbar__clock" id="clock">--:--</span>
-  </footer>
+</main>
+<footer class="end">fin de los bocetos · dime cuál te enamora ♥</footer>
 
-  <!-- menú clásico, para quien no quiera jugar -->
-  <nav class="classic paper" id="classic" hidden aria-label="Menú">
-    <p class="classic__title">Menú</p>
-    <button data-open="sobremi">Sobre mí</button>
-    <button data-open="portfolio">Portfolio</button>
-    <button data-open="beavision">Beavisión</button>
-    <button data-open="aprender">Aprender</button>
-    <button data-open="colabora">Colabora conmigo</button>
-    <button data-open="club">Club</button>
-    <hr>
-    <button data-open="antonia" class="classic__antonia">Antonia Estudio</button>
-  </nav>
-</div>
+<script>
+(function(){
+  /* ---------- 1. consola ---------- */
+  var MODES=[
+    {t:'NUEVA PARTIDA',p:'¿Primera vez? Te presento a Bea: quién soy, de dónde vengo y qué me apasiona.'},
+    {t:'CONTINUAR',p:'¿Ya me conoces? Salta a lo que hago: crear, enseñar y acompañar.'},
+    {t:'TRABAJA CONMIGO',p:'Elige modo: misión conjunta, partida rápida o modo exploración.'}
+  ];
+  var screen=document.getElementById('hhScreen'), led=document.getElementById('led'), current=null;
+  function screenText(h,p,extra){
+    screen.innerHTML='';
+    var a=document.createElement('h3');a.textContent=h;screen.appendChild(a);
+    var b=document.createElement('p');b.textContent=p;screen.appendChild(b);
+    if(extra){var c=document.createElement('p');c.className='blink';c.style.marginTop='.8rem';c.textContent=extra;screen.appendChild(c);}
+  }
+  var idle=screen.innerHTML;
+  document.querySelectorAll('.cart').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.cart').forEach(function(o){o.classList.remove('in')});
+      c.classList.add('in'); current=+c.dataset.mode; led.classList.add('on');
+      screenText('cargando…','',null);
+      setTimeout(function(){var m=MODES[current];screenText(m.t,m.p,'pulsa A ▶');},500);
+    });
+  });
+  document.getElementById('btnA').addEventListener('click',function(){
+    if(current===null){screenText('¡UPS!','primero inserta un cartucho','◀ elige uno');return;}
+    screenText('¡ALLÁ VAMOS!','(aquí entrarías en la sección «'+MODES[current].t.toLowerCase()+'»)',null);
+  });
+  document.getElementById('btnB').addEventListener('click',function(){
+    current=null;led.classList.remove('on');screen.innerHTML=idle;
+    document.querySelectorAll('.cart').forEach(function(o){o.classList.remove('in')});
+  });
 
-<script src="js/escritorio.js"></script>
+  /* ---------- 2. teletexto ---------- */
+  var PAGES={
+    100:{c:'',t:'BEAVISIÓN',rows:[['Pixel y Papel','200'],['Programas','300'],['Parrilla de la semana','310'],['Únete al club','400']],foot:'Tu canal de tele para aprender a mirar y aprender a crear.'},
+    200:{c:'r',t:'PIXEL Y PAPEL',rows:[['Último episodio','201'],['Materiales que uso','202'],['El escritorio de collage','203']],foot:'Collage, píxel y manualidades. Aquí vive el escritorio de papel.'},
+    300:{c:'g',t:'PROGRAMAS',rows:[['Pixel y Papel','200'],['Programa 02 (por definir)','320'],['Programa 03 (por definir)','330']],foot:'Cuéntame el resto de programas y los añado.'},
+    400:{c:'',t:'CLUB',rows:[['Estrenos antes que nadie','401'],['Talleres','402']],foot:'Insert coin: deja tu email y te aviso.'}
+  };
+  var body=document.getElementById('ttxBody'), pg=document.getElementById('ttxPg');
+  function go(n){
+    var p=PAGES[n]; pg.textContent='P'+n; body.innerHTML='';
+    if(!p){var e=document.createElement('p');e.textContent='Página '+n+' no encontrada. Prueba 100, 200, 300 o 400.';body.appendChild(e);return;}
+    var h=document.createElement('div');h.className='ttx-title '+p.c;h.textContent=p.t;body.appendChild(h);
+    p.rows.forEach(function(r){var d=document.createElement('div');d.className='ttx-row';
+      var a=document.createElement('span');a.textContent=r[0];var b=document.createElement('span');b.textContent=r[1];
+      d.appendChild(a);d.appendChild(b);d.addEventListener('click',function(){go(+r[1])});body.appendChild(d);});
+    var f=document.createElement('p');f.style.marginTop='1rem';f.textContent=p.foot;body.appendChild(f);
+  }
+  go(100);
+  document.querySelectorAll('.ttx-bar button').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.pg)})});
+  document.getElementById('ttxForm').addEventListener('submit',function(e){e.preventDefault();var v=+document.getElementById('ttxIn').value;if(v)go(v);});
+  function clk(){var d=new Date();document.getElementById('ttxClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  clk();setInterval(clk,30000);
+
+  /* ---------- 3. paint ---------- */
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  document.fonts.ready.then(function(){ctx.fillStyle='#e63e2f';ctx.font='42px "Permanent Marker", cursive';ctx.fillText('hola bea :)',40,80);});
+  var COLORS=['#1a1a1a','#e63e2f','#f6b3aa','#ffd23f','#b8e04c','#3f9a5e','#2b58d6','#263a73','#7b3fe4','#ff8a3d','#8a5a33','#ffffff'];
+  var color='#e63e2f', size=6, tool='pen', drawing=false, last=null;
+  var pal=document.getElementById('palette');
+  COLORS.forEach(function(c,i){var b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','Color '+c);if(c===color)b.classList.add('on');
+    b.addEventListener('click',function(){color=c;pal.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(tool==='eraser')setTool('pen');});pal.appendChild(b);});
+  function setTool(t){
+    if(t==='clear'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);return;}
+    tool=t;size=t==='big'?18:t==='eraser'?28:6;
+    document.querySelectorAll('.tools button').forEach(function(b){b.classList.toggle('on',b.dataset.tool===t)});
+  }
+  document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){setTool(b.dataset.tool)})});
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+  cv.addEventListener('pointerdown',function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);
+    ctx.strokeStyle=tool==='eraser'?'#fff':color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  cv.addEventListener('pointerup',function(){drawing=false});
+  document.getElementById('paintForm').addEventListener('submit',function(e){
+    e.preventDefault(); // boceto: en la versión real el dibujo viaja con el formulario
+    document.getElementById('pd').value=cv.toDataURL('image/png');
+    document.querySelector('.paint-status').textContent='✓ (boceto) Mensaje y dibujo listos para enviar.';
+  });
+
+  /* ---------- 4. une los puntos ---------- */
+  var PTS=[[60,110],[140,110],[160,80],[240,80],[260,110],[340,110],[340,250],[60,250]];
+  var g=document.getElementById('dotGroup'), line=document.getElementById('line'), next=0, path=[];
+  var NS='http://www.w3.org/2000/svg';
+  PTS.forEach(function(p,i){
+    var d=document.createElementNS(NS,'g');d.setAttribute('class','dot'+(i===0?' next':''));d.setAttribute('tabindex','0');d.setAttribute('role','button');d.setAttribute('aria-label','Punto '+(i+1));
+    var hit=document.createElementNS(NS,'circle');hit.setAttribute('class','hit');hit.setAttribute('cx',p[0]);hit.setAttribute('cy',p[1]);hit.setAttribute('r',18);
+    var pt=document.createElementNS(NS,'circle');pt.setAttribute('class','pt');pt.setAttribute('cx',p[0]);pt.setAttribute('cy',p[1]);pt.setAttribute('r',6);
+    var tx=document.createElementNS(NS,'text');tx.setAttribute('x',p[0]+(p[0]>200?10:-24));tx.setAttribute('y',p[1]-10);tx.textContent=i+1;
+    d.appendChild(hit);d.appendChild(pt);d.appendChild(tx);g.appendChild(d);
+    function act(){clickDot(i)}
+    d.addEventListener('click',act);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+  });
+  var dots=g.querySelectorAll('.dot'), msg=document.getElementById('dotsDone');
+  function clickDot(i){
+    var target=next%PTS.length;
+    if(i!==target){msg.textContent='¡ese no! busca el '+(target+1);return;}
+    dots[i].classList.add('done');dots[i].classList.remove('next');
+    path.push(PTS[i].join(','));
+    if(next===PTS.length){ // cerrar la figura volviendo al 1
+      line.setAttribute('points',path.join(' '));
+      document.getElementById('reveal').classList.add('on');
+      msg.textContent='¡logro: aprender a mirar! 📷';next++;return;
+    }
+    line.setAttribute('points',path.join(' '));
+    next++;
+    var n=next%PTS.length;dots[n].classList.add('next');
+    msg.textContent=next<PTS.length?'sigue: '+(next+1):'¡vuelve al 1 para cerrar!';
+  }
+
+  /* ---------- 5. VHS ---------- */
+  var TAPES=[
+    {t:'Nobody is perfect',y:'2017 · cortometraje',p:'Un corto sobre mi compañero del súper. El primero que sentí completamente mío; llegaron los primeros premios en festivales.',c:'#f6b3aa'},
+    {t:'Amalgama',y:'2022 · CCCB y Dones Visuals',p:'De dónde vengo, qué llevo conmigo, qué quiero hacer como artista. Raíces, memoria familiar, el cuerpo.',c:'#ffd23f'},
+    {t:'Ecomedia',y:'— · por completar',p:'Ficha pendiente: cuéntame de qué va.',c:'#bfe3f5'},
+    {t:'Proyecto 04',y:'por definir',p:'Aquí irá otro proyecto.',c:'#b8e04c'},
+    {t:'Proyecto 05',y:'por definir',p:'Aquí irá otro proyecto.',c:'#fff'}
+  ];
+  document.querySelectorAll('.tape').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tape').forEach(function(o){o.classList.remove('out')});b.classList.add('out');
+    var d=TAPES[+b.dataset.i];var cov=document.getElementById('tcCover');cov.textContent=d.t;cov.style.setProperty('--c',d.c);
+    document.getElementById('tcTitle').textContent=d.t+' · '+d.y;document.getElementById('tcText').textContent=d.p;
+  })});
+})();
+</script>
 </body>
 </html>
