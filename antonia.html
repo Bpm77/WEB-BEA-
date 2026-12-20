@@ -6,6 +6,7 @@
 <title>Antonia Estudio · Bea</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/base.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -16,14 +17,7 @@
 body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;background:var(--paper)}
 a{color:inherit}
 
-/* ---- barra 1: Bea ---- */
-.bar-bea{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.5rem;background:var(--paper);border-bottom:3px solid var(--ink);flex-wrap:wrap}
-.logo-bea{font-family:var(--mono);font-weight:700;font-size:1.5rem;text-decoration:none}
-.logo-bea span{color:var(--red)}
-.bar-bea nav{display:flex;gap:.2rem;flex-wrap:wrap}
-.bar-bea nav a{font-family:var(--pixel);font-size:.78rem;text-decoration:none;padding:.35rem .6rem;text-transform:uppercase}
-.bar-bea nav a:hover{background:var(--red);color:#fff}
-
+.bar-bea{position:relative}
 /* ---- barra 2: Antonia Estudio ---- */
 .bar-antonia{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.55rem 1.5rem;background:var(--blue);color:#fff;flex-wrap:wrap;
   box-shadow:0 4px 0 var(--ink)}
@@ -106,12 +100,12 @@ footer{background:var(--blue);color:#fff;padding:1.5rem;text-align:center;font-f
 </head>
 <body>
 
-<!-- BARRA 1 · Bea (marca personal) -->
+<!-- BARRA 1 · Bea -->
+<a class="skip" href="#main">Saltar al contenido</a>
 <header class="bar-bea">
-  <a class="logo-bea" href="index.html">bea<span>.</span></a>
-  <nav aria-label="Bea">
-    <a href="#">Sobre mí</a><a href="#">Portfolio</a><a href="#">Beavisión</a><a href="#">Aprender</a><a href="#">Colabora</a><a href="#">Contacto</a>
-  </nav>
+  <a class="logo-bea" href="index.html" aria-label="Bea, inicio">bea<span>.</span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html">Aprender</a><a href="colabora.html">Colabora</a><a href="contacto.html">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
 </header>
 
 <!-- BARRA 2 · Antonia Estudio -->
@@ -122,9 +116,8 @@ footer{background:var(--blue);color:#fff;padding:1.5rem;text-align:center;font-f
   </nav>
 </div>
 
-<p class="note-top">boceto · la barra azul solo aparece en las páginas de Antonia Estudio</p>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="intro" id="espacio">
     <div>
       <h1>Vienes<br>y hacemos.<em>aprender a mirar, en analógico</em></h1>
@@ -157,6 +150,7 @@ footer{background:var(--blue);color:#fff;padding:1.5rem;text-align:center;font-f
 </main>
 
 <footer>Antonia Estudio · Sants, Barcelona · un proyecto de bea.</footer>
+<script src="js/menu.js"></script>
 
 <script>
 (function(){

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Bea</title>
+<meta name="description" content="Escríbele a Bea y déjale un dibujo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+
+.head{padding:3rem 0 1.5rem}
+.head p{max-width:640px}
+.paint{background:#c3c3c3;border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.15)}
+.paint-bar{background:#263a73;color:#fff;font-family:var(--pixel);font-size:.8rem;padding:.3rem .6rem;display:flex;justify-content:space-between}
+.paint-menu{font-size:.85rem;padding:.2rem .6rem;display:flex;gap:1rem;border-bottom:2px solid #888}
+.paint-main{display:grid;grid-template-columns:52px 1fr 300px;gap:6px;padding:6px}
+.tools{display:grid;gap:4px;align-content:start}
+.tools button{height:38px;border:2px solid;border-color:#fff #555 #555 #fff;background:#c3c3c3;font-size:1.05rem;cursor:pointer}
+.tools button.on{border-color:#555 #fff #fff #555;background:#ddd}
+canvas{background:#fff;width:100%;height:auto;aspect-ratio:900/640;border:2px solid;border-color:#555 #fff #fff #555;touch-action:none;cursor:crosshair;display:block}
+.pform{background:#efefef;padding:.9rem;border:2px solid;border-color:#555 #fff #fff #555;display:flex;flex-direction:column;gap:.45rem}
+.pform label{font-family:var(--pixel);font-size:.68rem}
+.pform input,.pform textarea,.pform select{font:inherit;font-size:.95rem;border:2px solid var(--ink);padding:.4rem .55rem;width:100%;background:#fff}
+.pform textarea{min-height:110px;resize:vertical}
+.pform .consent{font-family:var(--body);font-size:.8rem;display:flex;gap:.4rem;align-items:flex-start}
+.pform .consent input{width:auto}
+.palette{display:flex;flex-wrap:wrap;gap:3px;padding:6px;border-top:2px solid #888}
+.palette button{width:28px;height:24px;border:2px solid;border-color:#555 #fff #fff #555;cursor:pointer}
+.palette button.on{outline:3px solid var(--ink)}
+.status{font-size:.8rem;padding:.25rem .6rem;border-top:2px solid #888;min-height:1.7rem}
+.other{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.other a{font-family:var(--pixel);font-size:.8rem}
+@media (max-width:900px){.paint-main{grid-template-columns:44px 1fr}.pform{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar-bea">
+  <a class="logo-bea" href="index.html" aria-label="Bea, inicio">bea<span>.</span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html">Aprender</a><a href="colabora.html">Colabora</a><a href="contacto.html" aria-current="page">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
+</header>
+<main id="main">
+
+<section class="wrap head">
+  <h1 class="title">Contacta conmigo</h1>
+  <p>Cuéntame tu proyecto, tu idea o simplemente salúdame. Y ya que estás, <span class="hand">dibújame algo</span>: quien escribe también crea. El dibujo me llega junto a tu mensaje.</p>
+</section>
+<section class="wrap" aria-label="Formulario de contacto en Paint">
+  <div class="paint">
+    <div class="paint-bar"><span>sin título - Paint · escríbeme</span><span aria-hidden="true">_ □ ×</span></div>
+    <div class="paint-menu" aria-hidden="true"><span>Archivo</span><span>Edición</span><span>Ver</span><span>Imagen</span><span>Ayuda</span></div>
+    <div class="paint-main">
+      <div class="tools" role="toolbar" aria-label="Herramientas de dibujo">
+        <button class="on" data-tool="pen" aria-label="Lápiz" title="Lápiz">✎</button>
+        <button data-tool="big" aria-label="Pincel gordo" title="Pincel gordo">●</button>
+        <button data-tool="eraser" aria-label="Goma" title="Goma">▭</button>
+        <button data-tool="clear" aria-label="Borrar todo" title="Borrar todo">✕</button>
+      </div>
+      <canvas id="cv" width="900" height="640" aria-label="Lienzo para dibujar (opcional)"></canvas>
+      <form class="pform" id="pform" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+        <input type="hidden" name="form-name" value="contacto">
+        <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+        <label for="pn">Nombre</label><input id="pn" name="nombre" required autocomplete="name">
+        <label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email">
+        <label for="pt">Te escribo por</label>
+        <select id="pt" name="motivo">
+          <option>Colaborar en un proyecto</option><option>Una sesión o retrato</option><option>Talleres</option><option>Antonia Estudio</option><option>Beavisión</option><option>Otra cosa</option>
+        </select>
+        <label for="pm">Mensaje</label><textarea id="pm" name="mensaje" required placeholder="Cuéntame…"></textarea>
+        <input type="file" name="dibujo" id="pd" hidden accept="image/png">
+        <label class="consent"><input type="checkbox" name="consentimiento" required> Acepto que Bea use estos datos para responderme.</label>
+        <button class="btn" type="submit">Enviar mensaje + dibujo</button>
+      </form>
+    </div>
+    <div class="palette" id="palette" role="group" aria-label="Colores"></div>
+    <div class="status" id="status" role="status">Para obtener ayuda, haz clic en Bea.</div>
+  </div>
+  <div class="other"><a href="antonia.html">¿Quieres reservar en Antonia Estudio? →</a></div>
+</section>
+
+</main>
+<footer class="foot">
+  <nav aria-label="Pie"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="antonia.html">Antonia Estudio</a><a href="contacto.html">Contacto</a></nav>
+  <span>aprender a mirar, aprender a crear · bea · <span class="year">2026</span></span>
+</footer>
+<script src="js/menu.js"></script>
+<script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dirty=false;
+  function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);dirty=false;}
+  blank();
+  document.fonts.ready.then(function(){if(!dirty){ctx.fillStyle='#e63e2f';ctx.font='42px "Permanent Marker", cursive';ctx.fillText('hola bea :)',40,80);}});
+  var COLORS=['#1a1a1a','#e63e2f','#f6b3aa','#ffd23f','#b8e04c','#3f9a5e','#2b58d6','#263a73','#7b3fe4','#ff8a3d','#8a5a33','#ffffff'];
+  var color='#e63e2f',size=6,tool='pen',drawing=false,last=null,pal=document.getElementById('palette');
+  COLORS.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label','Color '+c);if(c===color)b.classList.add('on');
+    b.addEventListener('click',function(){color=c;pal.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(tool==='eraser')setTool('pen');});pal.appendChild(b);});
+  function setTool(t){if(t==='clear'){blank();return;}tool=t;size=t==='big'?18:t==='eraser'?28:6;
+    document.querySelectorAll('.tools button').forEach(function(b){b.classList.toggle('on',b.dataset.tool===t)});}
+  document.querySelectorAll('.tools button').forEach(function(b){b.addEventListener('click',function(){setTool(b.dataset.tool)})});
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+  cv.addEventListener('pointerdown',function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);dirty=true;
+    ctx.strokeStyle=tool==='eraser'?'#fff':color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  cv.addEventListener('pointerup',function(){drawing=false});
+
+  var f=document.getElementById('pform'),st=document.getElementById('status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Enviando…';
+    cv.toBlob(function(blob){
+      var fd=new FormData(f);
+      if(blob)fd.set('dibujo',blob,'dibujo.png');
+      fetch('/',{method:'POST',body:fd}).then(function(r){
+        if(!r.ok)throw 0;
+        st.textContent='✓ ¡Recibido! Te contesto pronto. Gracias por el dibujo.';f.reset();btn.disabled=false;
+      }).catch(function(){st.textContent='No se ha podido enviar. Prueba otra vez en un rato.';btn.disabled=false;});
+    },'image/png');
+  });
+})();
+</script>
+</body>
+</html>

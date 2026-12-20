@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre mí · Bea</title>
+<meta name="description" content="La historia de Bea: dolor, identidad, arte y educación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+
+.top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:3rem 0 2rem}
+.top .intro{font-size:1.05rem}
+.dots-paper{background:#fff;padding:1rem;transform:rotate(-1.5deg);box-shadow:6px 8px 0 rgba(0,0,0,.12);position:relative;background-image:linear-gradient(#e8e8e8 1px,transparent 1px),linear-gradient(90deg,#e8e8e8 1px,transparent 1px);background-size:22px 22px}
+.dots-paper::before,.dots-paper::after{content:"";position:absolute;top:-10px;width:80px;height:24px;background:rgba(255,210,63,.75)}
+.dots-paper::before{left:10%;transform:rotate(-6deg)}.dots-paper::after{right:10%;transform:rotate(5deg)}
+.dots-paper .cap{font-family:var(--mono);font-weight:700;font-size:.85rem;text-transform:uppercase;margin:0 0 .3rem}
+svg#dots{width:100%;height:auto;display:block}
+.dot{cursor:pointer;outline:none}.dot circle.hit{fill:transparent}.dot circle.pt{fill:var(--ink)}
+.dot.done circle.pt{fill:var(--red)}.dot.next circle.pt{animation:pulse 1s infinite}
+.dot:focus-visible circle.hit{stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}
+@keyframes pulse{50%{r:9}}
+.dot text{font-family:var(--mono);font-size:15px;fill:var(--ink);pointer-events:none}
+#line{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.reveal{opacity:0;transition:opacity .8s}.reveal.on{opacity:1}
+.dots-msg{font-family:var(--marker);color:var(--red);font-size:1.3rem;min-height:2rem;margin:.4rem 0 0}
+.partida{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:start;padding:3rem 0;border-top:2px dashed #bbb}
+.partida h2{font-family:var(--mono);font-size:1.3rem;margin:0 0 1rem;text-transform:uppercase}
+.partida p{margin:0 0 1rem}
+.inverse{background:var(--ink);color:#fff;padding:0 .2em}
+.duo{list-style:none;padding:0 0 0 1.5rem;margin:1.5rem 0}
+.duo li{margin-bottom:.5rem}
+.polaroid{margin:0;background:#fff;padding:12px 12px 48px;box-shadow:6px 8px 0 rgba(0,0,0,.12);transform:rotate(3deg)}
+.polaroid img{aspect-ratio:3/4;object-fit:cover;object-position:right top;width:100%}
+.polaroid figcaption{font-family:var(--marker);font-size:1.2rem;position:absolute;bottom:10px;left:16px}
+.tabs-sec{padding:3rem 0;border-top:2px dashed #bbb}
+.tablist{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+.tablist button{font-family:var(--pixel);font-size:.8rem;background:#fff;border:3px solid var(--ink);padding:.5rem 1rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-transform:uppercase}
+.tablist button[aria-selected=true]{background:var(--red);color:#fff}
+.panel{max-width:760px}
+.panel p{margin:0 0 1rem}
+.panel .year{font-family:var(--mono);font-weight:700;color:var(--red)}
+.end{font-family:var(--marker);color:var(--red);font-size:1.4rem}
+.sheet{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1.5rem;display:grid;grid-template-columns:160px 1fr;gap:1.5rem}
+.sheet img{border:3px solid var(--ink);aspect-ratio:1;object-fit:cover;object-position:right top;image-rendering:auto}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0}
+.sheet dt{font-family:var(--pixel);font-size:.72rem;padding-top:.25rem}
+.sheet dd{margin:0}
+.stat{display:inline-block;height:10px;background:var(--red);vertical-align:middle;margin-right:.4rem;border:2px solid var(--ink)}
+.draft{font-family:var(--marker);color:#888;font-size:.95rem;margin-top:1rem}
+.edu{list-style:none;padding:0;margin:0}
+.edu li{padding:.7rem 0;border-bottom:2px dotted #bbb;display:grid;grid-template-columns:110px 1fr;gap:1rem}
+.edu .y{font-family:var(--mono);font-weight:700;color:var(--red)}
+.edu b{display:block}
+.awards{padding:3rem 0;border-top:2px dashed #bbb}
+.awards details{background:#fff;border:3px solid var(--ink);margin-bottom:.8rem;box-shadow:4px 4px 0 var(--ink);max-width:760px}
+.awards summary{font-family:var(--mono);font-weight:700;font-size:1.2rem;text-transform:uppercase;padding:.8rem 1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.awards summary::-webkit-details-marker{display:none}
+.awards summary::after{content:"+";font-family:var(--pixel)}
+.awards details[open] summary::after{content:"–"}
+.awards details p{margin:0;padding:0 1rem 1rem}
+@media (max-width:900px){.top,.partida{grid-template-columns:1fr}.polaroid{max-width:280px}.sheet{grid-template-columns:1fr}.sheet img{max-width:160px}.edu li{grid-template-columns:1fr;gap:.2rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar-bea">
+  <a class="logo-bea" href="index.html" aria-label="Bea, inicio">bea<span>.</span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal"><a href="sobre-mi.html" aria-current="page">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html">Aprender</a><a href="colabora.html">Colabora</a><a href="contacto.html">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
+</header>
+<main id="main">
+
+<section class="wrap top" aria-labelledby="t">
+  <div>
+    <h1 class="title" id="t">Sobre mí</h1>
+    <p class="intro">Mi historia tiene mucho que ver con el <span class="uline">dolor</span> y la <span class="uline">identidad</span>, y gracias al arte y la educación he podido convertir todo eso en placer y saber de dónde vengo, quién soy y qué es lo que quiero aportar con el trabajo de todos estos años.</p>
+    <p class="hand">Antes de leer, une los puntos →</p>
+  </div>
+  <div class="dots-paper">
+    <p class="cap">Pasatiempo nº 1 · une los puntos</p>
+    <svg id="dots" viewBox="0 0 400 300" role="group" aria-label="Pasatiempo: une los puntos del 1 al 8 para dibujar una cámara">
+      <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+      <polyline id="line" points=""/>
+      <g class="reveal" id="reveal" aria-hidden="true">
+        <circle cx="200" cy="180" r="48" fill="none" stroke="#e63e2f" stroke-width="5" filter="url(#rough)"/>
+        <circle cx="200" cy="180" r="24" fill="#e63e2f" opacity=".25"/>
+        <rect x="290" y="125" width="28" height="14" fill="#e63e2f" opacity=".6"/>
+      </g>
+      <g id="dotGroup"></g>
+    </svg>
+    <p class="dots-msg" id="dotsMsg" aria-live="polite">empieza por el 1 ✎</p>
+  </div>
+</section>
+
+<section class="wrap partida" aria-labelledby="np">
+  <div>
+    <h2 id="np">Nueva partida:</h2>
+    <p>Encantada, soy <strong>Bea</strong>,</p>
+    <p>Las presentaciones siempre me han parecido muy <span class="uline">curiosas</span> porque parece que cuando empezamos a contar nuestra historia a alguien tenemos que empezar por el trabajo, ¿y la de cosas que nos perdemos de las historias por colocarlo todo en <span class="inverse">blanco</span> o <strong>negro</strong>?</p>
+    <p>¿Y si nos preguntáramos qué es lo que más nos gusta o nos apasiona?</p>
+    <p><strong>Empiezo.</strong></p>
+    <p>Soy una friki de las <span class="circle">mezclas</span>, las historias y sus <span class="circle">matices</span>, me encanta investigar a través de mi cámara, del <strong>arte</strong>, el <strong>juego</strong> y la <strong>comunicación</strong>, las identidades y las historias que hay detrás de esas palabras.</p>
+    <p>Nací en el 1993, he crecido entre lo analógico y lo digital, supongo que por eso me encanta la dualidad:</p>
+    <ul class="duo">
+      <li><span class="uline">Entre crear y acompañar,</span></li>
+      <li><span class="uline">dentro de aprender y enseñar,</span></li>
+      <li><span class="uline">a través del arte, la comunicación, los juegos, las emociones, la tecnología…</span></li>
+    </ul>
+    <p>…en el fondo, todo va de aprender a mirar y aprender a crear.</p>
+    <p><strong>Encantada de que estés aquí. Bienvenida a la partida.</strong></p>
+  </div>
+  <figure class="polaroid tape">
+    <img src="img/bea.jpg" alt="Retrato de Bea con los brazos cruzados">
+    <figcaption>player 1: bea</figcaption>
+  </figure>
+</section>
+
+<section class="wrap tabs-sec" aria-labelledby="hist">
+  <h2 class="title" id="hist">Elige cómo leerme</h2>
+  <div class="tablist" role="tablist" aria-label="Formas de leer mi historia">
+    <button role="tab" id="tab-h" aria-controls="p-h" aria-selected="true">Modo historia</button>
+    <button role="tab" id="tab-f" aria-controls="p-f" aria-selected="false" tabindex="-1">Ficha de personaje</button>
+    <button role="tab" id="tab-e" aria-controls="p-e" aria-selected="false" tabindex="-1">Formación</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-h" aria-labelledby="tab-h">
+    <p><span class="year">1993.</span> Nací en el Baix Llobregat. Siempre fui una niña a la que le encantaba jugar y no parar de moverme. Tenis, fútbol, tazos, música, gameboys (las girls no podíamos jugar), pero yo era una rebelde.</p>
+    <p><span class="year">2009.</span> La pelota de tenis dejó de botar. Una lesión de hernia discal me hizo parar de moverme con 16 añitos y me presentó a mi nuevo compañero de juego: <strong>el dolor.</strong></p>
+    <p>Era difícil dejar de darle protagonismo, limitaba todo lo que hacía. Me refugié en el arte, mi primera cámara y mi grupo Scout en Badajoz. Fueron los sitios donde empecé a ver diferentes maneras de vivir, mucho más allá de mis prejuicios.</p>
+    <p>Vengo de una familia del sur que emigró a Barcelona. De arte no se hablaba mucho en casa (había cosas mucho más importantes que hacer). En el colegio me repetían bastante que no servía para estudiar. Pero sí servía para jugar, así que cogí a mi compi Dolores y empecé como en los videojuegos de lucha: apretando todos los botones, hasta entender qué teclas hacían algo. Cámaras, historias, arte, emociones… Bachillerato, Grado Superior, Universidad…</p>
+    <p><span class="year">2017.</span> En la universidad escribí un corto, <em>Nobody is perfect</em>, sobre mi compañero del súper en el que trabajaba los findes. El dolor seguía por ahí, y en este caso nos hizo conectar. Yo me estaba preguntando muchas cosas sobre mi identidad y entendí que el mundo no era blanco o negro. Y él empezaba una nueva etapa del viaje, dejando atrás tanto sufrimiento para dejarse ser quien realmente era.</p>
+    <p>Gracias a la cámara hice click con los botones: todo ese trabajo y mimo tenía un sentido. Más tarde llegaron un montón de oportunidades de compartir lo que habíamos hecho con diferentes públicos. ¿Tú sabes lo guapo que es que se genere una conversación, una reflexión, una emoción por algo que has hecho? Ahí el dolor empezó a tener menos protagonismo y apareció el placer, las ganas y la motivación.</p>
+    <p><span class="year">2018.</span> Empezamos una película como trabajo final de carrera. La autofinanciamos y la finalizamos. Aprendí muchísimo sobre dirigir, escribir, producir, crear. Me acompañó seis años…</p>
+    <p><span class="year">2022.</span> En medio de todo eso llegó <em>Amalgama</em>, producida por el CCCB y Dones Visuals. Una pregunta distinta: de dónde vengo, qué llevo conmigo, qué quiero hacer como artista. Mis raíces, la memoria familiar, el cuerpo. Otra forma de mirar hacia adentro.</p>
+    <p><span class="year">2023.</span> La peli casi se acaba, pero… nunca se estrenó. Toc, toc, soy el dolor, he vuelto. Vale, pero ahora te llamaré bloqueo :)</p>
+    <p>El proceso de la película me obligó a parar y replantearme los ritmos, las expectativas y mi manera de estar en este oficio. Entendí algo que no esperaba: crear no va solo de producir obras. Va de escuchar, acompañar procesos y abrir espacio para que otras personas encuentren su propia voz.</p>
+    <p>Desde entonces mi trabajo se mueve entre la creación audiovisual, la experimentación y la educación. Dirijo, fotografío, diseño talleres y construyo proyectos donde el juego y la cultura visual se convierten en herramientas para aprender a mirar y a contarnos otras historias.</p>
+    <p>La educación me ha enseñado cosas que nunca pensé que aprendería: videojuegos, tecnología, formas de mirar que no sabía que existían. Me ha dado la mezcla perfecta de botones para jugar. Y ahora enseño lo que fui aprendiendo.</p>
+    <p><span class="year">Hoy.</span> Estoy construyendo el espacio que siempre quise que existiera, donde crear y aprender audiovisual sin que nadie te diga que no es para ti. A través de <a href="antonia.html">Antonia Estudio</a>, Biivisual e Identificada, sigo buscando formas de que el arte llegue a más gente y de que más gente llegue al arte.</p>
+    <p class="end">Salgo a la luz. Tengo muchas cosas que contar.</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-f" aria-labelledby="tab-f" hidden>
+    <div class="sheet">
+      <img src="img/bea.jpg" alt="Avatar de Bea">
+      <dl>
+        <dt>Jugadora</dt><dd>Bea</dd>
+        <dt>Clase</dt><dd>Creadora audiovisual y profe</dd>
+        <dt>Nivel</dt><dd>Desde 1993 · Baix Llobregat</dd>
+        <dt>Base</dt><dd>Antonia Estudio, Sants</dd>
+        <dt>Objeto inicial</dt><dd>Una cámara (2009)</dd>
+        <dt>Habilidades</dt><dd>Dirigir, fotografiar, diseñar talleres, gamificar</dd>
+        <dt>Poder especial</dt><dd><span class="stat" style="width:90px"></span>Mezclar</dd>
+        <dt>Mirada</dt><dd><span class="stat" style="width:110px"></span>Aprender a mirar</dd>
+        <dt>Rival</dt><dd>El dolor, ahora llamado bloqueo</dd>
+        <dt>Misión</dt><dd>Que el arte llegue a más gente y que más gente llegue al arte</dd>
+      </dl>
+    </div>
+    <p class="draft">borrador: dime qué cambiarías de tu ficha</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-e" aria-labelledby="tab-e" hidden>
+    <ul class="edu">
+      <li><span class="y">2010–2012</span><span><b>Bachillerato Artístico</b>INS Maria Aurèlia Capmany. Fotografía, Historia del arte, Cultura audiovisual, Dibujo, Pintura, Filosofía.</span></li>
+      <li><span class="y">2012–2014</span><span><b>Realización Audiovisual</b>Sant Ignasi Jesuïtes. Realización televisiva, Producción, Edición. Prácticas como creadora de contenidos audiovisuales.</span></li>
+      <li><span class="y">2014–2018</span><span><b>Grado en Comunicación Audiovisual</b>Universitat Pompeu Fabra. Especialización en dirección y realización. Guion, narrativa, producción cinematográfica.</span></li>
+      <li><span class="y">2019–2020</span><span><b>Estrategia, Branding y Comunicación Creativa</b>Brother Escuela Creativos + Academia Bizz.</span></li>
+      <li><span class="y">2021–2022</span><span><b>Máster del Profesorado</b>UNIR. Especialización en procesos y medios de la información. Educación inclusiva.</span></li>
+      <li><span class="y">2022</span><span><b>Trauma Responsive Educator</b>Marie Delaney, Irlanda.</span></li>
+      <li><span class="y">2023–2024</span><span><b>Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA</b>Universitat Autònoma de Barcelona.</span></li>
+      <li><span class="y">2024</span><span><b>Gamificación aplicada a la educación</b></span></li>
+      <li><span class="y">2025</span><span><b>Narrativa para la realidad virtual</b>HAZ, RTVE Instituto.</span></li>
+      <li><span class="y">2025</span><span><b>Diseño y modelado 3D para animación</b>HAZ, RTVE Instituto.</span></li>
+      <li><span class="y">2025</span><span><b>TouchDesigner</b>Elekktronaut.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap awards" aria-labelledby="aw">
+  <h2 class="title" id="aw">Premios y reconocimientos</h2>
+  <p class="hand">abre cada uno</p>
+  <details><summary>Nobody is perfect</summary><p>Cortometraje documental, 2017. Ganador de la sección DOC-U del DocsBarcelona y mención especial en el Festival de Cinema de Menorca (2018), además de seleccionado en la Mostra de Films de Dones, Guadalajara, Morelia, Nahia Film Fest y Shortcat. <a href="nobody-is-perfect.html">Ver la cinta →</a></p></details>
+  <details><summary>Amalgama</summary><p>Corto documental experimental, 2022, dentro de «Simfonies de Ciutat» (CCCB y Dones Visuals). Estreno en el D'A Festival Cinema Barcelona y proyección en la Biennal de Pensament. <a href="amalgama.html">Ver la cinta →</a></p></details>
+  <details><summary>Ecomedia</summary><p>Texto por completar.</p></details>
+</section>
+
+</main>
+<footer class="foot">
+  <nav aria-label="Pie"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="antonia.html">Antonia Estudio</a><a href="contacto.html">Contacto</a></nav>
+  <span>aprender a mirar, aprender a crear · bea · <span class="year">2026</span></span>
+</footer>
+<script src="js/menu.js"></script>
+<script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+<script>
+(function(){
+  /* une los puntos */
+  var PTS=[[60,110],[140,110],[160,80],[240,80],[260,110],[340,110],[340,250],[60,250]];
+  var g=document.getElementById('dotGroup'),line=document.getElementById('line'),msg=document.getElementById('dotsMsg'),next=0,path=[],NS='http://www.w3.org/2000/svg';
+  PTS.forEach(function(p,i){
+    var d=document.createElementNS(NS,'g');d.setAttribute('class','dot'+(i===0?' next':''));d.setAttribute('tabindex','0');d.setAttribute('role','button');d.setAttribute('aria-label','Punto '+(i+1));
+    [['hit',18],['pt',6]].forEach(function(c){var e=document.createElementNS(NS,'circle');e.setAttribute('class',c[0]);e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);e.setAttribute('r',c[1]);d.appendChild(e);});
+    var t=document.createElementNS(NS,'text');t.setAttribute('x',p[0]+(p[0]>200?10:-24));t.setAttribute('y',p[1]-10);t.textContent=i+1;d.appendChild(t);
+    d.addEventListener('click',function(){hit(i)});d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(i);}});
+    g.appendChild(d);
+  });
+  var dots=g.querySelectorAll('.dot');
+  function hit(i){
+    if(next>PTS.length)return;
+    var target=next%PTS.length;
+    if(i!==target){msg.textContent='¡ese no! busca el '+(target+1);return;}
+    dots[i].classList.add('done');dots[i].classList.remove('next');path.push(PTS[i].join(','));line.setAttribute('points',path.join(' '));
+    if(next===PTS.length){document.getElementById('reveal').classList.add('on');msg.textContent='¡mi primera cámara! ahora sí, sigue leyendo ↓';next++;return;}
+    next++;var n=next%PTS.length;dots[n].classList.add('next');
+    msg.textContent=next<PTS.length?'sigue: '+(next+1):'¡vuelve al 1 para cerrar!';
+  }
+  /* pestañas */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i-1+tabs.length)%tabs.length]);});});
+})();
+</script>
+</body>
+</html>
