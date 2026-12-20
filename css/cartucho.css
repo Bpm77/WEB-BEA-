@@ -1,0 +1,26 @@
+/* Cartucho realista: cuerpo de plástico, estrías, etiqueta con brillo y flecha en relieve */
+.rc{--c:#c9433a;--art:linear-gradient(135deg,#ff7a5c,#ffd23f);position:relative;display:block;width:var(--w,160px);aspect-ratio:57/65;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#1a1a1a;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25)) drop-shadow(6px 10px 10px rgba(0,0,0,.28));transition:transform .4s cubic-bezier(.5,-.5,.4,1.5),filter .3s,opacity .3s;-webkit-tap-highlight-color:transparent}
+.rc::before{content:"";position:absolute;inset:0;clip-path:polygon(0 2.5%,1.5% 0,88% 0,100% 9%,100% 97.5%,98.5% 100%,1.5% 100%,0 97.5%);
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+   linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0) 7%,rgba(255,255,255,0) 90%,rgba(0,0,0,.22)),
+   linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 20%,rgba(0,0,0,0) 85%,rgba(0,0,0,.25)),
+   var(--c)}
+.rc .rc-grip{position:absolute;left:8%;right:16%;top:3.5%;height:11%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 2px,rgba(255,255,255,.28) 2px 3px,transparent 3px 6px);border-radius:2px;opacity:.85}
+.rc .rc-recess{position:absolute;left:8%;right:8%;top:19%;bottom:15%;border-radius:4px;background:rgba(0,0,0,.18);box-shadow:inset 0 3px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 0 rgba(255,255,255,.25)}
+.rc .rc-label{position:absolute;inset:4%;border-radius:2px;overflow:hidden;background:#fbf8f0;display:flex;flex-direction:column;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.rc .rc-label::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.08) 28%,rgba(255,255,255,0) 50%,rgba(255,255,255,.12) 75%,rgba(255,255,255,0));pointer-events:none}
+.rc .rc-top{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:calc(var(--w,160px)*.075);text-align:center;padding:2% 0 1%;color:#333;letter-spacing:.02em}
+.rc .rc-art{flex:1;margin:0 5%;background:var(--art);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:6%;text-align:left}
+.rc .rc-art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px)}
+.rc .rc-art small{position:relative;font-family:var(--pixel);font-size:calc(var(--w,160px)*.048);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.rc .rc-art b{position:relative;font-family:var(--mono);font-size:calc(var(--w,160px)*.085);line-height:1.05;color:#fff;text-transform:uppercase;text-shadow:1px 1px 0 #1a1a1a,2px 2px 0 rgba(0,0,0,.35)}
+.rc .rc-foot{height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 6%;font-family:var(--pixel);font-size:calc(var(--w,160px)*.04);color:#666}
+.rc .rc-arrow{position:absolute;left:50%;bottom:4.5%;width:0;height:0;transform:translateX(-50%);border-left:calc(var(--w,160px)*.045) solid transparent;border-right:calc(var(--w,160px)*.045) solid transparent;border-top:calc(var(--w,160px)*.05) solid rgba(0,0,0,.25);filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+.rc:hover,.rc:focus-visible{transform:translateY(-10px) rotate(-2deg);outline:none}
+.rc:focus-visible{filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 6px #ffd23f) drop-shadow(6px 10px 10px rgba(0,0,0,.28))}
+.rc-red{--c:#c8423a;--art:radial-gradient(circle at 30% 35%,#fff3 0 8%,transparent 30%),radial-gradient(circle at 70% 40%,#ffd23f 0 14%,transparent 48%),radial-gradient(circle at 35% 70%,#ff5a7a 0 16%,transparent 50%),linear-gradient(160deg,#e63e2f,#7a1530)}
+.rc-blue{--c:#3557c4;--art:radial-gradient(circle at 35% 40%,#ff5a4e 0 16%,transparent 45%),radial-gradient(circle at 66% 60%,#ffd23f 0 14%,transparent 45%),radial-gradient(circle at 60% 28%,#b06cff 0 12%,transparent 42%),#2a1050}
+.rc-yellow{--c:#e7b52c;--art:radial-gradient(circle at 70% 30%,#b8e04c 0 14%,transparent 45%),radial-gradient(circle at 30% 62%,#5fd1ff 0 16%,transparent 48%),linear-gradient(160deg,#16553c,#0e2a22)}
+.rc-gray{--c:#9c9ca2}
+@media (prefers-reduced-motion:reduce){.rc{transition:none}}

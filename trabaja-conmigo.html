@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cartucho.css">
 <style>
 
 .tc{max-width:1120px;margin:0 auto;padding:2.2rem 1.25rem 4rem}
@@ -24,22 +25,10 @@
 /* estantería */
 .shelf{position:relative;display:flex;justify-content:center;gap:clamp(1rem,4vw,3.2rem);padding:2rem 1rem 0;margin-bottom:0}
 .shelf::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:18px;background:linear-gradient(#c9a878,#a9875a);border:3px solid var(--ink);border-radius:3px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
-.cg{--c:var(--blue);position:relative;width:clamp(150px,24vw,230px);aspect-ratio:23/26;background:var(--c);border:3px solid var(--ink);border-radius:10px 22px 6px 6px;cursor:pointer;padding:0;font:inherit;color:var(--ink);box-shadow:6px 7px 0 rgba(0,0,0,.2);transition:transform .45s cubic-bezier(.5,-.5,.4,1.5),filter .3s,opacity .3s;z-index:1}
-.cg::before{content:"bea pérez";position:absolute;top:5%;left:12%;right:12%;height:11%;border-radius:20px;background:rgba(0,0,0,.12);box-shadow:inset 0 2px 0 rgba(255,255,255,.25);font-family:Georgia,serif;font-size:clamp(.7rem,1.3vw,1rem);color:rgba(0,0,0,.35);display:grid;place-items:center}
-.cg::after{content:"";position:absolute;left:5%;right:5%;bottom:5%;height:5%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 5px,transparent 5px 10px);border-radius:2px}
-.cg .ridges{position:absolute;right:-3px;top:22%;width:9px;height:24%;background:repeating-linear-gradient(rgba(0,0,0,.3) 0 3px,transparent 3px 7px)}
-.cg .art{position:absolute;left:13%;right:13%;top:22%;bottom:16%;border:3px solid var(--ink);border-radius:4px;background:var(--art);display:flex;flex-direction:column;justify-content:flex-end;padding:.55rem;text-align:left;overflow:hidden}
-.cg .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.08) 0 2px,transparent 2px 4px);pointer-events:none}
-.cg .art small{font-family:var(--pixel);font-size:.62rem;color:#fff;text-shadow:1px 1px 0 var(--ink)}
-.cg .art b{font-family:var(--mono);font-size:clamp(.85rem,1.6vw,1.15rem);line-height:1.05;color:#fff;text-transform:uppercase;text-shadow:2px 2px 0 var(--ink)}
-.cg.c1{--c:#2b58d6;--art:radial-gradient(circle at 35% 40%,#ff5a4e 0 18%,transparent 45%),radial-gradient(circle at 65% 60%,#ffd23f 0 15%,transparent 45%),radial-gradient(circle at 60% 30%,#b06cff 0 12%,transparent 42%),#2a1050}
-.cg.c2{--c:#ffd23f;--art:radial-gradient(circle at 30% 35%,#fff 0 6%,transparent 30%),radial-gradient(circle at 70% 55%,#ff8a3d 0 16%,transparent 50%),linear-gradient(160deg,#e63e2f,#ff7aa8)}
-.cg.c3{--c:#e63e2f;--art:radial-gradient(circle at 70% 30%,#b8e04c 0 14%,transparent 45%),radial-gradient(circle at 30% 65%,#5fd1ff 0 16%,transparent 48%),#123a2a}
-.cg:hover,.cg:focus-visible{transform:translateY(-14px) rotate(-2deg);outline:none}
-.cg:focus-visible{box-shadow:0 0 0 4px var(--yellow),6px 7px 0 rgba(0,0,0,.2)}
-.shelf.has .cg{filter:grayscale(.7);opacity:.55}
-.shelf.has .cg[aria-expanded="true"]{filter:none;opacity:1;transform:translateY(-26px) scale(1.04)}
-.shelf.has .cg[aria-expanded="true"] .art b{color:var(--yellow)}
+.cg{--w:clamp(150px,22vw,215px)}
+.cg:hover,.cg:focus-visible{transform:translateY(-12px) rotate(-2deg)}
+.shelf.has .cg{opacity:.45;filter:grayscale(.8) drop-shadow(4px 6px 6px rgba(0,0,0,.2))}
+.shelf.has .cg[aria-expanded="true"]{opacity:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25)) drop-shadow(8px 14px 14px rgba(0,0,0,.3));transform:translateY(-24px) scale(1.04)}
 
 /* ranura + manual */
 .slot{margin:2.6rem auto 0;max-width:980px}
@@ -50,7 +39,7 @@
 .js .manual.on{display:block;animation:open .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes open{from{opacity:0;transform:translateY(-24px) rotate(-1deg)}}
 .manual{--c:var(--blue);background:#fffdf7;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);margin-bottom:2.4rem;position:relative}
-.manual.m2{--c:#e0a800}.manual.m3{--c:var(--red)}
+.manual.m2{--c:var(--red)}.manual.m3{--c:#d9a400}
 .manual .strip{background:var(--c);color:#fff;border-bottom:3px solid var(--ink);padding:.55rem 1.2rem;display:flex;justify-content:space-between;font-family:var(--pixel);font-size:.8rem;text-shadow:1px 1px 0 var(--ink)}
 .manual .in{padding:1.6rem 1.6rem 2rem;display:grid;grid-template-columns:1.35fr 1fr;gap:2rem}
 .manual h2{font-family:var(--mono);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1;margin:0 0 .3rem;text-transform:uppercase}
@@ -89,11 +78,7 @@
  .tc-head,.how{grid-template-columns:1fr}
  .manual .in{grid-template-columns:1fr;padding:1.2rem}
  .shelf{gap:.7rem;padding-top:1.4rem}
- .cg{width:31%}
- .cg .art{left:9%;right:9%;padding:.35rem}
- .cg .art small{display:none}
- .cg .art b{font-size:.6rem;text-shadow:1px 1px 0 var(--ink)}
- .cg::before{font-size:.55rem}
+ .cg{--w:28vw}
  .manual{box-shadow:6px 6px 0 var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){.cg,.manual.on,.slot .hint span,.tc-head .prompt i{animation:none;transition:none}}
@@ -116,9 +101,9 @@
   <p>Así es como trabajo. Cada proyecto tiene su propio modo de juego. Coge un cartucho ↓</p>
 </header>
 <div class="shelf" role="group" aria-label="Modos de juego">
-<button class="cg c1" type="button" id="cg-mision" aria-expanded="false" aria-controls="m-mision"><span class="ridges"></span><span class="art"><small>modo 01</small><b>Misión conjunta</b></span></button>
-<button class="cg c2" type="button" id="cg-partida" aria-expanded="false" aria-controls="m-partida"><span class="ridges"></span><span class="art"><small>modo 02</small><b>Partida rápida</b></span></button>
-<button class="cg c3" type="button" id="cg-exploracion" aria-expanded="false" aria-controls="m-exploracion"><span class="ridges"></span><span class="art"><small>modo 03</small><b>Modo exploración</b></span></button>
+<button class="rc cg rc-blue" type="button" id="cg-mision" aria-expanded="false" aria-controls="m-mision"><span class="rc-grip"></span><span class="rc-recess"><span class="rc-label"><span class="rc-top">bea pérez</span><span class="rc-art"><small>modo 01</small><b>Misión conjunta</b></span><span class="rc-foot"><span>BEA-M01</span><span>ESP</span></span></span></span><span class="rc-arrow"></span></button>
+<button class="rc cg rc-red" type="button" id="cg-partida" aria-expanded="false" aria-controls="m-partida"><span class="rc-grip"></span><span class="rc-recess"><span class="rc-label"><span class="rc-top">bea pérez</span><span class="rc-art"><small>modo 02</small><b>Partida rápida</b></span><span class="rc-foot"><span>BEA-M02</span><span>ESP</span></span></span></span><span class="rc-arrow"></span></button>
+<button class="rc cg rc-yellow" type="button" id="cg-exploracion" aria-expanded="false" aria-controls="m-exploracion"><span class="rc-grip"></span><span class="rc-recess"><span class="rc-label"><span class="rc-top">bea pérez</span><span class="rc-art"><small>modo 03</small><b>Modo exploración</b></span><span class="rc-foot"><span>BEA-M03</span><span>ESP</span></span></span></span><span class="rc-arrow"></span></button>
 </div>
 <div class="slot" aria-live="polite">
   <div class="hint" id="hint"><span>▲</span> Inserta un cartucho para leer su manual <span>▲</span></div>
