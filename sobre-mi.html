@@ -231,7 +231,9 @@ a.is:hover{background:var(--yellow)}
 .ach .cat{border:2px solid var(--k);color:var(--k);padding:.05rem .35rem}
 .ach .back b{font-family:var(--mono);font-size:1rem;line-height:1.2}
 .ach .back .sc{font-family:var(--marker);font-size:1rem}
-.ach .back .dd{font-size:.85rem;line-height:1.4}
+.ach .back .dd{font-size:.82rem;line-height:1.4;overflow:auto;min-height:0}
+.ach .back .dd ul{margin:0;padding-left:1.1em}
+.ach.exp .ach-in{height:250px}
 .ach .back .flip{margin-top:auto;font-family:var(--pixel);font-size:.6rem}
 .js-ach .ach{opacity:0;transform:translateY(16px) scale(.96)}
 .js-ach .ach.pop{opacity:1;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0)*1ms)}
@@ -446,7 +448,7 @@ a.is:hover{background:var(--yellow)}
 
   <div class="panel" role="tabpanel" id="p-e" aria-labelledby="tab-e" hidden>
     <div class="trophy">
-  <div class="tr-head"><div><span class="tr-t">🏆 PARTIDA GUARDADA</span><span class="tr-n"><b id="achF">11</b> logros · <b id="achX">6</b> misiones</span></div><div class="tr-bar" aria-hidden="true"><i></i></div></div>
+  <div class="tr-head"><div><span class="tr-t">🏆 PARTIDA GUARDADA</span><span class="tr-n"><b id="achF">11</b> logros · <b id="achX">13</b> misiones</span></div><div class="tr-bar" aria-hidden="true"><i></i></div></div>
   <div class="types" role="group" aria-label="Tipo"><button type="button" class="ty on" data-t="*" aria-pressed="true">Todo</button><button type="button" class="ty" data-t="f" aria-pressed="false">🏆 Formación</button><button type="button" class="ty" data-t="x" aria-pressed="false">★ Experiencia</button></div>
   <div class="filters" role="group" aria-label="Filtrar por área"><button type="button" class="fl on" data-f="*" aria-pressed="true">Todas las áreas</button><button type="button" class="fl" data-f="Arte" aria-pressed="false" style="--k:#e63e2f">Arte</button><button type="button" class="fl" data-f="Audiovisual" aria-pressed="false" style="--k:#2b58d6">Audiovisual</button><button type="button" class="fl" data-f="Comunicación" aria-pressed="false" style="--k:#ff8a3d">Comunicación</button><button type="button" class="fl" data-f="Educación" aria-pressed="false" style="--k:#3f9a5e">Educación</button><button type="button" class="fl" data-f="Tecnología" aria-pressed="false" style="--k:#7a4fd6">Tecnología</button></div>
   <ul class="achs" id="achs">
@@ -494,29 +496,57 @@ a.is:hover{background:var(--yellow)}
   <span class="front"><span class="ico" aria-hidden="true">🌀</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">TouchDesigner</b><span class="tt hand2">«Visuales en vivo»</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
   <span class="back"><span class="un">2025</span><b>TouchDesigner</b><span class="sc">Elekktronaut</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Dirección. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎬</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Dirección</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">Hoy</span></span></span>
-  <span class="back"><span class="un">Hoy</span><b>Dirección</b><span class="dd">Nobody is perfect (2017), la película del trabajo final (2018–2023) y Amalgama (2022, CCCB y Dones Visuals).</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Fotógrafa. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">📷</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Fotógrafa</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Arte</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Fotógrafa</b><span class="dd"><ul><li>Foto digital y analógica, en exterior y en estudio</li><li>Retrato para actrices, actores y artistas</li><li>Fotos corporativas y de producto</li><li>Espacios y espectáculos</li><li>Foto fija y making-of en rodajes</li></ul></span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Realización. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">📺</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Realización</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2012–2014</span></span></span>
-  <span class="back"><span class="un">2012–2014</span><b>Realización</b><span class="dd">Realización televisiva, producción y edición. Prácticas como creadora de contenidos audiovisuales.</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Directora + realizadora. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎬</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Directora + realizadora</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Directora + realizadora</b><span class="dd">Dirección cinematográfica y realización de audiovisuales. Directora de «El placer es mío» (largometraje), «Nobody is perfect» (corto documental), «Yellow days» (corto en 35 mm), «Together» (videoclip) y «Kolga» (spot).</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Fotografía. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">📷</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Fotografía</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Arte</span><span class="yr">Hoy</span></span></span>
-  <span class="back"><span class="un">Hoy</span><b>Fotografía</b><span class="dd">Retratos, procesos, espacios y obra artística. Sesiones en estudio, exteriores o en tu territorio.</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Creación de contenidos y dirección creativa. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">📱</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Creación de contenidos y dirección creativa</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">2021–hoy</span></span></span>
+  <span class="back"><span class="un">2021–hoy</span><b>Creación de contenidos y dirección creativa</b><span class="dd">Realización, dirección, producción, guion, fotografía y edición; contenidos para redes y estrategia. Para: Universitat Pompeu Fabra, San Miguel, Desigual, Brother, Ajuntament d'Esplugues, Ajuntament de Cornellà, Creeprojects…</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Docencia y talleres. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🍎</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Docencia y talleres</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">Hoy</span></span></span>
-  <span class="back"><span class="un">Hoy</span><b>Docencia y talleres</b><span class="dd">Talleres de audiovisual y cultura visual, en Antonia Estudio y donde me propongan.</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Profesora + tallerista. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🍎</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Profesora + tallerista</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Profesora + tallerista</b><span class="dd">Talleres de narrativa audiovisual, fotografía, vídeo, redes sociales, edición e historia del cine para CPAC y Ajuntament de Barcelona, Ajuntament de Cornellà, Ajuntament d'Esplugues, Fundación la Caixa, Xarxa de Dones Emprenedores y como tallerista independiente.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Materiales pedagógicos y gamificación. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎮</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Materiales pedagógicos y gamificación</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">Hoy</span></span></span>
-  <span class="back"><span class="un">Hoy</span><b>Materiales pedagógicos y gamificación</b><span class="dd">Guías visuales, cuadernos de trabajo, vídeos educativos y sistemas gamificados para proyectos educativos.</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Docente de Formación Profesional. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🏫</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Docente de Formación Profesional</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">2021–hoy</span></span></span>
+  <span class="back"><span class="un">2021–hoy</span><b>Docente de Formación Profesional</b><span class="dd">Jesuïtes Sarrià – Sant Ignasi, Barcelona. Especialidad de videojuegos, animación 3D, realización audiovisual e iluminación y captación de la imagen.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach exp" data-type="x" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Proyectos propios. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🔑</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Proyectos propios</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">Hoy</span></span></span>
-  <span class="back"><span class="un">Hoy</span><b>Proyectos propios</b><span class="dd">Antonia Estudio (Sants), Beavisión, Biivisual e Identificada.</span><span class="flip">↺ volver</span></span>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Docente y coordinadora en Ecomedia. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🌱</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Docente y coordinadora en Ecomedia</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Educación</span><span class="yr">2022–2023</span></span></span>
+  <span class="back"><span class="un">2022–2023</span><b>Docente y coordinadora en Ecomedia</b><span class="dd">Formación audiovisual con impacto social: diseño e implementación de programas audiovisuales que fomentan la creatividad, el pensamiento crítico y la participación comunitaria.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Workshop Storytelling and Emotions. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">✈️</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Workshop Storytelling and Emotions</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Educación</span><span class="yr">Dic. 2023</span></span></span>
+  <span class="back"><span class="un">Dic. 2023</span><b>Workshop Storytelling and Emotions</b><span class="dd">Humak, Jyväskylä (Finlandia).</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Visuales para teatro. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎭</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Visuales para teatro</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">Teatro</span></span></span>
+  <span class="back"><span class="un">Teatro</span><b>Visuales para teatro</b><span class="dd">Festival Grec, Teatre Comtal y Teatre Maldà: «Artemis» y «Com cantar sobreviuré sense que m'exploti un pulmó».</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Creadora de Biivisual. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎨</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Creadora de Biivisual</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Arte</span><span class="yr">2017–hoy</span></span></span>
+  <span class="back"><span class="un">2017–hoy</span><b>Creadora de Biivisual</b><span class="dd">Contenidos visuales y audiovisuales con enfoque artístico, social y educativo. Proyectos propios y colaborativos de comunicación visual.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Comunicación creativa y estratégica. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">📣</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Comunicación creativa y estratégica</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">2023–2024</span></span></span>
+  <span class="back"><span class="un">2023–2024</span><b>Comunicación creativa y estratégica</b><span class="dd">Estrategias de comunicación y soporte creativo a proyectos locales con impacto social y cultural.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Realización y producción audiovisual. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎞️</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Realización y producción audiovisual</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2017–2022</span></span></span>
+  <span class="back"><span class="un">2017–2022</span><b>Realización y producción audiovisual</b><span class="dd">Celofan TV, Nanouk Films y Miss Wasabi. Dirección, guion, edición, fotografía y asistencia de dirección; rodajes, making-of y producción independiente.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Producción audiovisual y eventos. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎪</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Producción audiovisual y eventos</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2016–2022</span></span></span>
+  <span class="back"><span class="un">2016–2022</span><b>Producción audiovisual y eventos</b><span class="dd">Palo Market Fest, Mamma Team y Mediapro.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Antonia Estudio y Beavisión. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🔑</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Antonia Estudio y Beavisión</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Arte</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Antonia Estudio y Beavisión</b><span class="dd">Mi estudio en Sants y mi canal de tele para aprender a mirar y aprender a crear.</span><span class="flip">↺ volver</span></span>
 </button></li>
   </ul>
   <p class="hand tr-note">toca una carta para darle la vuelta</p>
