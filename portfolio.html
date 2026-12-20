@@ -3,22 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio · Bea</title>
-<meta name="description" content="Una videoteca de cintas VHS: cada proyecto es una cinta que sacas de la estantería, con un álbum de fotos para la fotografía.">
+<title>Portfolio · Videoteca de Bea</title>
+<meta name="description" content="Videoteca de Bea: cine, documental, videoclip, spot y teatro. Saca una cinta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 
-.soon{padding:4rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.soon .lvl{font-family:var(--pixel);background:var(--yellow);display:inline-block;padding:.1rem .5rem;margin-bottom:1rem}
-.soon ul{padding-left:1.2rem}
-.soon .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:2rem;text-align:center}
-.soon .box p{font-family:var(--pixel);margin:.5rem 0}
-.bar{height:22px;border:3px solid var(--ink);background:#fff;margin:1rem 0}
-.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 18px);width:var(--w)}
-@media (max-width:900px){.soon{grid-template-columns:1fr}}
+.vt{padding-top:2.2rem;padding-bottom:4rem}
+.vt-head{display:flex;justify-content:space-between;align-items:end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.vt-head h1{font-family:var(--mono);text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.9;margin:0}
+.vt-head h1 small{display:block;font-family:var(--pixel);font-size:.8rem;letter-spacing:.1em;color:var(--red);margin-bottom:.4rem}
+.vt-head p{font-family:var(--marker);color:var(--red);font-size:1.25rem;margin:0;transform:rotate(-1.5deg)}
+.vcs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.vc{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.85rem;background:#fff;border:3px solid var(--ink);padding:.3rem .8rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink);position:relative}
+.vc::before{content:"";position:absolute;left:50%;top:-10px;width:2px;height:8px;background:var(--ink)}
+.vc.on{background:var(--yellow)}
+.vc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vt-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:start}
+/* estantería */
+.rack{background:#e9dcc3;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:1.2rem 1.2rem 0;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:9px 100%}
+.rack-sign{display:inline-block;font-family:var(--pixel);font-size:.72rem;background:var(--red);color:#fff;padding:.2rem .6rem;margin-bottom:.8rem;transform:rotate(-2deg)}
+.spines{list-style:none;margin:0;padding:0 .3rem;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;min-height:250px;border-bottom:16px solid #a9875a;box-shadow:0 3px 0 var(--ink);padding-bottom:0;margin-bottom:1.2rem;position:relative}
+.spines li[hidden]{display:none}
+.sp{--c:#333;--lab:#fff;--ink:#000;position:relative;width:48px;height:236px;border:2px solid var(--ink);border-bottom:0;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 25%,transparent 75%,rgba(0,0,0,.25)),var(--c);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1);border-radius:2px 2px 0 0}
+.sp-top,.sp-bot{width:100%;height:14px;background:repeating-linear-gradient(90deg,#111 0 3px,#2a2a2a 3px 6px)}
+.sp-bot{margin-top:auto;height:10px}
+.sp-lab{flex:1;margin:8px 5px;width:34px;background:var(--lab);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.sp-t{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-weight:700;font-size:.78rem;line-height:1;color:var(--ink);text-transform:uppercase;white-space:nowrap;max-height:180px;overflow:hidden;text-overflow:ellipsis}
+.sp-aw{position:absolute;top:22px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:.7rem;display:grid;place-items:center;z-index:2}
+.sp-k{font-family:var(--pixel);font-size:.55rem;color:#fff;background:rgba(0,0,0,.45);padding:1px 3px;margin-bottom:6px}
+.sp:hover,.sp:focus-visible{transform:translateY(-10px);outline:none}
+.sp:focus-visible{box-shadow:0 0 0 3px var(--yellow)}
+.sp[aria-pressed="true"]{transform:translateY(-34px) rotate(-3deg);box-shadow:6px 10px 0 rgba(0,0,0,.25)}
+.rewind{display:inline-block;margin:0 0 1rem;font-family:var(--marker);font-size:.95rem;background:#fff;border:2px solid var(--ink);padding:.15rem .6rem;transform:rotate(2deg)}
+/* tele + vídeo */
+.player{position:sticky;top:90px}
+.tv{background:#efe7d6;border:4px solid var(--ink);border-radius:26px;padding:20px 20px 16px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.tv::before,.tv::after{content:"";position:absolute;top:-38px;width:4px;height:44px;background:var(--ink);transform-origin:bottom}
+.tv::before{left:44%;transform:rotate(-28deg)}.tv::after{left:56%;transform:rotate(28deg)}
+.scr{position:relative;aspect-ratio:4/3;border-radius:28px/22px;overflow:hidden;border:4px solid var(--ink);background:#111}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+.scr .noise{position:absolute;inset:-50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.9;animation:snow .25s steps(4) infinite}
+@keyframes snow{0%{transform:translate(0,0)}25%{transform:translate(-8%,5%)}50%{transform:translate(6%,-7%)}75%{transform:translate(-4%,-3%)}}
+.scr .lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
+.scr .glare{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.25),transparent 55%);pointer-events:none}
+.osd{position:absolute;left:5%;top:5%;right:5%;display:flex;justify-content:space-between;font-family:"VT323",monospace;font-size:clamp(1.2rem,2.4vw,1.7rem);color:#fff;text-shadow:2px 2px 0 #000;z-index:2}
+.osd-msg{position:absolute;left:0;right:0;bottom:10%;text-align:center;font-family:"VT323",monospace;font-size:clamp(1.3rem,2.6vw,1.9rem);color:#fff;text-shadow:2px 2px 0 #000;z-index:2;padding:0 1rem}
+.osd-msg span{background:rgba(43,88,214,.85);padding:0 .4rem}
+.tv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--pixel);font-size:.65rem}
+.knobs{display:flex;gap:10px}.knobs i{width:22px;height:22px;border-radius:50%;background:#cfc4ad;border:3px solid var(--ink)}
+.vcr{margin:14px 18px 0;background:#2a2a2a;border:4px solid var(--ink);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;color:#fff;position:relative;overflow:hidden}
+.slot{height:16px;background:#0d0d0d;border:2px solid #444;border-radius:3px;position:relative;overflow:hidden}
+.slot i{position:absolute;left:10%;right:10%;top:0;height:100%;background:var(--tc,#555);transform:translateY(-110%);transition:transform .45s ease-in}
+.vcr.in .slot i{transform:translateY(0)}
+.disp{font-family:"VT323",monospace;font-size:1.3rem;color:#5fff8a;background:#071a0c;padding:0 .5rem;border:2px solid #000;min-width:118px;text-align:right}
+.ficha-c{margin-top:18px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.15);padding:1rem 1.1rem;transform:rotate(-.6deg)}
+.ficha-c .fk{font-family:var(--pixel);font-size:.7rem;color:var(--red)}
+.ficha-c h2{font-family:var(--mono);text-transform:uppercase;font-size:1.5rem;margin:.2rem 0 .4rem;line-height:1.05}
+.ficha-c p{margin:0 0 .8rem}
+.ficha-c .aw{display:inline-block;font-family:var(--pixel);font-size:.65rem;background:var(--yellow);border:2px solid var(--ink);padding:.15rem .45rem;margin-bottom:.7rem}
+.ficha-c .soon{font-family:var(--marker);color:#888}
+/* álbum */
+.album{margin-top:3.4rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;border-top:2px dashed #bbb;padding-top:2.6rem}
+.book{width:230px;aspect-ratio:3/4;background:#2b58d6;border:4px solid var(--ink);border-radius:4px 12px 12px 4px;box-shadow:inset 18px 0 0 rgba(0,0,0,.25),8px 8px 0 var(--ink);position:relative;transform:rotate(-3deg);display:grid;place-items:center}
+.book .ph{width:62%;aspect-ratio:1;background:#fff;padding:8px 8px 26px;transform:rotate(4deg);box-shadow:3px 3px 0 rgba(0,0,0,.25)}
+.book .ph span{display:block;width:100%;height:100%;background:linear-gradient(160deg,#ffd23f,#e63e2f)}
+.book b{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--marker);color:#fff;font-size:1.2rem}
+.album h2{font-family:var(--mono);text-transform:uppercase;margin:0 0 .4rem}
+.vt-grid>*{min-width:0}
+@media (max-width:900px){.vt-grid{grid-template-columns:1fr}.player{position:static;order:-1;margin-top:40px}.album{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media (max-width:520px){.spines{flex-wrap:nowrap;overflow-x:auto;padding-top:40px}.sp{flex:0 0 44px;width:44px}}
+@media (prefers-reduced-motion:reduce){.scr .noise{animation:none}.sp,.slot i{transition:none}}
 
 </style>
 </head>
@@ -30,9 +87,39 @@
   <nav id="menu" aria-label="Principal"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html">Aprender</a><a href="trabaja-conmigo.html">Trabaja conmigo</a><a href="contacto.html">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
 </header>
 <main id="main">
-<section class="wrap soon">
-  <div><span class="lvl">Nivel 2: Portfolio</span><h1 class="title">Portfolio</h1><p>Una videoteca de cintas VHS: cada proyecto es una cinta que sacas de la estantería, con un álbum de fotos para la fotografía.</p><ul><li><a href="nobody-is-perfect.html">Nobody is perfect (2017)</a> · ya disponible</li><li><a href="amalgama.html">Amalgama (2022)</a> · ya disponible</li><li>Ecomedia</li><li>…y el resto de proyectos</li></ul><a class="btn" href="bocetos.html#vhs">Ver un adelanto →</a></div>
-  <div class="box"><p>NIVEL EN CONSTRUCCIÓN</p><div class="bar" role="img" aria-label="Progreso 40%"><i style="--w:40%"></i></div><p class="hand">vuelve pronto ✎</p></div>
+<section class="wrap vt">
+  <div class="vt-head"><h1><small>VIDEOCLUB BEA · ABIERTO</small>Videoteca</h1><p>saca una cinta de la estantería ↓</p></div>
+  <div class="vcs" role="group" aria-label="Filtrar por género"><button type="button" class="vc on" data-f="*" aria-pressed="true">Todo</button><button type="button" class="vc" data-f="Cine" aria-pressed="false">Cine</button><button type="button" class="vc" data-f="Documental" aria-pressed="false">Documental</button><button type="button" class="vc" data-f="Videoclip" aria-pressed="false">Videoclip</button><button type="button" class="vc" data-f="Spot" aria-pressed="false">Spot</button><button type="button" class="vc" data-f="Teatro" aria-pressed="false">Teatro</button></div>
+  <div class="vt-grid">
+    <div>
+      <div class="rack">
+        <span class="rack-sign">NOVEDADES Y CLÁSICOS</span>
+        <ul class="spines" id="spines">
+<li data-k="Documental"><button class="sp" type="button" data-i="0" aria-pressed="false" style="--c:#1a1a1a;--lab:#f4efe4;--ink:#e63e2f" aria-label="Nobody is perfect (Documental)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Nobody is perfect</span></span><span class="sp-aw" title="Ganador DocsBarcelona">★</span><span class="sp-k">DOC</span><span class="sp-bot"></span></button></li>
+<li data-k="Documental"><button class="sp" type="button" data-i="1" aria-pressed="false" style="--c:#c2185b;--lab:#fde4ef;--ink:#1a1a1a" aria-label="Amalgama (Documental)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Amalgama</span></span><span class="sp-aw" title="Estreno D'A Festival">★</span><span class="sp-k">DOC</span><span class="sp-bot"></span></button></li>
+<li data-k="Cine"><button class="sp" type="button" data-i="2" aria-pressed="false" style="--c:#e63e2f;--lab:#fff6d6;--ink:#1a1a1a" aria-label="El placer es mío (Cine)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">El placer es mío</span></span><span class="sp-k">CIN</span><span class="sp-bot"></span></button></li>
+<li data-k="Cine"><button class="sp" type="button" data-i="3" aria-pressed="false" style="--c:#ffd23f;--lab:#1a1a1a;--ink:#ffd23f" aria-label="Yellow days (Cine)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Yellow days</span></span><span class="sp-k">CIN</span><span class="sp-bot"></span></button></li>
+<li data-k="Videoclip"><button class="sp" type="button" data-i="4" aria-pressed="false" style="--c:#2b58d6;--lab:#eaf0ff;--ink:#2b58d6" aria-label="Together (Videoclip)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Together</span></span><span class="sp-k">VID</span><span class="sp-bot"></span></button></li>
+<li data-k="Spot"><button class="sp" type="button" data-i="5" aria-pressed="false" style="--c:#3f9a5e;--lab:#eaf7ee;--ink:#1a1a1a" aria-label="Kolga (Spot)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Kolga</span></span><span class="sp-k">SPO</span><span class="sp-bot"></span></button></li>
+<li data-k="Teatro"><button class="sp" type="button" data-i="6" aria-pressed="false" style="--c:#7a4fd6;--lab:#f1ebff;--ink:#7a4fd6" aria-label="Artemis (Teatro)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Artemis</span></span><span class="sp-k">TEA</span><span class="sp-bot"></span></button></li>
+<li data-k="Teatro"><button class="sp" type="button" data-i="7" aria-pressed="false" style="--c:#ff8a3d;--lab:#fff1e6;--ink:#1a1a1a" aria-label="Com cantar sobreviuré sense que m'exploti un pulmó (Teatro)"><span class="sp-top"></span><span class="sp-lab"><span class="sp-t">Com cantar sobreviuré sense que m'exploti un pulmó</span></span><span class="sp-k">TEA</span><span class="sp-bot"></span></button></li>
+        </ul>
+      </div>
+      <span class="rewind">★ = premiada · por favor, rebobine</span>
+    </div>
+    <div class="player" aria-live="polite">
+      <div class="tv">
+        <div class="scr" id="scr"><div class="noise" id="noise"></div><img id="frame" alt="" hidden><div class="osd"><span id="osdL">CH 03</span><span id="osdR">STOP ■</span></div><div class="osd-msg" id="osdMsg"><span>INSERTA UNA CINTA</span></div><div class="lines"></div><div class="glare"></div></div>
+        <div class="tv-foot"><span>BEAVISIÓN · COLOR</span><span class="knobs"><i></i><i></i></span></div>
+      </div>
+      <div class="vcr" id="vcr"><div class="slot"><i id="tape"></i></div><div class="disp" id="disp">--:--</div></div>
+      <article class="ficha-c" id="ficha"><span class="fk">FICHA DE LA CINTA</span><h2>Elige una cinta</h2><p>Cada proyecto es una cinta. Sácala de la estantería y se reproducirá aquí.</p></article>
+    </div>
+  </div>
+  <section class="album" aria-labelledby="alb">
+    <div class="book" aria-hidden="true"><div class="ph"><span></span></div><b>fotos</b></div>
+    <div><h2 id="alb">Álbum de fotografía</h2><p>Retrato, espacios, espectáculos, producto y foto fija de rodajes, en un álbum de fotos que se hojea página a página.</p><p class="hand">en preparación: pásame tus fotos favoritas ✎</p></div>
+  </section>
 </section>
 </main>
 <footer class="foot">
@@ -41,6 +128,24 @@
 </footer>
 <script src="js/menu.js"></script>
 <script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
-
+<script>
+(function(){
+  var T=[{"t": "Nobody is perfect", "y": "2017", "k": "Documental", "c": "#1a1a1a", "d": "Corto documental sobre Alex y su transición: un relato que rompe estereotipos y acerca al público a una realidad social.", "img": "img/nobody/alex.jpg", "href": "nobody-is-perfect.html", "aw": "Ganador DocsBarcelona"}, {"t": "Amalgama", "y": "2022", "k": "Documental", "c": "#c2185b", "d": "Corto documental experimental dentro de «Simfonies de Ciutat» (CCCB y Dones Visuals). Un paseo emocional por la ciudad hacia la aceptación.", "img": "img/amalgama/danza.jpg", "href": "amalgama.html", "aw": "Estreno D'A Festival"}, {"t": "El placer es mío", "y": "", "k": "Cine", "c": "#e63e2f", "d": "Largometraje. Dirección de Bea.", "img": "", "href": "", "aw": ""}, {"t": "Yellow days", "y": "", "k": "Cine", "c": "#ffd23f", "d": "Cortometraje rodado en 35 mm.", "img": "", "href": "", "aw": ""}, {"t": "Together", "y": "", "k": "Videoclip", "c": "#2b58d6", "d": "Videoclip.", "img": "", "href": "", "aw": ""}, {"t": "Kolga", "y": "", "k": "Spot", "c": "#3f9a5e", "d": "Spot publicitario.", "img": "", "href": "", "aw": ""}, {"t": "Artemis", "y": "", "k": "Teatro", "c": "#7a4fd6", "d": "Visuales para la obra de teatro.", "img": "", "href": "", "aw": ""}, {"t": "Com cantar sobreviuré sense que m'exploti un pulmó", "y": "", "k": "Teatro", "c": "#ff8a3d", "d": "Visuales para la obra de teatro.", "img": "", "href": "", "aw": ""}];
+  var sps=[].slice.call(document.querySelectorAll('.sp')),noise=document.getElementById('noise'),frame=document.getElementById('frame'),msg=document.getElementById('osdMsg'),osdR=document.getElementById('osdR'),osdL=document.getElementById('osdL'),vcr=document.getElementById('vcr'),tape=document.getElementById('tape'),disp=document.getElementById('disp'),ficha=document.getElementById('ficha'),timer=null;
+  function setMsg(t){msg.innerHTML='';var s=document.createElement('span');s.textContent=t;msg.appendChild(s);}
+  function play(i){var x=T[i];sps.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
+    clearInterval(timer);vcr.classList.remove('in');tape.style.setProperty('--tc',x.c);void tape.offsetWidth;vcr.classList.add('in');
+    noise.hidden=false;frame.hidden=true;osdR.textContent='LOADING';setMsg('▶ '+x.t.toUpperCase());osdL.textContent='CH 0'+(i+1);
+    setTimeout(function(){osdR.textContent='PLAY ▶';if(x.img){frame.src=x.img;frame.alt='Fotograma de '+x.t;frame.hidden=false;noise.hidden=true;}else{setMsg('PRÓXIMAMENTE');}
+      var s=0;disp.textContent='0:00:00';timer=setInterval(function(){s++;disp.textContent='0:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);},650);
+    ficha.innerHTML='';function el(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx)e.textContent=tx;ficha.appendChild(e);return e;}
+    el('span','fk',x.k.toUpperCase()+(x.y?' · '+x.y:''));el('h2','',x.t);if(x.aw)el('span','aw','★ '+x.aw);el('p','',x.d);
+    if(x.href){var a=el('a','btn','Ver la cinta completa →');a.href=x.href;}else el('p','soon','ficha completa muy pronto');}
+  sps.forEach(function(b,i){b.addEventListener('click',function(){play(i)})});
+  var vcs=[].slice.call(document.querySelectorAll('.vc'));
+  vcs.forEach(function(v){v.addEventListener('click',function(){vcs.forEach(function(x){x.classList.toggle('on',x===v);x.setAttribute('aria-pressed',x===v)});
+    document.querySelectorAll('#spines li').forEach(function(li){li.hidden=!(v.dataset.f==='*'||li.dataset.k===v.dataset.f)});});});
+})();
+</script>
 </body>
 </html>
