@@ -242,6 +242,30 @@ a.is:hover{background:var(--yellow)}
 .toast.on{transform:none}.toast span{font-size:1.6rem}.toast small{display:block;font-family:var(--pixel);font-size:.6rem;color:var(--yellow)}.toast b{font-family:var(--mono)}
 @media (prefers-reduced-motion:reduce){.js-ach .ach{opacity:1;transform:none}.ach-in .front,.ach-in .back,.lv .node,.toast{transition:none}}
 
+.awards .aw-top{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.aw-count{font-family:var(--pixel);background:var(--ink);color:#fff;padding:.4rem .8rem}.aw-count b{color:var(--yellow);font-family:var(--mono);font-size:1.4rem}
+.cabinet{margin-top:1.4rem;background:linear-gradient(180deg,#fff 0,#f7f3ea 100%);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:1.4rem 1.4rem .4rem;position:relative}
+.cabinet::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 18%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0) 78%);pointer-events:none}
+.shelf2{margin-bottom:1.6rem}
+.sh-head{position:relative;z-index:2;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem}
+.sh-head h3{font-family:var(--mono);text-transform:uppercase;margin:0;font-size:1.3rem}
+.sh-head .hand{font-size:1rem;margin:0}
+.sh-head a{margin-left:auto;font-family:var(--pixel);font-size:.72rem;color:var(--red);position:relative;z-index:2}
+.tros{list-style:none;margin:0;padding:0 .4rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:flex-end;position:relative;z-index:2}
+.tro{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tro-i{font-size:2.4rem;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.tro.gold .tro-i{font-size:3.4rem}.tro.silver .tro-i{font-size:2.9rem}
+.plq{font-family:var(--pixel);font-size:.55rem;background:var(--ink);color:#e9d38a;padding:.1rem .35rem;border:1px solid #c9a646}
+.tro:hover,.tro:focus-visible{transform:translateY(-8px) rotate(-4deg);outline:none}
+.tro:focus-visible .plq{outline:3px solid var(--blue);outline-offset:2px}
+.tro.on .tro-i{filter:drop-shadow(0 0 10px #ffd23f) drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.tro.on{transform:translateY(-8px)}
+.board{height:16px;margin:0 -.4rem;background:linear-gradient(#c9a878,#a9875a);border:3px solid var(--ink);border-radius:2px;box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.plaque{margin:1.6rem auto 0;max-width:620px;text-align:center;background:linear-gradient(135deg,#d9b54a,#f3dc8a 45%,#c19a32);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:.8rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.pl-a{font-family:var(--pixel);font-size:.75rem;text-transform:uppercase}
+.plaque b{font-family:var(--mono);font-size:1.05rem}
+.pl-y{font-family:var(--marker);color:#7a1530}
+
 </style>
 </head>
 <body>
@@ -556,11 +580,19 @@ a.is:hover{background:var(--yellow)}
 </section>
 
 <section class="wrap awards" aria-labelledby="aw">
-  <h2 class="title" id="aw">Premios y reconocimientos</h2>
-  <p class="hand">abre cada uno</p>
-  <details><summary>Nobody is perfect</summary><p>Cortometraje documental, 2017. Ganador de la sección DOC-U del DocsBarcelona y mención especial en el Festival de Cinema de Menorca (2018), además de seleccionado en la Mostra de Films de Dones, Guadalajara, Morelia, Nahia Film Fest y Shortcat. <a href="nobody-is-perfect.html">Ver la cinta →</a></p></details>
-  <details><summary>Amalgama</summary><p>Corto documental experimental, 2022, dentro de «Simfonies de Ciutat» (CCCB y Dones Visuals). Estreno en el D'A Festival Cinema Barcelona y proyección en la Biennal de Pensament. <a href="amalgama.html">Ver la cinta →</a></p></details>
-  <details><summary>Ecomedia</summary><p>Texto por completar.</p></details>
+  <div class="aw-top"><div><h2 class="title" id="aw">Sala de trofeos</h2><p class="hand">premios y reconocimientos · toca uno</p></div><div class="aw-count"><b>11</b> trofeos</div></div>
+  <div class="cabinet">
+    <div class="shelf2">
+  <div class="sh-head"><h3>Nobody is perfect</h3><span class="hand">2017 · corto documental</span><a href="nobody-is-perfect.html">ver la cinta →</a></div>
+  <ul class="tros"><li><button type="button" class="tro gold" aria-label="Ganador: Sección DOC-U · DocsBarcelona (2018)" data-a="Ganador" data-w="Sección DOC-U · DocsBarcelona" data-y="2018"><span class="tro-i" aria-hidden="true">🏆</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro silver" aria-label="Mención especial: Festival de Cinema de Menorca (2018)" data-a="Mención especial" data-w="Festival de Cinema de Menorca" data-y="2018"><span class="tro-i" aria-hidden="true">🥈</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: Mostra Internacional de Films de Dones (2018)" data-a="Selección" data-w="Mostra Internacional de Films de Dones" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: Festival Internacional de Cine de Guadalajara (2018)" data-a="Selección" data-w="Festival Internacional de Cine de Guadalajara" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: Festival Reteena (2018)" data-a="Selección" data-w="Festival Reteena" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: Shortcat 2018 (2018)" data-a="Selección" data-w="Shortcat 2018" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: III Programa de Diversidad Sexual · Festival de Morelia (2018)" data-a="Selección" data-w="III Programa de Diversidad Sexual · Festival de Morelia" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro sel" aria-label="Selección: Nahia Film Fest (2018)" data-a="Selección" data-w="Nahia Film Fest" data-y="2018"><span class="tro-i" aria-hidden="true">🎖️</span><span class="plq" aria-hidden="true">2018</span></button></li><li><button type="button" class="tro prog" aria-label="Programa: Lliures en Diversitat (Actualidad)" data-a="Programa" data-w="Lliures en Diversitat" data-y="Actualidad"><span class="tro-i" aria-hidden="true">🎟️</span><span class="plq" aria-hidden="true">Actualidad</span></button></li></ul>
+  <div class="board" aria-hidden="true"></div>
+</div><div class="shelf2">
+  <div class="sh-head"><h3>Amalgama</h3><span class="hand">2022 · corto documental experimental</span><a href="amalgama.html">ver la cinta →</a></div>
+  <ul class="tros"><li><button type="button" class="tro gold" aria-label="Estreno: D'A Festival Cinema Barcelona · «Simfonies de Ciutat» (CCCB y Dones Visuals) (2022)" data-a="Estreno" data-w="D'A Festival Cinema Barcelona · «Simfonies de Ciutat» (CCCB y Dones Visuals)" data-y="2022"><span class="tro-i" aria-hidden="true">🎬</span><span class="plq" aria-hidden="true">2022</span></button></li><li><button type="button" class="tro prog" aria-label="Proyección: Biennal de Pensament · Colegio de Arquitectos de Barcelona (2022)" data-a="Proyección" data-w="Biennal de Pensament · Colegio de Arquitectos de Barcelona" data-y="2022"><span class="tro-i" aria-hidden="true">🎟️</span><span class="plq" aria-hidden="true">2022</span></button></li></ul>
+  <div class="board" aria-hidden="true"></div>
+</div>
+  </div>
+  <div class="plaque" id="plaque" aria-live="polite"><span class="pl-a" id="plA">elige un trofeo</span><b id="plW">La vitrina guarda los premios, selecciones y proyecciones de mis obras.</b><span class="pl-y" id="plY"></span></div>
 </section>
 
 </main>
@@ -651,6 +683,9 @@ a.is:hover{background:var(--yellow)}
     function grp(list,key,set){list.forEach(function(f){f.addEventListener('click',function(){list.forEach(function(x){x.classList.toggle('on',x===f);x.setAttribute('aria-pressed',x===f)});set(f.dataset[key]);apply();});});}
     grp(fls,'f',function(v){F=v});grp(tys,'t',function(v){T=v});
   })();
+
+  (function(){var ts=[].slice.call(document.querySelectorAll('.tro'));ts.forEach(function(t){t.addEventListener('click',function(){ts.forEach(function(x){x.classList.toggle('on',x===t)});
+    document.getElementById('plA').textContent=t.dataset.a;document.getElementById('plW').textContent=t.dataset.w;document.getElementById('plY').textContent=t.dataset.y;});});})();
 
   /* pestañas */
   var tabs=[].slice.call(document.querySelectorAll('.tablist [role=tab]'));
