@@ -199,7 +199,18 @@ a.is:hover{background:var(--yellow)}
 .tr-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--ink);color:#fff;padding:.7rem 1rem;border:3px solid var(--ink)}
 .tr-t{font-family:var(--pixel);margin-right:.8rem}.tr-n{font-family:var(--mono)}.tr-n b{color:var(--yellow);font-size:1.3rem}
 .tr-bar{flex:1 1 200px;max-width:340px;height:14px;border:2px solid #fff}.tr-bar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--yellow) 0 10px,#ffe57a 10px 12px)}
+.types{display:inline-flex;margin:1rem 0 0;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.ty{font-family:var(--pixel);font-size:.8rem;background:#fff;border:0;border-right:3px solid var(--ink);padding:.55rem 1rem;cursor:pointer}
+.ty:last-child{border-right:0}.ty.on{background:var(--yellow)}
+.ty:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.3rem}
+.hand2{font-family:var(--marker);color:#777;font-size:.95rem}
+.ach.exp .front{background:var(--ink);color:#fff}
+.ach.exp .ico{border-radius:6px;border-color:#fff}
+.ach.exp .un{color:var(--yellow)}
+.ach.exp .yr{color:#fff}
+.ach.exp .cat{color:#fff;border-color:var(--k);background:var(--k)}
+.stamp{align-self:flex-start;margin-top:.5rem;font-family:var(--pixel);font-size:.62rem;border:2px solid var(--yellow);color:var(--yellow);padding:.15rem .45rem;transform:rotate(-4deg)}
 .fl{font-family:var(--pixel);font-size:.72rem;background:#fff;border:2px solid var(--ink);padding:.35rem .7rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .fl.on{background:var(--k,var(--ink));color:#fff}
 .fl:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
@@ -290,7 +301,7 @@ a.is:hover{background:var(--yellow)}
   <div class="tablist" role="tablist" aria-label="Formas de leer mi historia">
     <button role="tab" id="tab-h" aria-controls="p-h" aria-selected="true">Modo historia</button>
     <button role="tab" id="tab-f" aria-controls="p-f" aria-selected="false" tabindex="-1">Ficha de personaje</button>
-    <button role="tab" id="tab-e" aria-controls="p-e" aria-selected="false" tabindex="-1">Formación</button>
+    <button role="tab" id="tab-e" aria-controls="p-e" aria-selected="false" tabindex="-1">Formación y experiencia</button>
   </div>
 
   <div class="panel" role="tabpanel" id="p-h" aria-labelledby="tab-h">
@@ -435,55 +446,80 @@ a.is:hover{background:var(--yellow)}
 
   <div class="panel" role="tabpanel" id="p-e" aria-labelledby="tab-e" hidden>
     <div class="trophy">
-  <div class="tr-head"><div><span class="tr-t">🏆 LOGROS</span><span class="tr-n"><b id="achN">11</b>/11 desbloqueados</span></div><div class="tr-bar" aria-hidden="true"><i></i></div></div>
-  <div class="filters" role="group" aria-label="Filtrar logros"><button type="button" class="fl on" data-f="*" aria-pressed="true">Todos</button><button type="button" class="fl" data-f="Arte" aria-pressed="false" style="--k:#e63e2f">Arte</button><button type="button" class="fl" data-f="Audiovisual" aria-pressed="false" style="--k:#2b58d6">Audiovisual</button><button type="button" class="fl" data-f="Comunicación" aria-pressed="false" style="--k:#ff8a3d">Comunicación</button><button type="button" class="fl" data-f="Educación" aria-pressed="false" style="--k:#3f9a5e">Educación</button><button type="button" class="fl" data-f="Tecnología" aria-pressed="false" style="--k:#7a4fd6">Tecnología</button></div>
+  <div class="tr-head"><div><span class="tr-t">🏆 PARTIDA GUARDADA</span><span class="tr-n"><b id="achF">11</b> logros · <b id="achX">6</b> misiones</span></div><div class="tr-bar" aria-hidden="true"><i></i></div></div>
+  <div class="types" role="group" aria-label="Tipo"><button type="button" class="ty on" data-t="*" aria-pressed="true">Todo</button><button type="button" class="ty" data-t="f" aria-pressed="false">🏆 Formación</button><button type="button" class="ty" data-t="x" aria-pressed="false">★ Experiencia</button></div>
+  <div class="filters" role="group" aria-label="Filtrar por área"><button type="button" class="fl on" data-f="*" aria-pressed="true">Todas las áreas</button><button type="button" class="fl" data-f="Arte" aria-pressed="false" style="--k:#e63e2f">Arte</button><button type="button" class="fl" data-f="Audiovisual" aria-pressed="false" style="--k:#2b58d6">Audiovisual</button><button type="button" class="fl" data-f="Comunicación" aria-pressed="false" style="--k:#ff8a3d">Comunicación</button><button type="button" class="fl" data-f="Educación" aria-pressed="false" style="--k:#3f9a5e">Educación</button><button type="button" class="fl" data-f="Tecnología" aria-pressed="false" style="--k:#7a4fd6">Tecnología</button></div>
   <ul class="achs" id="achs">
-<li class="ach" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Bachillerato Artístico, 2010–2012. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎨</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Ojo de artista</b><span class="tt">Bachillerato Artístico</span><span class="meta"><span class="cat">Arte</span><span class="yr">2010–2012</span></span></span>
+<li class="ach" data-type="f" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Bachillerato Artístico, 2010–2012. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎨</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Bachillerato Artístico</b><span class="tt hand2">«Ojo de artista»</span><span class="meta"><span class="cat">Arte</span><span class="yr">2010–2012</span></span></span>
   <span class="back"><span class="un">2010–2012</span><b>Bachillerato Artístico</b><span class="sc">INS Maria Aurèlia Capmany</span><span class="dd">Fotografía, Historia del arte, Cultura audiovisual, Dibujo, Pintura, Filosofía.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Realización Audiovisual, 2012–2014. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎬</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Detrás de la cámara</b><span class="tt">Realización Audiovisual</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2012–2014</span></span></span>
+<li class="ach" data-type="f" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Realización Audiovisual, 2012–2014. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎬</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Realización Audiovisual</b><span class="tt hand2">«Detrás de la cámara»</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2012–2014</span></span></span>
   <span class="back"><span class="un">2012–2014</span><b>Realización Audiovisual</b><span class="sc">Sant Ignasi Jesuïtes</span><span class="dd">Realización televisiva, Producción, Edición. Prácticas como creadora de contenidos audiovisuales.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Grado en Comunicación Audiovisual, 2014–2018. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎓</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Directora en formación</b><span class="tt">Grado en Comunicación Audiovisual</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2014–2018</span></span></span>
+<li class="ach" data-type="f" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Grado en Comunicación Audiovisual, 2014–2018. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎓</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Grado en Comunicación Audiovisual</b><span class="tt hand2">«Directora en formación»</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2014–2018</span></span></span>
   <span class="back"><span class="un">2014–2018</span><b>Grado en Comunicación Audiovisual</b><span class="sc">Universitat Pompeu Fabra</span><span class="dd">Especialización en dirección y realización. Guion, narrativa, producción cinematográfica.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Estrategia, Branding y Comunicación Creativa, 2019–2020. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">💡</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Marca con alma</b><span class="tt">Estrategia, Branding y Comunicación Creativa</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">2019–2020</span></span></span>
+<li class="ach" data-type="f" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Estrategia, Branding y Comunicación Creativa, 2019–2020. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">💡</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Estrategia, Branding y Comunicación Creativa</b><span class="tt hand2">«Marca con alma»</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">2019–2020</span></span></span>
   <span class="back"><span class="un">2019–2020</span><b>Estrategia, Branding y Comunicación Creativa</b><span class="sc">Brother Escuela Creativos + Academia Bizz</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Máster del Profesorado, 2021–2022. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🍎</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Profe desbloqueada</b><span class="tt">Máster del Profesorado</span><span class="meta"><span class="cat">Educación</span><span class="yr">2021–2022</span></span></span>
+<li class="ach" data-type="f" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Máster del Profesorado, 2021–2022. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🍎</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Máster del Profesorado</b><span class="tt hand2">«Profe desbloqueada»</span><span class="meta"><span class="cat">Educación</span><span class="yr">2021–2022</span></span></span>
   <span class="back"><span class="un">2021–2022</span><b>Máster del Profesorado</b><span class="sc">UNIR</span><span class="dd">Especialización en procesos y medios de la información. Educación inclusiva.</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Trauma Responsive Educator, 2022. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">💛</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Educar con cuidado</b><span class="tt">Trauma Responsive Educator</span><span class="meta"><span class="cat">Educación</span><span class="yr">2022</span></span></span>
+<li class="ach" data-type="f" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Trauma Responsive Educator, 2022. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">💛</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Trauma Responsive Educator</b><span class="tt hand2">«Educar con cuidado»</span><span class="meta"><span class="cat">Educación</span><span class="yr">2022</span></span></span>
   <span class="back"><span class="un">2022</span><b>Trauma Responsive Educator</b><span class="sc">Marie Delaney, Irlanda</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA, 2023–2024. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🤖</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Humana + máquina</b><span class="tt">Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2023–2024</span></span></span>
+<li class="ach" data-type="f" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA, 2023–2024. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🤖</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA</b><span class="tt hand2">«Humana + máquina»</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2023–2024</span></span></span>
   <span class="back"><span class="un">2023–2024</span><b>Nuevas tecnologías e Inteligencia Artificial: cine, algoritmos e IA</b><span class="sc">Universitat Autònoma de Barcelona</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Gamificación aplicada a la educación, 2024. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🎮</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Game master</b><span class="tt">Gamificación aplicada a la educación</span><span class="meta"><span class="cat">Educación</span><span class="yr">2024</span></span></span>
+<li class="ach" data-type="f" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Gamificación aplicada a la educación, 2024. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎮</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Gamificación aplicada a la educación</b><span class="tt hand2">«Game master»</span><span class="meta"><span class="cat">Educación</span><span class="yr">2024</span></span></span>
   <span class="back"><span class="un">2024</span><b>Gamificación aplicada a la educación</b><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Narrativa para la realidad virtual, 2025. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🥽</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Mundos virtuales</b><span class="tt">Narrativa para la realidad virtual</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
+<li class="ach" data-type="f" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Narrativa para la realidad virtual, 2025. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🥽</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Narrativa para la realidad virtual</b><span class="tt hand2">«Mundos virtuales»</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
   <span class="back"><span class="un">2025</span><b>Narrativa para la realidad virtual</b><span class="sc">HAZ, RTVE Instituto</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Diseño y modelado 3D para animación, 2025. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🧊</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Modeladora 3D</b><span class="tt">Diseño y modelado 3D para animación</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
+<li class="ach" data-type="f" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: Diseño y modelado 3D para animación, 2025. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🧊</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">Diseño y modelado 3D para animación</b><span class="tt hand2">«Modeladora 3D»</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
   <span class="back"><span class="un">2025</span><b>Diseño y modelado 3D para animación</b><span class="sc">HAZ, RTVE Instituto</span><span class="flip">↺ volver</span></span>
 </button></li>
-<li class="ach" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="TouchDesigner, 2025. Ver detalles">
-  <span class="front"><span class="ico" aria-hidden="true">🌀</span><span class="un">LOGRO DESBLOQUEADO</span><b class="nick">Visuales en vivo</b><span class="tt">TouchDesigner</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
+<li class="ach" data-type="f" data-cat="Tecnología" style="--k:#7a4fd6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Formación: TouchDesigner, 2025. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🌀</span><span class="un">FORMACIÓN · LOGRO</span><b class="nick">TouchDesigner</b><span class="tt hand2">«Visuales en vivo»</span><span class="meta"><span class="cat">Tecnología</span><span class="yr">2025</span></span></span>
   <span class="back"><span class="un">2025</span><b>TouchDesigner</b><span class="sc">Elekktronaut</span><span class="flip">↺ volver</span></span>
 </button></li>
+<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Dirección. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎬</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Dirección</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Dirección</b><span class="dd">Nobody is perfect (2017), la película del trabajo final (2018–2023) y Amalgama (2022, CCCB y Dones Visuals).</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Audiovisual" style="--k:#2b58d6"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Realización. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">📺</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Realización</b><span class="stamp">✓ cumplida</span><span class="meta"><span class="cat">Audiovisual</span><span class="yr">2012–2014</span></span></span>
+  <span class="back"><span class="un">2012–2014</span><b>Realización</b><span class="dd">Realización televisiva, producción y edición. Prácticas como creadora de contenidos audiovisuales.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Arte" style="--k:#e63e2f"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Fotografía. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">📷</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Fotografía</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Arte</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Fotografía</b><span class="dd">Retratos, procesos, espacios y obra artística. Sesiones en estudio, exteriores o en tu territorio.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Docencia y talleres. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🍎</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Docencia y talleres</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Docencia y talleres</b><span class="dd">Talleres de audiovisual y cultura visual, en Antonia Estudio y donde me propongan.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Educación" style="--k:#3f9a5e"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Materiales pedagógicos y gamificación. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🎮</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Materiales pedagógicos y gamificación</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Educación</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Materiales pedagógicos y gamificación</b><span class="dd">Guías visuales, cuadernos de trabajo, vídeos educativos y sistemas gamificados para proyectos educativos.</span><span class="flip">↺ volver</span></span>
+</button></li>
+<li class="ach exp" data-type="x" data-cat="Comunicación" style="--k:#ff8a3d"><button type="button" class="ach-in" aria-expanded="false" aria-label="Experiencia: Proyectos propios. Ver detalles">
+  <span class="front"><span class="ico" aria-hidden="true">🔑</span><span class="un">EXPERIENCIA · MISIÓN</span><b class="nick">Proyectos propios</b><span class="stamp">▶ en curso</span><span class="meta"><span class="cat">Comunicación</span><span class="yr">Hoy</span></span></span>
+  <span class="back"><span class="un">Hoy</span><b>Proyectos propios</b><span class="dd">Antonia Estudio (Sants), Beavisión, Biivisual e Identificada.</span><span class="flip">↺ volver</span></span>
+</button></li>
   </ul>
-  <p class="hand tr-note">toca un logro para darle la vuelta</p>
+  <p class="hand tr-note">toca una carta para darle la vuelta</p>
   <div class="toast" id="toast" aria-hidden="true"><span>🏆</span><div><small>¡LOGRO DESBLOQUEADO!</small><b>Aprender sin parar</b></div></div>
 </div>
   </div>
@@ -578,10 +614,12 @@ a.is:hover{background:var(--yellow)}
       if(!shown){shown=true;setTimeout(function(){toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},2600);},k*70+300);}}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pop();io.disconnect();}})},{threshold:.15});io.observe(list);
     window.__popAch=function(){setTimeout(function(){if(list.getBoundingClientRect().height)pop();},50)};
-    var fls=[].slice.call(document.querySelectorAll('.fl'));
-    fls.forEach(function(f){f.addEventListener('click',function(){var v=f.dataset.f;fls.forEach(function(x){x.classList.toggle('on',x===f);x.setAttribute('aria-pressed',x===f)});
-      var n=0;achs.forEach(function(a){var on=v==='*'||a.dataset.cat===v;a.hidden=!on;a.classList.remove('pop');if(on)n++;});document.getElementById('achN').textContent=n;
-      requestAnimationFrame(function(){var k=0;achs.forEach(function(a){if(!a.hidden){a.style.setProperty('--d',k++*60);a.classList.add('pop');}})});});});
+    var fls=[].slice.call(document.querySelectorAll('.fl')),tys=[].slice.call(document.querySelectorAll('.ty')),F='*',T='*';
+    function apply(){var nf=0,nx=0;achs.forEach(function(a){var on=(F==='*'||a.dataset.cat===F)&&(T==='*'||a.dataset.type===T);a.hidden=!on;a.classList.remove('pop');if(on){if(a.dataset.type==='f')nf++;else nx++;}});
+      document.getElementById('achF').textContent=nf;document.getElementById('achX').textContent=nx;
+      requestAnimationFrame(function(){var k=0;achs.forEach(function(a){if(!a.hidden){a.style.setProperty('--d',k++*60);a.classList.add('pop');}})});}
+    function grp(list,key,set){list.forEach(function(f){f.addEventListener('click',function(){list.forEach(function(x){x.classList.toggle('on',x===f);x.setAttribute('aria-pressed',x===f)});set(f.dataset[key]);apply();});});}
+    grp(fls,'f',function(v){F=v});grp(tys,'t',function(v){T=v});
   })();
 
   /* pestañas */
