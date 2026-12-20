@@ -69,7 +69,7 @@ canvas{background:#fff;width:100%;height:auto;aspect-ratio:900/640;border:2px so
         <label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email">
         <label for="pt">Te escribo por</label>
         <select id="pt" name="motivo">
-          <option>Colaborar en un proyecto</option><option>Una sesión o retrato</option><option>Talleres</option><option>Antonia Estudio</option><option>Beavisión</option><option>Otra cosa</option>
+          <option>Colaborar en un proyecto</option><option>Misión conjunta</option><option>Partida rápida (sesión de fotos o vídeo)</option><option>Modo exploración (proyecto educativo)</option><option>Una sesión o retrato</option><option>Talleres</option><option>Antonia Estudio</option><option>Beavisión</option><option>Otra cosa</option>
         </select>
         <label for="pm">Mensaje</label><textarea id="pm" name="mensaje" required placeholder="Cuéntame…"></textarea>
         <input type="file" name="dibujo" id="pd" hidden accept="image/png">
@@ -92,6 +92,8 @@ canvas{background:#fff;width:100%;height:auto;aspect-ratio:900/640;border:2px so
 <script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 <script>
 (function(){
+  var mq=new URLSearchParams(location.search).get('motivo'),sel=document.getElementById('pt');
+  if(mq&&sel){[].forEach.call(sel.options,function(o){if(o.text.toLowerCase().indexOf(mq.toLowerCase())===0)sel.value=o.value||o.text;});}
   var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dirty=false;
   function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);dirty=false;}
   blank();

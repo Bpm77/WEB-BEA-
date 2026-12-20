@@ -4,21 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trabaja conmigo · Bea</title>
-<meta name="description" content="Elige modo de juego para trabajar juntas.">
+<meta name="description" content="Elige modo de juego: Misión conjunta, Partida rápida o Modo exploración. Así trabaja Bea.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 
-.soon{padding:4rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.soon .lvl{font-family:var(--pixel);background:var(--yellow);display:inline-block;padding:.1rem .5rem;margin-bottom:1rem}
-.soon ul{padding-left:1.2rem}
-.soon .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:2rem;text-align:center}
-.soon .box p{font-family:var(--pixel);margin:.5rem 0}
-.bar{height:22px;border:3px solid var(--ink);background:#fff;margin:1rem 0}
-.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 18px);width:var(--w)}
-@media (max-width:900px){.soon{grid-template-columns:1fr}}
+.tc{max-width:1120px;margin:0 auto;padding:2.2rem 1.25rem 4rem}
+.tc-head{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;margin-bottom:2.2rem}
+.tc-head .prompt{font-family:var(--pixel);font-size:.9rem;background:var(--ink);color:var(--paper);display:inline-block;padding:.2rem .6rem;margin-bottom:.8rem}
+.tc-head .prompt i{display:inline-block;width:.6em;height:1em;background:var(--yellow);vertical-align:-2px;margin-left:.3em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc-head h1{font-family:var(--mono);font-weight:700;font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.03em}
+.tc-head h1 em{font-style:normal;position:relative;white-space:nowrap}
+.tc-head h1 em::after{content:"";position:absolute;left:-6%;right:-6%;top:-12%;bottom:-8%;border:4px solid var(--red);border-radius:50%;transform:rotate(-3deg);pointer-events:none}
+.tc-head p{font-family:var(--marker);font-size:1.35rem;line-height:1.35;color:var(--red);margin:0;transform:rotate(-1.5deg)}
+
+/* estantería */
+.shelf{position:relative;display:flex;justify-content:center;gap:clamp(1rem,4vw,3.2rem);padding:2rem 1rem 0;margin-bottom:0}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:18px;background:linear-gradient(#c9a878,#a9875a);border:3px solid var(--ink);border-radius:3px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.cg{--c:var(--blue);position:relative;width:clamp(150px,24vw,230px);aspect-ratio:23/26;background:var(--c);border:3px solid var(--ink);border-radius:10px 22px 6px 6px;cursor:pointer;padding:0;font:inherit;color:var(--ink);box-shadow:6px 7px 0 rgba(0,0,0,.2);transition:transform .45s cubic-bezier(.5,-.5,.4,1.5),filter .3s,opacity .3s;z-index:1}
+.cg::before{content:"bea pérez";position:absolute;top:5%;left:12%;right:12%;height:11%;border-radius:20px;background:rgba(0,0,0,.12);box-shadow:inset 0 2px 0 rgba(255,255,255,.25);font-family:Georgia,serif;font-size:clamp(.7rem,1.3vw,1rem);color:rgba(0,0,0,.35);display:grid;place-items:center}
+.cg::after{content:"";position:absolute;left:5%;right:5%;bottom:5%;height:5%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 5px,transparent 5px 10px);border-radius:2px}
+.cg .ridges{position:absolute;right:-3px;top:22%;width:9px;height:24%;background:repeating-linear-gradient(rgba(0,0,0,.3) 0 3px,transparent 3px 7px)}
+.cg .art{position:absolute;left:13%;right:13%;top:22%;bottom:16%;border:3px solid var(--ink);border-radius:4px;background:var(--art);display:flex;flex-direction:column;justify-content:flex-end;padding:.55rem;text-align:left;overflow:hidden}
+.cg .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.08) 0 2px,transparent 2px 4px);pointer-events:none}
+.cg .art small{font-family:var(--pixel);font-size:.62rem;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.cg .art b{font-family:var(--mono);font-size:clamp(.85rem,1.6vw,1.15rem);line-height:1.05;color:#fff;text-transform:uppercase;text-shadow:2px 2px 0 var(--ink)}
+.cg.c1{--c:#2b58d6;--art:radial-gradient(circle at 35% 40%,#ff5a4e 0 18%,transparent 45%),radial-gradient(circle at 65% 60%,#ffd23f 0 15%,transparent 45%),radial-gradient(circle at 60% 30%,#b06cff 0 12%,transparent 42%),#2a1050}
+.cg.c2{--c:#ffd23f;--art:radial-gradient(circle at 30% 35%,#fff 0 6%,transparent 30%),radial-gradient(circle at 70% 55%,#ff8a3d 0 16%,transparent 50%),linear-gradient(160deg,#e63e2f,#ff7aa8)}
+.cg.c3{--c:#e63e2f;--art:radial-gradient(circle at 70% 30%,#b8e04c 0 14%,transparent 45%),radial-gradient(circle at 30% 65%,#5fd1ff 0 16%,transparent 48%),#123a2a}
+.cg:hover,.cg:focus-visible{transform:translateY(-14px) rotate(-2deg);outline:none}
+.cg:focus-visible{box-shadow:0 0 0 4px var(--yellow),6px 7px 0 rgba(0,0,0,.2)}
+.shelf.has .cg{filter:grayscale(.7);opacity:.55}
+.shelf.has .cg[aria-expanded="true"]{filter:none;opacity:1;transform:translateY(-26px) scale(1.04)}
+.shelf.has .cg[aria-expanded="true"] .art b{color:var(--yellow)}
+
+/* ranura + manual */
+.slot{margin:2.6rem auto 0;max-width:980px}
+.slot .hint{text-align:center;font-family:var(--pixel);padding:2.4rem 1rem;border:3px dashed var(--ink);background:rgba(255,255,255,.55)}
+.slot .hint span{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.js .manual{display:none}
+.js .manual.on{display:block;animation:open .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes open{from{opacity:0;transform:translateY(-24px) rotate(-1deg)}}
+.manual{--c:var(--blue);background:#fffdf7;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);margin-bottom:2.4rem;position:relative}
+.manual.m2{--c:#e0a800}.manual.m3{--c:var(--red)}
+.manual .strip{background:var(--c);color:#fff;border-bottom:3px solid var(--ink);padding:.55rem 1.2rem;display:flex;justify-content:space-between;font-family:var(--pixel);font-size:.8rem;text-shadow:1px 1px 0 var(--ink)}
+.manual .in{padding:1.6rem 1.6rem 2rem;display:grid;grid-template-columns:1.35fr 1fr;gap:2rem}
+.manual h2{font-family:var(--mono);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1;margin:0 0 .3rem;text-transform:uppercase}
+.manual .sub{font-family:var(--marker);color:var(--red);font-size:1.1rem;margin:0 0 1.1rem}
+.manual .story p{margin:0 0 .85rem;line-height:1.6}
+.manual .story .big{font-family:var(--mono);font-weight:700;font-size:1.1rem;background:var(--yellow);display:inline;padding:0 .2em}
+.stats{border:3px solid var(--ink);background:#fff;padding:1rem 1.1rem;font-family:var(--mono);font-size:.9rem;align-self:start}
+.stats h3{font-family:var(--pixel);font-size:.85rem;margin:0 0 .7rem;border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.stat{margin-bottom:.85rem}
+.stat dt{font-family:var(--pixel);font-size:.72rem;color:#555}
+.stat dd{margin:.2rem 0 0;font-weight:700}
+.pips{display:flex;gap:4px;margin:.3rem 0 .15rem}
+.pips i,.pips button{width:22px;height:14px;border:2px solid var(--ink);background:#fff;padding:0;display:block}
+.pips .f{background:var(--c)}
+.pips button{cursor:pointer}
+.pips button.f{background:var(--c)}
+.pips button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.inv{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.slotbox{border:3px solid var(--ink);padding:.8rem .9rem;background:#fff}
+.slotbox h4{font-family:var(--pixel);font-size:.75rem;margin:0 0 .6rem;display:flex;gap:.4rem;align-items:center}
+.slotbox h4::before{content:"";width:12px;height:12px;background:var(--c);border:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.chips li{font-size:.85rem;border:2px solid var(--ink);padding:.12rem .5rem;background:var(--paper);border-radius:2px;box-shadow:2px 2px 0 var(--ink)}
+.slotbox p{margin:0;font-size:.92rem;line-height:1.5}
+.alert{grid-column:1/-1;border:3px solid var(--ink);background:var(--ink);color:#fff;padding:1rem 1.2rem 1rem 3.6rem;position:relative;font-size:.95rem;line-height:1.5;box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 6px #fff}
+.alert::before{content:"!";position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;background:var(--yellow);color:var(--ink);font-family:var(--pixel);display:grid;place-items:center;border:2px solid #fff}
+.alert b{color:var(--yellow)}
+.go{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.go .btn{font-size:1rem}
+.go .side{font-family:var(--marker);font-size:1.05rem}
+.go .side a{color:var(--red)}
+.how{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;align-items:center;margin-top:3.2rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.how h2{font-family:var(--mono);text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0;line-height:1}
+.how p{margin:0 0 .7rem;line-height:1.6}
+@media (max-width:820px){
+ .tc-head,.how{grid-template-columns:1fr}
+ .manual .in{grid-template-columns:1fr;padding:1.2rem}
+ .shelf{gap:.7rem;padding-top:1.4rem}
+ .cg{width:31%}
+ .cg .art{left:9%;right:9%;padding:.35rem}
+ .cg .art small{display:none}
+ .cg .art b{font-size:.6rem;text-shadow:1px 1px 0 var(--ink)}
+ .cg::before{font-size:.55rem}
+ .manual{box-shadow:6px 6px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.cg,.manual.on,.slot .hint span,.tc-head .prompt i{animation:none;transition:none}}
+
+.slot .hint[hidden]{display:none}
 
 </style>
 </head>
@@ -30,10 +110,67 @@
   <nav id="menu" aria-label="Principal"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html">Aprender</a><a href="trabaja-conmigo.html" aria-current="page">Trabaja conmigo</a><a href="contacto.html">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
 </header>
 <main id="main">
-<section class="wrap soon">
-  <div><span class="lvl">Nivel 3: Trabaja conmigo</span><h1 class="title">Trabaja conmigo</h1><p>Elige modo de juego para trabajar juntas.</p><ul><li>Misión conjunta: dirección y creación audiovisual</li><li>Modo exploración: acompañamiento creativo, materiales pedagógicos y gamificación</li><li>Partida rápida: sesión de fotos o vídeo (en Antonia Estudio)</li></ul><a class="btn" href="contacto.html">Ver un adelanto →</a></div>
-  <div class="box"><p>NIVEL EN CONSTRUCCIÓN</p><div class="bar" role="img" aria-label="Progreso 30%"><i style="--w:30%"></i></div><p class="hand">vuelve pronto ✎</p></div>
+<div class="tc">
+<header class="tc-head">
+  <div><span class="prompt">SELECCIONA MODO DE JUEGO<i></i></span><h1>Trabaja <em>conmigo</em></h1></div>
+  <p>Así es como trabajo. Cada proyecto tiene su propio modo de juego. Coge un cartucho ↓</p>
+</header>
+<div class="shelf" role="group" aria-label="Modos de juego">
+<button class="cg c1" type="button" id="cg-mision" aria-expanded="false" aria-controls="m-mision"><span class="ridges"></span><span class="art"><small>modo 01</small><b>Misión conjunta</b></span></button>
+<button class="cg c2" type="button" id="cg-partida" aria-expanded="false" aria-controls="m-partida"><span class="ridges"></span><span class="art"><small>modo 02</small><b>Partida rápida</b></span></button>
+<button class="cg c3" type="button" id="cg-exploracion" aria-expanded="false" aria-controls="m-exploracion"><span class="ridges"></span><span class="art"><small>modo 03</small><b>Modo exploración</b></span></button>
+</div>
+<div class="slot" aria-live="polite">
+  <div class="hint" id="hint"><span>▲</span> Inserta un cartucho para leer su manual <span>▲</span></div>
+<article class="manual m1" id="m-mision" aria-labelledby="h-mision">
+  <div class="strip"><span>MANUAL DE INSTRUCCIONES</span><span>MODO 01/03</span></div>
+  <div class="in">
+    <div class="story"><h2 id="h-mision">Misión conjunta</h2><p class="sub">Dirección y creación audiovisual</p><p>Hay proyectos que no caben en una sola pieza. Necesitan una mirada que entre desde dentro, que entienda el universo antes de encender la cámara, y que se quede el tiempo suficiente para que la narrativa crezca.</p>
+<p><span class="big">Esto no es un encargo. Es una colaboración.</span></p>
+<p>Tú traes el proyecto: cultural, artístico, social, o una marca que tiene algo real que decir. Yo (o mi equipo) traemos la dirección, la narrativa visual, la cámara… Nos repartimos los roles y construimos juntas, por fases, con criterio y con tiempo.</p></div>
+    <dl class="stats"><h3>FICHA DEL MODO</h3><div class="stat"><dt>Dificultad</dt><div class="pips" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><dd>Alta</dd></div>
+      <div class="stat"><dt>Duración</dt><dd>Varias fases</dd></div>
+      <div class="stat"><dt>Recompensa</dt><dd>Épica y duradera ★★★</dd></div></dl>
+    <div class="inv"><div class="slotbox"><h4>Misión para</h4><ul class="chips"><li>Dirección de piezas y campañas</li><li>Vídeo creativo o documental</li><li>Fotografía de contenido o campaña</li><li>Desarrollo narrativo</li><li>Dirección creativa</li><li>Edición…</li></ul></div><div class="slotbox"><h4>Compatible con</h4><p>Proyectos artísticos, culturales, sociales o marcas personales que tienen algo real que contar.</p></div></div>
+    <div class="alert" role="note"><b>Atención:</b> este modo requiere conversación previa. Las misiones importantes no se improvisan, y los mejores resultados no se consiguen en una sola sesión. Requiere compromiso de ambas partes.</div>
+    <div class="go"><a class="btn" href="contacto.html?motivo=Misi%C3%B3n%20conjunta">Iniciar misión →</a><span class="side">¿Quieres ver misiones completadas? <a href="portfolio.html">Mira el portfolio</a></span></div>
+  </div>
+</article>
+<article class="manual m2" id="m-partida" aria-labelledby="h-partida">
+  <div class="strip"><span>MANUAL DE INSTRUCCIONES</span><span>MODO 02/03</span></div>
+  <div class="in">
+    <div class="story"><h2 id="h-partida">Partida rápida</h2><p class="sub">Fotografía y videografía</p><p>Una sesión de fotos, de vídeo, un universo. Retratos, procesos, espacios y obra artística.</p>
+<p><span class="big">Me interesa lo que pasa de verdad delante de la cámara.</span></p></div>
+    <dl class="stats"><h3>FICHA DEL MODO</h3><div class="stat"><dt>Dificultad</dt><div class="pips" aria-hidden="true"><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i></div><dd>Accesible</dd></div>
+      <div class="stat"><dt>Duración</dt><dd>Una sesión</dd></div>
+      <div class="stat"><dt>Recompensa</dt><dd>Tu imagen, de verdad ★</dd></div></dl>
+    <div class="inv"><div class="slotbox"><h4>Escenarios disponibles</h4><ul class="chips"><li>Estudio</li><li>Exteriores</li><li>Tu territorio</li></ul></div><div class="slotbox"><h4>Power-ups incluidos</h4><ul class="chips"><li>Dirección de la sesión</li><li>Enfoque visual</li><li>Acompañamiento durante el proceso</li><li>Maquillaje…</li></ul></div><div class="slotbox"><h4>Partida para…</h4><p>Artistas, músicos, emprendedoras y proyectos que quieren una imagen honesta.</p></div></div>
+    
+    <div class="go"><a class="btn" href="contacto.html?motivo=Partida%20r%C3%A1pida">Empezar partida →</a><span class="side">Se juega en <a href="antonia.html">Antonia Estudio</a>, en Sants</span></div>
+  </div>
+</article>
+<article class="manual m3" id="m-exploracion" aria-labelledby="h-exploracion">
+  <div class="strip"><span>MANUAL DE INSTRUCCIONES</span><span>MODO 03/03</span></div>
+  <div class="in">
+    <div class="story"><h2 id="h-exploracion">Modo exploración</h2><p class="sub">Acompañamiento creativo, materiales pedagógicos y gamificación</p><p>Hay proyectos educativos que no empiezan con un programa cerrado. Empiezan con una pregunta, una intuición, algo que quieres transmitir pero no sabes todavía cómo darle forma.</p>
+<p><span class="big">Este modo es para eso.</span></p>
+<p>Primero exploramos juntas: qué quieres enseñar, por qué, a quién, desde dónde. Después diseñamos el recorrido: los recursos, los materiales, la experiencia de aprendizaje. Sin prisa. Sin saltar pasos. Del nivel 1 al final boss, pero encontrando primero dónde está el nivel 1.</p></div>
+    <dl class="stats"><h3>FICHA DEL MODO</h3><div class="stat"><dt>Dificultad</dt><div class="pips" role="group" aria-label="Elige tu dificultad"><button type="button" aria-label="Nivel 1" class="f" data-l="1"></button><button type="button" aria-label="Nivel 2" class="f" data-l="2"></button><button type="button" aria-label="Nivel 3" class="f" data-l="3"></button><button type="button" aria-label="Nivel 4" class="" data-l="4"></button><button type="button" aria-label="Nivel 5" class="" data-l="5"></button></div><dd>La que tú marques <span class="lv">(nivel 3)</span></dd></div>
+      <div class="stat"><dt>Duración</dt><dd>Hasta que el recorrido tenga forma</dd></div>
+      <div class="stat"><dt>Recompensa</dt><dd>Claridad y un sistema que funciona ★★</dd></div></dl>
+    <div class="inv"><div class="slotbox"><h4>Compatible con</h4><ul class="chips"><li>Escuelas</li><li>Instituciones culturales</li><li>Proyectos sociales</li><li>Formaciones independientes</li><li>Cualquiera que tenga algo que enseñar y no sepa todavía cómo estructurarlo</li></ul></div><div class="slotbox"><h4>Objetos desbloqueables</h4><ul class="chips"><li>Identidad conceptual del proyecto</li><li>Guías visuales</li><li>Cuadernos de trabajo</li><li>Vídeos educativos</li><li>Talleres</li><li>Programas formativos</li><li>Sistemas gamificados</li></ul></div></div>
+    <div class="alert" role="note"><b>No se necesita experiencia previa. Solo ganas de encontrar (y contar) algo.</b> El objetivo lo vamos definiendo durante la partida. El sistema, lo construimos juntas.</div>
+    <div class="go"><a class="btn" href="contacto.html?motivo=Modo%20exploraci%C3%B3n">Explorar juntas →</a><span class="side">¿Te interesa aprender tú? <a href="aprender.html">Pásate por Aprender</a></span></div>
+  </div>
+</article>
+</div>
+<section class="how" aria-labelledby="como">
+  <h2 id="como">¿Cómo trabajo?</h2>
+  <div><p>Me gusta explorar con cada proyecto: el tono, la estética, los detalles que hacen que algo conecte de verdad con lo que quiere decir.</p>
+  <p>Cada colaboración tiene su propio ritmo y su propia forma de construirse.</p>
+  <p>Mis disciplinas son variadas. <a href="portfolio.html">Aquí puedes ver algunos de mis trabajos →</a></p></div>
 </section>
+</div>
 </main>
 <footer class="foot">
   <nav aria-label="Pie"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="antonia.html">Antonia Estudio</a><a href="contacto.html">Contacto</a></nav>
@@ -41,6 +178,24 @@
 </footer>
 <script src="js/menu.js"></script>
 <script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
-
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var shelf=document.querySelector('.shelf'),carts=[].slice.call(document.querySelectorAll('.cg')),hint=document.getElementById('hint');
+  hint.hidden=false;
+  function sel(c,scroll){
+    carts.forEach(function(b){var on=b===c;b.setAttribute('aria-expanded',on);document.getElementById(b.getAttribute('aria-controls')).classList.toggle('on',on);});
+    shelf.classList.add('has');hint.hidden=true;
+    history.replaceState(null,'','#'+c.id.slice(3));
+    if(scroll){var m=document.getElementById(c.getAttribute('aria-controls'));setTimeout(function(){m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});},250);}
+  }
+  carts.forEach(function(b){b.addEventListener('click',function(){sel(b,true);});});
+  var h=location.hash.slice(1),c=h&&document.getElementById('cg-'+h);if(c)sel(c,false);
+  document.querySelectorAll('.pips[role=group]').forEach(function(g){
+    var bs=[].slice.call(g.querySelectorAll('button')),lv=g.parentNode.querySelector('.lv');
+    bs.forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.l;bs.forEach(function(x,i){x.classList.toggle('f',i<n);});lv.textContent='(nivel '+n+')';});});
+  });
+})();
+</script>
 </body>
 </html>
