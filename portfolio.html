@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio · Videoteca de Bea</title>
-<meta name="description" content="Videoteca de Bea: cine, documental, videoclip, spot y teatro. Saca una cinta.">
+<meta name="description" content="Portfolio de Bea: videoteca de cine, documental, videoclip, spot y teatro, y fotografía en sobres de revelado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
@@ -77,6 +77,61 @@
 @media (max-width:520px){.spines{flex-wrap:nowrap;overflow-x:auto;padding-top:40px}.sp{flex:0 0 44px;width:44px}}
 @media (prefers-reduced-motion:reduce){.scr .noise{animation:none}.sp,.slot i{transition:none}}
 
+.lab{margin-top:3.6rem;border-top:2px dashed #bbb;padding-top:2.6rem}
+.lab-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.lab-head h2{font-family:var(--mono);text-transform:uppercase;font-size:clamp(2rem,4.6vw,3.4rem);line-height:.9;margin:0}
+.lab-head h2 small{display:block;font-family:var(--pixel);font-size:.75rem;letter-spacing:.1em;color:var(--red);margin-bottom:.4rem}
+.lab-head p{font-family:var(--marker);color:var(--red);font-size:1.2rem;margin:0;transform:rotate(-1.5deg)}
+.box{background:#c9a26b;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:3.6rem 1.2rem 1.2rem;position:relative;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 7px)}
+.box::before{content:"FOTOS · NO DOBLAR";position:absolute;top:.6rem;left:1rem;font-family:var(--marker);font-size:1rem;color:#5b3d1a;transform:rotate(-1deg)}
+.envs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;align-items:end}
+.env{position:relative;border:0;background:none;padding:0;cursor:pointer;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.3,1.5,.5,1);text-align:left;font:inherit;color:var(--ink)}
+.env-body{position:relative;display:flex;flex-direction:column;gap:.35rem;background:var(--e);border:3px solid var(--ink);padding:2.2rem .7rem .7rem;min-height:170px;box-shadow:4px 4px 0 rgba(0,0,0,.3);background-image:linear-gradient(rgba(255,255,255,.25),transparent 40%)}
+.env-body::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:1.7rem;background:rgba(0,0,0,.1);border:3px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 30%,50% 100%,0 30%)}
+.env-lab{font-family:var(--pixel);font-size:.5rem;letter-spacing:.04em;border-bottom:2px solid var(--ink);padding-bottom:.25rem}
+.env-t{font-family:var(--marker);font-size:1.25rem;line-height:1.05;color:#1a1a1a}
+.env-y{font-family:var(--mono);font-size:.72rem}
+.env-boxes{font-family:var(--mono);font-size:.62rem;display:flex;align-items:center;gap:.25rem;margin-top:auto}
+.env-boxes i{display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);position:relative}
+.env-boxes i.x::after{content:"✕";position:absolute;inset:-6px 0 0 -1px;color:var(--red);font-family:var(--marker);font-size:.8rem;font-style:normal}
+.env-neg{position:absolute;left:18%;width:30%;top:-28px;height:60px;background:#3a2410;border:2px solid var(--ink);background-image:repeating-linear-gradient(0deg,#e8c48a 0 3px,transparent 3px 8px),repeating-linear-gradient(0deg,#e8c48a 0 3px,transparent 3px 8px);background-size:5px 100%,5px 100%;background-position:2px 0,calc(100% - 2px) 0;background-repeat:no-repeat;transition:transform .3s;transform:rotate(-6deg)}
+.env:hover,.env:focus-visible{transform:rotate(0) translateY(-8px);outline:none}
+.env:focus-visible .env-body{box-shadow:0 0 0 4px var(--yellow)}
+.env[aria-pressed="true"]{transform:rotate(0) translateY(-14px)}
+.env[aria-pressed="true"] .env-neg{transform:translateY(-22px) rotate(-10deg)}
+.env[aria-pressed="true"] .env-body{box-shadow:0 0 0 4px var(--red),4px 4px 0 rgba(0,0,0,.3)}
+/* hoja de contactos */
+.sheet{margin-top:2rem;background:#151515;color:#e8c48a;border:4px solid var(--ink);padding:1.2rem 1.2rem 1.4rem;box-shadow:8px 8px 0 rgba(0,0,0,.25);transform:rotate(.4deg);position:relative}
+.sheet[hidden]{display:none}
+.sheet-h{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;margin-bottom:.8rem}
+.sheet-h b{font-family:var(--marker);font-weight:400;font-size:1.4rem;color:#fff}
+.sheet-note{font-family:var(--marker);color:#ff6b5e;font-size:1rem}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:#000;padding:16px 4px 30px;position:relative;
+ background-image:repeating-linear-gradient(90deg,#e8c48a 0 6px,transparent 6px 16px),repeating-linear-gradient(90deg,#e8c48a 0 6px,transparent 6px 16px);background-size:100% 6px,100% 6px;background-position:0 4px,0 calc(100% - 4px);background-repeat:no-repeat}
+.fr{position:relative;border:0;padding:0 3px;background:none;cursor:zoom-in}
+.fr img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.fr .n{position:absolute;left:6px;bottom:-16px;font-family:var(--mono);font-size:.6rem;color:#e8c48a}
+.fr.sel::after{content:"";position:absolute;inset:-7px -1px;border:3px solid #ff3b2a;border-radius:48% 52% 46% 54%/55% 45% 55% 45%;transform:rotate(-4deg);pointer-events:none}
+.fr.sel:nth-child(even)::after{transform:rotate(5deg);border-radius:52% 48% 55% 45%/45% 55% 45% 55%}
+.fr .ok{position:absolute;right:2px;top:-14px;font-family:var(--marker);color:#ff3b2a;font-size:1.2rem;transform:rotate(10deg)}
+.fr:focus-visible{outline:3px solid var(--yellow)}
+.sheet-tip{margin:1.2rem 0 0;font-family:var(--mono);font-size:.75rem;color:#bbb}
+/* copia ampliada */
+.print-bg{position:fixed;inset:0;background:rgba(20,16,10,.72);display:grid;place-items:center;z-index:60;padding:1rem}
+.print-bg[hidden]{display:none}
+.print{position:relative;display:flex;align-items:flex-start;gap:1.2rem;max-width:min(980px,100%)}
+.copy{background:#fff;padding:14px 14px 46px;box-shadow:10px 12px 0 rgba(0,0,0,.35);transform:rotate(-1.5deg);position:relative}
+.copy img{display:block;max-width:min(640px,78vw);max-height:68vh;object-fit:contain}
+.copy span{position:absolute;left:14px;bottom:12px;font-family:var(--marker);font-size:1.05rem}
+.copy::before{content:"";position:absolute;top:-14px;left:44%;width:90px;height:26px;background:rgba(255,236,150,.75);transform:rotate(-4deg)}
+.postit{background:#ffe866;width:200px;padding:1rem;font-family:var(--marker);font-size:1rem;line-height:1.25;box-shadow:4px 6px 0 rgba(0,0,0,.3);transform:rotate(3deg);margin-top:2rem}
+.postit small{display:block;font-family:var(--mono);font-size:.7rem;margin-top:.6rem}
+.pctl{position:absolute;top:-3.2rem;right:0;display:flex;gap:.4rem}
+.pctl button{font-family:var(--pixel);font-size:.75rem;background:#fff;border:3px solid var(--ink);padding:.35rem .6rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:900px){.envs{grid-template-columns:repeat(3,1fr);row-gap:2.6rem}.strip{grid-template-columns:repeat(3,1fr);row-gap:24px}}
+@media (max-width:620px){.envs{grid-template-columns:repeat(2,1fr)}.print{flex-direction:column;align-items:center}.postit{margin-top:0;width:auto;max-width:78vw}.copy img{max-height:50vh}}
+@media (prefers-reduced-motion:reduce){.env,.env-neg{transition:none}}
+
 </style>
 </head>
 <body>
@@ -116,10 +171,26 @@
       <article class="ficha-c" id="ficha"><span class="fk">FICHA DE LA CINTA</span><h2>Elige una cinta</h2><p>Cada proyecto es una cinta. Sácala de la estantería y se reproducirá aquí.</p></article>
     </div>
   </div>
-  <section class="album" aria-labelledby="alb">
-    <div class="book" aria-hidden="true"><div class="ph"><span></span></div><b>fotos</b></div>
-    <div><h2 id="alb">Álbum de fotografía</h2><p>Retrato, espacios, espectáculos, producto y foto fija de rodajes, en un álbum de fotos que se hojea página a página.</p><p class="hand">en preparación: pásame tus fotos favoritas ✎</p></div>
+  <section class="lab" aria-labelledby="labh">
+    <div class="lab-head"><h2 id="labh"><small>LABORATORIO · FOTOGRAFÍA</small>Revelado</h2><p>abre un sobre ↓</p></div>
+    <div class="box"><div class="envs" role="group" aria-label="Proyectos de fotografía">
+<button class="env" type="button" data-i="0" aria-pressed="false" style="--e:#f3d9a4;--r:-3deg"><span class="env-neg" aria-hidden="true"></span><span class="env-body"><span class="env-lab">REVELADO · COPIAS 10×15</span><span class="env-t">Retrato</span><span class="env-y">2024 · 6 fotos</span><span class="env-boxes" aria-hidden="true"><i class="x"></i>mate <i></i>brillo</span></span></button>
+<button class="env" type="button" data-i="1" aria-pressed="false" style="--e:#cfe3f5;--r:2deg"><span class="env-neg" aria-hidden="true"></span><span class="env-body"><span class="env-lab">REVELADO · COPIAS 10×15</span><span class="env-t">Espacios</span><span class="env-y">2023 · 6 fotos</span><span class="env-boxes" aria-hidden="true"><i class="x"></i>mate <i></i>brillo</span></span></button>
+<button class="env" type="button" data-i="2" aria-pressed="false" style="--e:#f6cfe0;--r:-1deg"><span class="env-neg" aria-hidden="true"></span><span class="env-body"><span class="env-lab">REVELADO · COPIAS 10×15</span><span class="env-t">Espectáculos</span><span class="env-y">2023 · 6 fotos</span><span class="env-boxes" aria-hidden="true"><i class="x"></i>mate <i></i>brillo</span></span></button>
+<button class="env" type="button" data-i="3" aria-pressed="false" style="--e:#dcefc0;--r:3deg"><span class="env-neg" aria-hidden="true"></span><span class="env-body"><span class="env-lab">REVELADO · COPIAS 10×15</span><span class="env-t">Producto</span><span class="env-y">2024 · 6 fotos</span><span class="env-boxes" aria-hidden="true"><i class="x"></i>mate <i></i>brillo</span></span></button>
+<button class="env" type="button" data-i="4" aria-pressed="false" style="--e:#ffd9b8;--r:-2deg"><span class="env-neg" aria-hidden="true"></span><span class="env-body"><span class="env-lab">REVELADO · COPIAS 10×15</span><span class="env-t">Foto fija de rodaje</span><span class="env-y">2017-22 · 6 fotos</span><span class="env-boxes" aria-hidden="true"><i class="x"></i>mate <i></i>brillo</span></span></button>
+    </div></div>
+    <div class="sheet" id="sheet" hidden aria-live="polite">
+      <div class="sheet-h"><b id="shT"></b><span id="shM"></span></div>
+      <div class="strip" id="strip"></div>
+      <p class="sheet-tip"><span class="sheet-note">○ = las elegidas</span> · pincha una foto para verla en grande</p>
+    </div>
   </section>
+  <div class="print-bg" id="pbg" hidden role="dialog" aria-modal="true" aria-label="Copia ampliada">
+    <div class="print"><div class="pctl"><button type="button" id="pPrev" aria-label="Foto anterior">◀</button><button type="button" id="pNext" aria-label="Foto siguiente">▶</button><button type="button" id="pX">✕ cerrar</button></div>
+      <div class="copy"><img id="pImg" alt=""><span id="pCap"></span></div>
+      <div class="postit"><span id="pTxt"></span><small id="pMeta"></small></div></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
@@ -145,6 +216,31 @@
   var vcs=[].slice.call(document.querySelectorAll('.vc'));
   vcs.forEach(function(v){v.addEventListener('click',function(){vcs.forEach(function(x){x.classList.toggle('on',x===v);x.setAttribute('aria-pressed',x===v)});
     document.querySelectorAll('#spines li').forEach(function(li){li.hidden=!(v.dataset.f==='*'||li.dataset.k===v.dataset.f)});});});
+})();
+</script><script>
+(function(){
+  var S=[{"id": "retrato", "t": "Retrato", "y": "2024", "c": "#f3d9a4", "cli": "Proyecto personal", "d": "Retratos con luz natural en el estudio.", "ph": ["img/nobody/alex.jpg", "img/amalgama/silueta.jpg", "img/amalgama/bailarinas.jpg", "img/amalgama/danza.jpg", "img/amalgama/azotea.jpg", "img/amalgama/luces.jpg"], "sel": [0, 2, 4]}, {"id": "espacios", "t": "Espacios", "y": "2023", "c": "#cfe3f5", "cli": "Arquitectura e interiores", "d": "Lugares que cuentan cosas sin nadie dentro.", "ph": ["img/amalgama/edificio.jpg", "img/amalgama/ciudad.jpg", "img/amalgama/azotea.jpg", "img/amalgama/atardecer.jpg", "img/amalgama/luces.jpg", "img/amalgama/cartel.jpg"], "sel": [0, 1, 3]}, {"id": "escena", "t": "Espectáculos", "y": "2023", "c": "#f6cfe0", "cli": "Danza y teatro", "d": "Foto de escena: el momento justo del movimiento.", "ph": ["img/amalgama/danza.jpg", "img/amalgama/bailarinas.jpg", "img/amalgama/silueta.jpg", "img/amalgama/luces.jpg", "img/amalgama/azotea.jpg", "img/amalgama/atardecer.jpg"], "sel": [0, 1, 2]}, {"id": "producto", "t": "Producto", "y": "2024", "c": "#dcefc0", "cli": "Marcas pequeñas", "d": "Producto con historia, en plató o en su sitio.", "ph": ["img/nobody/ticket.jpg", "img/amalgama/cartel.jpg", "img/amalgama/luces.jpg", "img/amalgama/edificio.jpg", "img/amalgama/ciudad.jpg", "img/amalgama/silueta.jpg"], "sel": [0, 1]}, {"id": "fija", "t": "Foto fija de rodaje", "y": "2017-22", "c": "#ffd9b8", "cli": "Nobody is perfect · Amalgama", "d": "Lo que pasa detrás de la cámara.", "ph": ["img/nobody/alex.jpg", "img/nobody/ticket.jpg", "img/amalgama/danza.jpg", "img/amalgama/azotea.jpg", "img/amalgama/bailarinas.jpg", "img/amalgama/atardecer.jpg"], "sel": [0, 2, 4]}];
+  var envs=[].slice.call(document.querySelectorAll('.env')),sheet=document.getElementById('sheet'),strip=document.getElementById('strip'),cur=0,idx=0,last=null;
+  var pbg=document.getElementById('pbg'),pImg=document.getElementById('pImg');
+  function open(i){cur=i;var s=S[i];envs.forEach(function(e,k){e.setAttribute('aria-pressed',k===i)});
+    document.getElementById('shT').textContent=s.t;document.getElementById('shM').textContent=s.cli+' · '+s.y+' · BEA 400';
+    strip.innerHTML='';s.ph.forEach(function(src,k){var b=document.createElement('button');b.type='button';b.className='fr'+(s.sel.indexOf(k)>-1?' sel':'');
+      b.setAttribute('aria-label','Foto '+(k+1)+' de '+s.t+(s.sel.indexOf(k)>-1?' (elegida)':''));
+      var im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';b.appendChild(im);
+      var n=document.createElement('span');n.className='n';n.textContent=(k+1)+'  ▸ '+(k+1)+'A';b.appendChild(n);
+      if(s.sel.indexOf(k)>-1){var o=document.createElement('span');o.className='ok';o.textContent='✓';b.appendChild(o);}
+      b.addEventListener('click',function(){show(k,b)});strip.appendChild(b);});
+    sheet.hidden=false;}
+  function show(k,from){var s=S[cur];idx=(k+s.ph.length)%s.ph.length;if(from)last=from;pImg.src=s.ph[idx];pImg.alt='Foto '+(idx+1)+' de '+s.t;
+    document.getElementById('pCap').textContent=s.t.toLowerCase()+' · nº '+(idx+1);document.getElementById('pTxt').textContent=s.d;document.getElementById('pMeta').textContent=s.cli+' · '+s.y;
+    pbg.hidden=false;document.getElementById('pX').focus();}
+  function close(){pbg.hidden=true;if(last)last.focus();}
+  envs.forEach(function(e,i){e.addEventListener('click',function(){open(i);sheet.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+  document.getElementById('pX').addEventListener('click',close);
+  document.getElementById('pPrev').addEventListener('click',function(){show(idx-1)});
+  document.getElementById('pNext').addEventListener('click',function(){show(idx+1)});
+  pbg.addEventListener('click',function(e){if(e.target===pbg)close()});
+  document.addEventListener('keydown',function(e){if(pbg.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
 })();
 </script>
 </body>
