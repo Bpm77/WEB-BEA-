@@ -63,6 +63,91 @@ svg#dots{width:100%;height:auto;display:block}
 .awards details p{margin:0;padding:0 1rem 1rem}
 @media (max-width:900px){.top,.partida{grid-template-columns:1fr}.polaroid{max-width:280px}.sheet{grid-template-columns:1fr}.sheet img{max-width:160px}.edu li{grid-template-columns:1fr;gap:.2rem}}
 
+#p-f{max-width:none}
+.hud{--g:#cfdcff;background:#fbfaf6;background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:24px 24px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative}
+.hud-top{display:flex;align-items:stretch;justify-content:space-between;gap:1rem;background:var(--ink);color:#fff;padding:0 .8rem;flex-wrap:wrap}
+.hud-tabs{display:flex;align-items:center;gap:.2rem;font-family:var(--pixel);font-size:.78rem}
+.hud-tabs .sh{background:#fff;color:var(--ink);padding:.05rem .4rem;border-radius:3px;font-size:.65rem;margin:0 .4rem}
+.hud-tabs button{font:inherit;color:#bbb;background:transparent;border:0;padding:.75rem 1rem;cursor:pointer;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.hud-tabs button[aria-selected="true"]{background:var(--red);color:#fff}
+.hud-tabs button:hover{color:#fff}
+.hud-tabs button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.hud-lvl{display:flex;align-items:center;gap:.7rem;font-family:var(--pixel);font-size:.7rem;padding:.4rem 0}
+.hud-lvl b{font-family:var(--mono);font-size:1.6rem;color:var(--yellow);line-height:1}
+.xp{width:140px;height:10px;border:2px solid #fff;position:relative}.xp i{position:absolute;inset:0;width:68%;background:var(--yellow)}
+.hud-body{display:grid;grid-template-columns:230px 1fr;gap:1.4rem;padding:1.4rem}
+.pj{background:#fff;border:3px solid var(--ink);padding:.7rem;align-self:start;position:relative}
+.pj img{width:100%;aspect-ratio:1;object-fit:cover;object-position:right top;border:2px solid var(--ink);display:block}
+.pj .br{position:absolute;width:18px;height:18px;border:3px solid var(--red)}
+.pj .br.a{top:4px;left:4px;border-right:0;border-bottom:0}.pj .br.b{top:4px;right:4px;border-left:0;border-bottom:0}
+.pj h3{font-family:var(--mono);font-size:1.5rem;margin:.6rem 0 0;text-transform:uppercase;line-height:1}
+.pj .cls{font-family:var(--marker);color:var(--red);margin:.1rem 0 .6rem}
+.pj dl{margin:0;font-size:.85rem;display:grid;gap:.35rem}
+.pj dt{font-family:var(--pixel);font-size:.62rem;color:#666}.pj dd{margin:0}
+.pj .ready{margin-top:.7rem;background:var(--blue);color:#fff;font-family:var(--pixel);font-size:.72rem;padding:.35rem .5rem;display:flex;justify-content:space-between}
+.view[hidden]{display:none!important}
+.v-stats{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem;align-items:center}
+.radar{width:100%;max-width:440px;height:auto;display:block;margin:auto;overflow:visible}
+.radar .ring{fill:none;stroke:#9fb5ee;stroke-width:1.2}
+.radar .ring:last-of-type{stroke:var(--ink);stroke-width:3}
+.radar .axis{stroke:#9fb5ee;stroke-width:1.2}
+.radar .shape{fill:rgba(230,62,47,.32);stroke:var(--red);stroke-width:4;stroke-linejoin:round;filter:url(#mk)}
+.radar .node{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:r .2s}
+.radar .node.hl{r:9;fill:var(--yellow)}
+.radar text{font-family:"Silkscreen",monospace;font-size:13px;fill:var(--ink)}
+.radar .lab.hl text{fill:var(--red)}
+.pbars{display:grid;gap:.55rem}
+.pbar{display:grid;grid-template-columns:1fr auto;gap:.15rem .5rem;cursor:default;padding:.2rem .3rem;border:2px solid transparent}
+.pbar.hl{border-color:var(--ink);background:#fff}
+.pbar .pn{font-family:var(--pixel);font-size:.72rem}
+.pbar .pv{font-family:var(--mono);font-weight:700}
+.pbar .cells{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;border:2px solid var(--ink);padding:2px;background:#fff}
+.pbar .cells i{height:12px;background:#dfe7fb}
+.pbar .cells i.f{background:var(--k);animation:fill .35s both;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes fill{from{transform:scaleY(0)}}
+.hint{font-family:var(--marker);color:#888;font-size:.95rem;grid-column:1/-1;margin:0}
+.v-inv{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;background:#fff;border:3px solid var(--ink);padding:.8rem}
+.slots .head{grid-column:1/-1;display:flex;justify-content:space-between;font-family:var(--pixel);font-size:.72rem;border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.slot{aspect-ratio:1;border:2px solid var(--ink);background:#f3f0ea;font-size:2rem;cursor:pointer;clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,0 100%);transition:transform .15s}
+.slot:hover{transform:translateY(-3px)}
+.slot.sel{background:var(--yellow);outline:3px dashed var(--red);outline-offset:3px}
+.slot:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.item{background:#fff;border:3px solid var(--ink)}
+.item .ih{background:var(--ink);color:#fff;font-family:var(--pixel);font-size:.8rem;padding:.5rem .8rem}
+.item .ie{font-size:4.5rem;text-align:center;padding:1rem 0;background:repeating-linear-gradient(45deg,#fff 0 10px,#f6f3ec 10px 20px);border-bottom:3px solid var(--ink)}
+.item .ib{padding:.9rem}
+.item .it{font-family:var(--pixel);font-size:.68rem;color:var(--red)}
+.item h4{font-family:var(--mono);font-size:1.3rem;margin:.2rem 0 .5rem;text-transform:uppercase}
+.item p{margin:0 0 .8rem;font-size:.95rem}
+.item .is{display:inline-block;background:#5fd1ff;border:2px solid var(--ink);font-family:var(--pixel);font-size:.72rem;padding:.25rem .6rem;color:var(--ink);text-decoration:none}
+a.is:hover{background:var(--yellow)}
+.v-quest{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;align-items:start}
+.qlog{list-style:none;margin:0;padding:0;background:#fff;border:3px solid var(--ink)}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .7rem;padding:.65rem .8rem;border-bottom:2px dashed #bbb;align-items:center}
+.q:last-child{border-bottom:0}
+.qk{min-width:8.2em;text-align:center;font-family:var(--pixel);font-size:.6rem;border:2px solid var(--ink);padding:.05rem .35rem;background:#fff}
+.q-principal .qk{background:var(--red);color:#fff}.q-completada .qk{background:var(--lime)}.q-pausada .qk{background:#ddd}
+.q-principal .qt{font-weight:700}
+.q-completada .qt{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.qs{font-family:var(--marker);color:var(--red);font-size:.9rem}
+.qbar{grid-column:2/-1;height:8px;border:2px solid var(--ink);background:#eee}.qbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,#5f84f0 8px 10px)}
+.boss{background:var(--ink);color:#fff;border:3px solid var(--ink);padding:1rem;position:relative}
+.boss .bt{font-family:var(--pixel);font-size:.72rem;color:var(--yellow)}
+.boss h4{font-family:var(--mono);font-size:1.4rem;margin:.3rem 0;text-transform:uppercase}
+.boss .bn{font-family:var(--marker);color:#ff8a7e;margin:0 0 .6rem}
+.boss .hp{height:16px;border:2px solid #fff;margin:.4rem 0 .2rem}.boss .hp i{display:block;height:100%;width:var(--hp,62%);background:var(--red);transition:width .4s}
+.boss .hpl{font-family:var(--pixel);font-size:.62rem}
+.boss button{margin-top:.8rem;font-family:var(--pixel);font-size:.75rem;background:var(--yellow);border:2px solid #fff;padding:.4rem .7rem;cursor:pointer}
+.boss .blog{font-size:.88rem;min-height:1.3rem;margin:.6rem 0 0;color:#ddd}
+.power{margin-top:1rem;background:#fff;border:3px solid var(--ink);padding:.8rem}
+.power .bt{font-family:var(--pixel);font-size:.72rem;color:var(--red)}
+.power p{margin:.2rem 0 0}
+.hud-foot{display:flex;justify-content:flex-end;gap:1.2rem;font-family:var(--pixel);font-size:.65rem;border-top:3px solid var(--ink);padding:.5rem .8rem;background:#fff}
+.hud-foot b{display:inline-grid;place-items:center;width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;margin-right:.3rem;font-size:.55rem}
+@media (max-width:900px){.hud-body,.v-stats,.v-inv,.v-quest{grid-template-columns:1fr}.pj{display:grid;grid-template-columns:110px 1fr;gap:.2rem .8rem}.pj img{grid-row:span 4}.hud-tabs button{padding:.6rem .55rem}.hud-tabs .sh{display:none}.hud-lvl .xp{width:80px}}
+@media (prefers-reduced-motion:reduce){.pbar .cells i.f{animation:none}}
+
 </style>
 </head>
 <body>
@@ -145,22 +230,52 @@ svg#dots{width:100%;height:auto;display:block}
   </div>
 
   <div class="panel" role="tabpanel" id="p-f" aria-labelledby="tab-f" hidden>
-    <div class="sheet">
-      <img src="img/bea.jpg" alt="Avatar de Bea">
-      <dl>
-        <dt>Jugadora</dt><dd>Bea</dd>
-        <dt>Clase</dt><dd>Creadora audiovisual y profe</dd>
-        <dt>Nivel</dt><dd>Desde 1993 · Baix Llobregat</dd>
-        <dt>Base</dt><dd>Antonia Estudio, Sants</dd>
-        <dt>Objeto inicial</dt><dd>Una cámara (2009)</dd>
-        <dt>Habilidades</dt><dd>Dirigir, fotografiar, diseñar talleres, gamificar</dd>
-        <dt>Poder especial</dt><dd><span class="stat" style="width:90px"></span>Mezclar</dd>
-        <dt>Mirada</dt><dd><span class="stat" style="width:110px"></span>Aprender a mirar</dd>
-        <dt>Rival</dt><dd>El dolor, ahora llamado bloqueo</dd>
-        <dt>Misión</dt><dd>Que el arte llegue a más gente y que más gente llegue al arte</dd>
-      </dl>
+    <div class="hud" id="hud">
+  <div class="hud-top">
+    <div class="hud-tabs" role="tablist" aria-label="Ficha de personaje"><span class="sh" aria-hidden="true">L1</span>
+      <button role="tab" aria-selected="true" aria-controls="v-stats" id="ht-stats">Stats</button>
+      <button role="tab" aria-selected="false" aria-controls="v-inv" id="ht-inv" tabindex="-1">Inventario</button>
+      <button role="tab" aria-selected="false" aria-controls="v-quest" id="ht-quest" tabindex="-1">Misiones</button>
+      <span class="sh" aria-hidden="true">R1</span></div>
+    <div class="hud-lvl"><span>NIVEL</span><b>∞</b><span class="xp" aria-hidden="true"><i></i></span><span>XP: aprendiendo</span></div>
+  </div>
+  <div class="hud-body">
+    <aside class="pj" aria-label="Personaje">
+      <span class="br a"></span><span class="br b"></span>
+      <img src="img/bea.jpg" alt="Bea, la jugadora">
+      <h3>Bea</h3><p class="cls">creadora audiovisual y profe</p>
+      <dl><dt>ORIGEN</dt><dd>Baix Llobregat, 1993</dd><dt>BASE</dt><dd>Antonia Estudio, Sants</dd><dt>OBJETO INICIAL</dt><dd>Una cámara (2009)</dd></dl>
+      <div class="ready"><span>LISTA</span><span>✓ EQUIPADA</span></div>
+    </aside>
+    <div>
+      <section class="view v-stats" id="v-stats" role="tabpanel" aria-labelledby="ht-stats">
+        <div><svg class="radar" viewBox="-40 -20 480 440" role="img" aria-labelledby="radarT">
+<title id="radarT">Estadísticas de Bea: Mirada 10 de 10, Dirección 9 de 10, Fotografía 8 de 10, Enseñar 9 de 10, Gamificar 8 de 10, Animación 6 de 10, Escucha 9 de 10, Mezclar 10 de 10</title>
+<defs><filter id="mk"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+<polygon class="ring" points="200.0,170.0 221.2,178.8 230.0,200.0 221.2,221.2 200.0,230.0 178.8,221.2 170.0,200.0 178.8,178.8"/><polygon class="ring" points="200.0,140.0 242.4,157.6 260.0,200.0 242.4,242.4 200.0,260.0 157.6,242.4 140.0,200.0 157.6,157.6"/><polygon class="ring" points="200.0,110.0 263.6,136.4 290.0,200.0 263.6,263.6 200.0,290.0 136.4,263.6 110.0,200.0 136.4,136.4"/><polygon class="ring" points="200.0,80.0 284.9,115.1 320.0,200.0 284.9,284.9 200.0,320.0 115.1,284.9 80.0,200.0 115.1,115.1"/><polygon class="ring" points="200.0,50.0 306.1,93.9 350.0,200.0 306.1,306.1 200.0,350.0 93.9,306.1 50.0,200.0 93.9,93.9"/><line class="axis" x1="200" y1="200" x2="200.0" y2="50.0"/><line class="axis" x1="200" y1="200" x2="306.1" y2="93.9"/><line class="axis" x1="200" y1="200" x2="350.0" y2="200.0"/><line class="axis" x1="200" y1="200" x2="306.1" y2="306.1"/><line class="axis" x1="200" y1="200" x2="200.0" y2="350.0"/><line class="axis" x1="200" y1="200" x2="93.9" y2="306.1"/><line class="axis" x1="200" y1="200" x2="50.0" y2="200.0"/><line class="axis" x1="200" y1="200" x2="93.9" y2="93.9"/>
+<polygon class="shape" id="shape" points="200.0,50.0 295.5,104.5 320.0,200.0 295.5,295.5 200.0,320.0 136.4,263.6 65.0,200.0 93.9,93.9" data-final="200.0,50.0 295.5,104.5 320.0,200.0 295.5,295.5 200.0,320.0 136.4,263.6 65.0,200.0 93.9,93.9"/>
+<circle class="node" data-i="0" cx="200.0" cy="50.0" r="5"/><circle class="node" data-i="1" cx="295.5" cy="104.5" r="5"/><circle class="node" data-i="2" cx="320.0" cy="200.0" r="5"/><circle class="node" data-i="3" cx="295.5" cy="295.5" r="5"/><circle class="node" data-i="4" cx="200.0" cy="320.0" r="5"/><circle class="node" data-i="5" cx="136.4" cy="263.6" r="5"/><circle class="node" data-i="6" cx="65.0" cy="200.0" r="5"/><circle class="node" data-i="7" cx="93.9" cy="93.9" r="5"/><g class="lab" data-i="0"><rect x="193.0" y="43.0" width="14" height="14" fill="#e63e2f" stroke="#1a1a1a" stroke-width="2"/><text x="200.0" y="26.5" text-anchor="middle">Mirada</text></g><g class="lab" data-i="1"><rect x="299.1" y="86.9" width="14" height="14" fill="#2b58d6" stroke="#1a1a1a" stroke-width="2"/><text x="326.2" y="78.8" text-anchor="start">Dirección</text></g><g class="lab" data-i="2"><rect x="343.0" y="193.0" width="14" height="14" fill="#e0a800" stroke="#1a1a1a" stroke-width="2"/><text x="378.5" y="205.0" text-anchor="start">Fotografía</text></g><g class="lab" data-i="3"><rect x="299.1" y="299.1" width="14" height="14" fill="#3f9a5e" stroke="#1a1a1a" stroke-width="2"/><text x="326.2" y="331.2" text-anchor="start">Enseñar</text></g><g class="lab" data-i="4"><rect x="193.0" y="343.0" width="14" height="14" fill="#c2185b" stroke="#1a1a1a" stroke-width="2"/><text x="200.0" y="383.5" text-anchor="middle">Gamificar</text></g><g class="lab" data-i="5"><rect x="86.9" y="299.1" width="14" height="14" fill="#7a4fd6" stroke="#1a1a1a" stroke-width="2"/><text x="73.8" y="331.2" text-anchor="end">Animación</text></g><g class="lab" data-i="6"><rect x="43.0" y="193.0" width="14" height="14" fill="#ff8a3d" stroke="#1a1a1a" stroke-width="2"/><text x="21.5" y="205.0" text-anchor="end">Escucha</text></g><g class="lab" data-i="7"><rect x="86.9" y="86.9" width="14" height="14" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2"/><text x="73.8" y="78.8" text-anchor="end">Mezclar</text></g></svg></div>
+        <div class="pbars"><div class="pbar" data-i="0" style="--k:#e63e2f"><span class="pn">Mirada</span><span class="pv">10</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div><div class="pbar" data-i="1" style="--k:#2b58d6"><span class="pn">Dirección</span><span class="pv">9</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></span></div><div class="pbar" data-i="2" style="--k:#e0a800"><span class="pn">Fotografía</span><span class="pv">8</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span></div><div class="pbar" data-i="3" style="--k:#3f9a5e"><span class="pn">Enseñar</span><span class="pv">9</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></span></div><div class="pbar" data-i="4" style="--k:#c2185b"><span class="pn">Gamificar</span><span class="pv">8</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span></div><div class="pbar" data-i="5" style="--k:#7a4fd6"><span class="pn">Animación</span><span class="pv">6</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="pbar" data-i="6" style="--k:#ff8a3d"><span class="pn">Escucha</span><span class="pv">9</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></span></div><div class="pbar" data-i="7" style="--k:#1a1a1a"><span class="pn">Mezclar</span><span class="pv">10</span><span class="cells"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div></div>
+        <p class="hint">pasa por encima de una stat ✎ (valores en borrador: dime los tuyos)</p>
+      </section>
+      <section class="view v-inv" id="v-inv" role="tabpanel" aria-labelledby="ht-inv" hidden>
+        <div class="slots"><div class="head"><span>▸ OBJETOS</span><span>8/8</span></div><button class="slot sel" type="button" data-i="0" aria-pressed="true" aria-label="Cámara"><span aria-hidden="true">📷</span></button><button class="slot" type="button" data-i="1" aria-pressed="false" aria-label="Rotulador rojo"><span aria-hidden="true">🖍️</span></button><button class="slot" type="button" data-i="2" aria-pressed="false" aria-label="Libreta"><span aria-hidden="true">📓</span></button><button class="slot" type="button" data-i="3" aria-pressed="false" aria-label="Cinta VHS"><span aria-hidden="true">📼</span></button><button class="slot" type="button" data-i="4" aria-pressed="false" aria-label="Mando"><span aria-hidden="true">🕹️</span></button><button class="slot" type="button" data-i="5" aria-pressed="false" aria-label="Película"><span aria-hidden="true">🎞️</span></button><button class="slot" type="button" data-i="6" aria-pressed="false" aria-label="Llave de Antonia"><span aria-hidden="true">🔑</span></button><button class="slot" type="button" data-i="7" aria-pressed="false" aria-label="Beavisión"><span aria-hidden="true">📺</span></button></div>
+        <div class="item" aria-live="polite"><div class="ih">DETALLE DEL OBJETO</div><div class="ie" id="ie"></div><div class="ib"><span class="it" id="it"></span><h4 id="in"></h4><p id="id"></p><span id="is"></span></div></div>
+      </section>
+      <section class="view v-quest" id="v-quest" role="tabpanel" aria-labelledby="ht-quest" hidden>
+        <ul class="qlog"><li class="q q-principal"><span class="qk">principal</span><span class="qt">Que el arte llegue a más gente y que más gente llegue al arte</span><span class="qs">en curso</span><span class="qbar"><i style="width:55%"></i></span></li><li class="q q-secundaria"><span class="qk">secundaria</span><span class="qt">Antonia Estudio: el espacio que siempre quise que existiera</span><span class="qs">en curso</span><span class="qbar"><i style="width:70%"></i></span></li><li class="q q-secundaria"><span class="qk">secundaria</span><span class="qt">Beavisión: un canal de tele propio</span><span class="qs">en emisión</span><span class="qbar"><i style="width:40%"></i></span></li><li class="q q-secundaria"><span class="qk">secundaria</span><span class="qt">Academia online</span><span class="qs">próximamente</span><span class="qbar"><i style="width:10%"></i></span></li><li class="q q-completada"><span class="qk">completada</span><span class="qt">Nobody is perfect</span><span class="qs">completada</span><span class="qbar"><i style="width:100%"></i></span></li><li class="q q-completada"><span class="qk">completada</span><span class="qt">Amalgama</span><span class="qs">completada</span><span class="qbar"><i style="width:100%"></i></span></li><li class="q q-pausada"><span class="qk">pausada</span><span class="qt">La película del trabajo final</span><span class="qs">pausada</span><span class="qbar"><i style="width:85%"></i></span></li></ul>
+        <div>
+          <div class="boss"><span class="bt">⚠ JEFE FINAL</span><h4>El dolor</h4><p class="bn">ahora llamado bloqueo</p>
+            <div class="hp" id="hp"><i></i></div><span class="hpl">VIDA DEL JEFE</span>
+            <div><button type="button" id="atk">Atacar: crear ✎</button></div><p class="blog" id="blog" aria-live="polite"></p></div>
+          <div class="power"><span class="bt">★ PODER ESPECIAL</span><p><b>Mezclar.</b> Juego, cultura visual y educación en la misma partida.</p></div>
+        </div>
+      </section>
     </div>
-    <p class="draft">borrador: dime qué cambiarías de tu ficha</p>
+  </div>
+  <div class="hud-foot" aria-hidden="true"><span><b>A</b>SELECCIONAR</span><span><b>B</b>VOLVER</span><span><b>L1</b><b>R1</b>CAMBIAR</span></div>
+</div>
+<p class="draft">borrador: dime qué stats, objetos y misiones cambiarías</p>
   </div>
 
   <div class="panel" role="tabpanel" id="p-e" aria-labelledby="tab-e" hidden>
@@ -217,8 +332,34 @@ svg#dots{width:100%;height:auto;display:block}
     next++;var n=next%PTS.length;dots[n].classList.add('next');
     msg.textContent=next<PTS.length?'sigue: '+(next+1):'¡vuelve al 1 para cerrar!';
   }
+
+  /* ficha de personaje */
+  (function(){
+    var ITEMS=[{"e": "📷", "n": "Cámara", "t": "Objeto inicial", "d": "La primera, en 2009. Con ella todo el trabajo y el mimo empezó a tener sentido.", "s": "Equipado", "h": ""}, {"e": "🖍️", "n": "Rotulador rojo", "t": "Herramienta", "d": "Para tachar, rodear y unir puntos. Todo empieza en papel.", "s": "Equipado", "h": ""}, {"e": "📓", "n": "Libreta", "t": "Herramienta", "d": "Donde nacen los guiones, los talleres y las preguntas.", "s": "Equipado", "h": ""}, {"e": "📼", "n": "Cinta VHS", "t": "Recuerdo", "d": "Nobody is perfect y Amalgama, guardadas en la videoteca.", "s": "Ver portfolio", "h": "portfolio.html"}, {"e": "🕹️", "n": "Mando", "t": "Power-up", "d": "Los videojuegos que la educación me enseñó a mirar. Gamificación incluida.", "s": "Equipado", "h": ""}, {"e": "🎞️", "n": "Película", "t": "Misión pausada", "d": "Seis años de proceso. Nunca se estrenó… todavía.", "s": "Bloqueado", "h": ""}, {"e": "🔑", "n": "Llave de Antonia", "t": "Base", "d": "El espacio en Sants donde crear y aprender sin que nadie te diga que no es para ti.", "s": "Ir a Antonia", "h": "antonia.html"}, {"e": "📺", "n": "Beavisión", "t": "Canal", "d": "Tele gratuita para aprender a mirar y aprender a crear.", "s": "En emisión", "h": "beavision.html"}];
+    var htabs=[].slice.call(document.querySelectorAll('.hud-tabs [role=tab]'));
+    function hsel(t,f){htabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(f)t.focus();if(t.id==='ht-stats')grow();}
+    htabs.forEach(function(t,i){t.addEventListener('click',function(){hsel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();hsel(htabs[(i+1)%htabs.length],1);}if(e.key==='ArrowLeft'){e.preventDefault();hsel(htabs[(i+2)%htabs.length],1);}});});
+    var shape=document.getElementById('shape'),fin=shape.getAttribute('data-final').split(' ').map(function(p){return p.split(',').map(Number)});
+    var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function grow(){if(red){return;}var t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/700);k=1-Math.pow(1-k,3);shape.setAttribute('points',fin.map(function(p){return (200+(p[0]-200)*k).toFixed(1)+','+(200+(p[1]-200)*k).toFixed(1)}).join(' '));if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);
+      document.querySelectorAll('.pbar').forEach(function(b,i){b.querySelectorAll('i.f').forEach(function(c,j){c.style.setProperty('--d',i*60+j*40);c.style.animation='none';c.offsetWidth;c.style.animation='';});});}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!document.getElementById('v-stats').hidden){grow();io.disconnect();}})},{threshold:.4});
+    io.observe(document.getElementById('hud'));
+    document.getElementById('tab-f').addEventListener('click',function(){setTimeout(grow,30)});
+    function hl(i,on){document.querySelectorAll('.node[data-i="'+i+'"],.lab[data-i="'+i+'"],.pbar[data-i="'+i+'"]').forEach(function(e){e.classList.toggle('hl',on)});}
+    document.querySelectorAll('.pbar,.lab,.node').forEach(function(e){var i=e.getAttribute('data-i');e.addEventListener('mouseenter',function(){hl(i,true)});e.addEventListener('mouseleave',function(){hl(i,false)});});
+    var slots=[].slice.call(document.querySelectorAll('.slot'));
+    function show(i){var it=ITEMS[i];slots.forEach(function(s,k){s.classList.toggle('sel',k===i);s.setAttribute('aria-pressed',k===i)});
+      document.getElementById('ie').textContent=it.e;document.getElementById('it').textContent=it.t;document.getElementById('in').textContent=it.n;document.getElementById('id').textContent=it.d;
+      var s=document.getElementById('is');s.innerHTML='';var a=document.createElement(it.h?'a':'span');a.className='is';a.textContent=(it.s==='Bloqueado'?'🔒 ':'✓ ')+it.s;if(it.h)a.href=it.h;s.appendChild(a);}
+    slots.forEach(function(s,i){s.addEventListener('click',function(){show(i)})});show(0);
+    var hp=62,LOG=['¡Golpe crítico con un taller!','Rodaje completado: -8 de vida','Una pregunta bien hecha: efectiva','Combo: juego + cultura visual','Has compartido tu obra: ¡muy efectivo!'],n=0;
+    document.getElementById('atk').addEventListener('click',function(){hp=Math.max(0,hp-8);document.getElementById('hp').style.setProperty('--hp',hp+'%');
+      document.getElementById('blog').textContent=hp>0?LOG[n++%LOG.length]:'¡Bloqueo superado! (por hoy) ★';if(hp===0)setTimeout(function(){hp=62;document.getElementById('hp').style.setProperty('--hp','62%')},2500);});
+  })();
+
   /* pestañas */
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  var tabs=[].slice.call(document.querySelectorAll('.tablist [role=tab]'));
   function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i-1+tabs.length)%tabs.length]);});});
