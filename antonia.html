@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonia Estudio · Bea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e63e2f; --blue:#2b58d6; --blue-2:#bcd0ff; --yellow:#ffd23f; --ink:#1a1a1a; --paper:#f3f0ea;
+  --marker:"Permanent Marker",cursive; --pixel:"Silkscreen",monospace; --mono:"Space Mono",monospace; --body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;background:var(--paper)}
+a{color:inherit}
+
+/* ---- barra 1: Bea ---- */
+.bar-bea{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.5rem;background:var(--paper);border-bottom:3px solid var(--ink);flex-wrap:wrap}
+.logo-bea{font-family:var(--mono);font-weight:700;font-size:1.5rem;text-decoration:none}
+.logo-bea span{color:var(--red)}
+.bar-bea nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.bar-bea nav a{font-family:var(--pixel);font-size:.78rem;text-decoration:none;padding:.35rem .6rem;text-transform:uppercase}
+.bar-bea nav a:hover{background:var(--red);color:#fff}
+
+/* ---- barra 2: Antonia Estudio ---- */
+.bar-antonia{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.55rem 1.5rem;background:var(--blue);color:#fff;flex-wrap:wrap;
+  box-shadow:0 4px 0 var(--ink)}
+.logo-antonia{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-right:auto}
+.logo-antonia .door{width:22px;height:30px;background:var(--yellow);border:3px solid var(--ink);border-radius:12px 12px 0 0;position:relative}
+.logo-antonia .door::after{content:"";position:absolute;right:3px;top:13px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.logo-antonia b{font-family:var(--mono);font-size:1.15rem;letter-spacing:.02em}
+.logo-antonia small{font-family:var(--marker);font-size:.85rem;color:var(--yellow);display:block;line-height:1}
+.bar-antonia nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.bar-antonia nav a{font-family:var(--pixel);font-size:.75rem;text-decoration:none;padding:.35rem .6rem;text-transform:uppercase;border:2px solid transparent}
+.bar-antonia nav a:hover{border-color:#fff}
+.bar-antonia .book{background:var(--yellow);color:var(--ink);border:2px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)}
+
+.wrap{max-width:1150px;margin:0 auto;padding:0 1.5rem}
+.note-top{font-family:var(--marker);color:var(--red);text-align:center;margin:1.2rem 0 0}
+
+/* ---- portada antonia ---- */
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;padding:3.5rem 0 2rem}
+.intro h1{font-family:var(--mono);font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;margin:0 0 1rem;text-transform:uppercase;color:var(--blue)}
+.intro h1 em{font-style:normal;font-family:var(--marker);color:var(--red);text-transform:none;font-size:.7em;display:block;transform:rotate(-2deg);margin-top:.3rem}
+.intro p{font-size:1.1rem;margin:0 0 .8rem;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.facts span{font-family:var(--pixel);font-size:.72rem;background:#fff;border:2px solid var(--ink);padding:.2rem .6rem}
+.photo{background:#fff;padding:12px 12px 44px;transform:rotate(2deg);box-shadow:6px 8px 0 rgba(0,0,0,.15);position:relative}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.9)}
+.photo figcaption{position:absolute;bottom:10px;left:14px;font-family:var(--marker)}
+.photo::before{content:"";position:absolute;top:-12px;left:40%;width:90px;height:26px;background:rgba(255,210,63,.8);transform:rotate(-4deg)}
+
+/* ---- sopa ---- */
+.game{padding:3rem 0 4rem;border-top:2px dashed #bbb}
+.game h2{font-family:var(--mono);font-size:clamp(1.6rem,4vw,2.4rem);margin:0;text-transform:uppercase}
+.game .sub{margin:.3rem 0 2rem}
+.board{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
+.sheet{background:#fff;padding:1.4rem 1.4rem 1.2rem;border:1px solid #ddd;box-shadow:6px 8px 0 rgba(0,0,0,.12);transform:rotate(-1deg);position:relative}
+.sheet::before,.sheet::after{content:"";position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.sheet::before{left:14px}.sheet::after{right:14px}
+.sheet h3{font-family:var(--mono);margin:0 0 .2rem;font-size:1.25rem;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:.3rem}
+.sheet .how{font-size:.8rem;margin:.4rem 0 .8rem;color:#555}
+.grid{position:relative;display:grid;gap:0;user-select:none;touch-action:none}
+.cell{width:34px;height:34px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:1.15rem;cursor:pointer;position:relative;z-index:1}
+.cell.sel{background:rgba(255,210,63,.6);border-radius:50%}
+svg.marks{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+svg.marks line{stroke-width:30;stroke-linecap:round;fill:none;opacity:.9}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.5rem;margin-bottom:1.5rem}
+.words button{all:unset;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.95rem;padding:.45rem .7rem;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;justify-content:space-between;gap:.5rem}
+.words button:hover,.words button:focus-visible{background:var(--yellow)}
+.words button.found{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;background:#eef3ff}
+.words button small{display:inline-block;font-family:var(--body);font-weight:400;font-size:.78rem;color:#666;text-decoration:none}
+.progress{font-family:var(--pixel);font-size:.75rem;margin:0 0 1rem}
+
+/* ---- ticket ---- */
+.ticket{background:#fffdf7;max-width:420px;padding:1.4rem 1.5rem 2rem;font-family:var(--mono);font-size:.9rem;position:relative;box-shadow:4px 6px 0 rgba(0,0,0,.12);
+  --zz:linear-gradient(135deg,transparent 8px,#fffdf7 0) 0 0/16px 16px repeat-x, linear-gradient(225deg,transparent 8px,#fffdf7 0) 0 0/16px 16px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0,transparent 8px,#000 8.5px) bottom/16px 10px repeat-x;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle at 8px 0,transparent 8px,#000 8.5px) bottom/16px 10px repeat-x;
+  animation:print .5s ease-out}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.ticket .t-head{text-align:center;border-bottom:2px dashed var(--ink);padding-bottom:.6rem;margin-bottom:.8rem}
+.ticket .t-head b{display:block;font-size:1.05rem}
+.ticket h4{font-size:1.25rem;margin:.2rem 0 .4rem;text-transform:uppercase;color:var(--blue)}
+.ticket p{margin:0 0 .6rem;font-family:var(--body);font-size:.95rem}
+.ticket .row{display:flex;justify-content:space-between;border-bottom:1px dotted #999;padding:.2rem 0}
+.ticket .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;border-top:2px dashed var(--ink);margin-top:.8rem;padding-top:.6rem}
+.ticket .bar{height:38px;margin:1rem 0 .3rem;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.ticket .cta{display:block;text-align:center;margin-top:1rem;background:var(--red);color:#fff;font-family:var(--pixel);text-decoration:none;padding:.6rem;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.ticket .empty{font-family:var(--marker);color:var(--red);font-size:1.2rem;text-align:center;margin:1rem 0}
+.reward{display:none;margin-top:1rem;background:var(--yellow);border:3px solid var(--ink);padding:.8rem 1rem;font-family:var(--pixel);font-size:.8rem;box-shadow:4px 4px 0 var(--ink)}
+.reward.on{display:block}
+
+footer{background:var(--blue);color:#fff;padding:1.5rem;text-align:center;font-family:var(--pixel);font-size:.75rem}
+
+@media (max-width:900px){
+  .intro,.board{grid-template-columns:1fr}
+  .cell{width:26px;height:26px;font-size:.9rem}
+  svg.marks line{stroke-width:22}
+  .sheet{transform:none;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- BARRA 1 · Bea (marca personal) -->
+<header class="bar-bea">
+  <a class="logo-bea" href="index.html">bea<span>.</span></a>
+  <nav aria-label="Bea">
+    <a href="#">Sobre mí</a><a href="#">Portfolio</a><a href="#">Beavisión</a><a href="#">Aprender</a><a href="#">Colabora</a><a href="#">Contacto</a>
+  </nav>
+</header>
+
+<!-- BARRA 2 · Antonia Estudio -->
+<div class="bar-antonia">
+  <a class="logo-antonia" href="#"><span class="door" aria-hidden="true"></span><span><b>ANTONIA ESTUDIO</b><small>un espacio de Bea en Sants</small></span></a>
+  <nav aria-label="Antonia Estudio">
+    <a href="#servicios">Servicios</a><a href="#servicios">Talleres</a><a href="#espacio">El espacio</a><a href="#servicios">Para entidades</a><a class="book" href="#servicios">Reservar</a>
+  </nav>
+</div>
+
+<p class="note-top">boceto · la barra azul solo aparece en las páginas de Antonia Estudio</p>
+
+<main class="wrap">
+  <section class="intro" id="espacio">
+    <div>
+      <h1>Vienes<br>y hacemos.<em>aprender a mirar, en analógico</em></h1>
+      <p>Antonia Estudio es mi local en Sants: un plató pequeño y una mesa grande donde se hacen retratos, sesiones, proyectos y talleres con tiempo y con aperitivo.</p>
+      <p>Aquí lo que hago con mi cámara se convierte en algo que puedes reservar.</p>
+      <div class="facts"><span>📍 Sants, Barcelona</span><span>plató</span><span>talleres de 10 plazas</span><span>escala solidaria</span></div>
+    </div>
+    <figure class="photo"><img src="img/estudio.jpg" alt="Bea trabajando en la mesa de Antonia Estudio"><figcaption>la mesa grande</figcaption></figure>
+  </section>
+
+  <section class="game" id="servicios">
+    <h2>Encuentra tu servicio</h2>
+    <p class="sub">Busca las palabras en la sopa o pulsa directamente en la lista. Cada palabra que encuentras imprime su ticket.</p>
+
+    <div class="board">
+      <div class="sheet">
+        <h3>Sopa de letras Antonia</h3>
+        <p class="how">Arrastra (o pulsa la primera y la última letra). Horizontal, vertical o en diagonal.</p>
+        <div class="grid" id="grid"><svg class="marks" id="marks"></svg></div>
+      </div>
+
+      <div>
+        <p class="progress" id="progress">0 / 8 encontradas</p>
+        <div class="words" id="words"></div>
+        <div id="ticketWrap"><div class="ticket"><p class="empty">tu ticket saldrá aquí ↓</p></div></div>
+        <div class="reward" id="reward">★ ¡Sopa completada! Premio: un detalle en tu primera visita al estudio. (por definir)</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Antonia Estudio · Sants, Barcelona · un proyecto de bea.</footer>
+
+<script>
+(function(){
+  // Servicios tomados del plan de negocio. Donde falta un dato, se marca como pendiente.
+  var S=[
+    {w:'TALLER',name:'Talleres en el estudio',d:'Grupos pequeños, de 2 a 3 horas, con aperitivo. Crear con paciencia y con mimo.',rows:[['Plazas','10'],['Duración','2–3 h'],['Extra','escala solidaria']],price:'25–35 € / persona'},
+    {w:'RETRATO',name:'Retrato de autor',d:'Una sesión de retrato pensada contigo: quién eres y qué quieres contar. (Descripción por completar)',rows:[['Dónde','plató o tu territorio'],['Incluye','por completar']],price:'300–700 €'},
+    {w:'SESION',name:'Sesión creativa',d:'Una sesión de fotos o vídeo con dirección y enfoque visual. (Descripción por completar)',rows:[['Incluye','dirección de la sesión'],['Duración','por completar']],price:'500–600 €'},
+    {w:'PROYECTO',name:'Crea tu proyecto',d:'Acompañamiento para dar forma visual a tu proyecto. (Descripción por completar)',rows:[['Para','proyectos y pequeños negocios']],price:'a consultar'},
+    {w:'MENTORIA',name:'Mentoría 1:1 y Pack evolución',d:'Sesiones individuales para trabajar tu mirada o tu proyecto.',rows:[['Mentoría','50 € / h'],['Pack evolución','5 sesiones en 3 meses']],price:'desde 50 €'},
+    {w:'UNIVERSO',name:'Universo en acción',d:'El proyecto grande: construimos el universo visual completo de tu marca o proyecto. (Descripción por completar)',rows:[['Duración','varias fases']],price:'1.900–2.200 €'},
+    {w:'ENTIDADES',name:'Para ajuntaments y entidades',d:'Vídeos cortos, identidad gráfica y formación para instituciones, centros y entidades.',rows:[['Formato','paquete a medida']],price:'por presupuesto'},
+    {w:'ENCUENTRO',name:'Encuentros analógicos',d:'Una vez al mes nos juntamos en el estudio, con aperitivo. Prioridad para miembros de la comunidad.',rows:[['Cuándo','una vez al mes'],['Prioridad','comunidad']],price:'por definir'}
+  ];
+  var N=12, COLORS=['#ffd23f','#bcd0ff','#f6b3aa','#b8e04c'];
+  var DIRS=[[0,1],[1,0],[1,1]];
+  // generador pseudoaleatorio fijo para que la sopa sea siempre igual
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var grid=[],i,j; for(i=0;i<N;i++){grid.push([]);for(j=0;j<N;j++)grid[i].push('');}
+  var place={};
+  S.forEach(function(s){
+    var w=s.w, ok=false, tries=0;
+    while(!ok&&tries<2000){tries++;
+      var d=DIRS[Math.floor(rnd()*DIRS.length)], r=Math.floor(rnd()*N), c=Math.floor(rnd()*N);
+      var er=r+d[0]*(w.length-1), ec=c+d[1]*(w.length-1); if(er>=N||ec>=N)continue;
+      var fits=true; for(var k=0;k<w.length;k++){var ch=grid[r+d[0]*k][c+d[1]*k]; if(ch&&ch!==w[k]){fits=false;break;}}
+      if(!fits)continue;
+      for(k=0;k<w.length;k++)grid[r+d[0]*k][c+d[1]*k]=w[k];
+      place[w]={r:r,c:c,er:er,ec:ec}; ok=true;
+    }
+  });
+  var AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(i=0;i<N;i++)for(j=0;j<N;j++)if(!grid[i][j])grid[i][j]=AB[Math.floor(rnd()*AB.length)];
+
+  var g=document.getElementById('grid'), marks=document.getElementById('marks');
+  g.style.gridTemplateColumns='repeat('+N+',auto)';
+  var cells=[];
+  for(i=0;i<N;i++)for(j=0;j<N;j++){var ce=document.createElement("div");ce.className="cell";ce.textContent=grid[i][j];ce.dataset.r=i;ce.dataset.c=j;g.appendChild(ce);cells.push(ce);}
+  function cellAt(r,c){return cells[r*N+c];}
+
+  var found={}, start=null, dragging=false;
+  function clearSel(){cells.forEach(function(c){c.classList.remove('sel')});}
+  function lineCells(a,b){
+    var dr=b.r-a.r, dc=b.c-a.c, len=Math.max(Math.abs(dr),Math.abs(dc));
+    if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;
+    var sr=Math.sign(dr), sc=Math.sign(dc), out=[]; for(var k=0;k<=len;k++)out.push({r:a.r+sr*k,c:a.c+sc*k}); return out;
+  }
+  function showSel(a,b){clearSel();var l=lineCells(a,b);if(l)l.forEach(function(p){cellAt(p.r,p.c).classList.add('sel')});}
+  function check(a,b){
+    var l=lineCells(a,b); if(!l)return;
+    var str=l.map(function(p){return grid[p.r][p.c]}).join(''), rev=str.split('').reverse().join('');
+    S.forEach(function(s){ if((s.w===str||s.w===rev)&&!found[s.w]) markFound(s); });
+  }
+  function center(r,c){var ce=cellAt(r,c);return {x:ce.offsetLeft+ce.offsetWidth/2,y:ce.offsetTop+ce.offsetHeight/2};}
+  function drawMark(s,idx){
+    var p=place[s.w], a=center(p.r,p.c), b=center(p.er,p.ec);
+    var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',a.x);ln.setAttribute('y1',a.y);ln.setAttribute('x2',b.x);ln.setAttribute('y2',b.y);
+    ln.setAttribute('stroke',COLORS[idx%COLORS.length]);ln.dataset.w=s.w;marks.appendChild(ln);
+  }
+  function redrawMarks(){marks.innerHTML='';S.forEach(function(s,idx){if(found[s.w])drawMark(s,idx)});}
+  window.addEventListener('resize',redrawMarks);
+
+  function markFound(s){
+    if(!found[s.w]){found[s.w]=true;redrawMarks();}
+    var btn=document.querySelector('.words button[data-w="'+s.w+'"]'); btn.classList.add('found');
+    var n=Object.keys(found).length; document.getElementById('progress').textContent=n+' / '+S.length+' encontradas';
+    if(n===S.length)document.getElementById('reward').classList.add('on');
+    printTicket(s);
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  var ticketN=0;
+  function printTicket(s){
+    ticketN++;
+    var t=el('div','ticket');
+    var h=el('div','t-head'); h.appendChild(el('b',null,'ANTONIA ESTUDIO')); h.appendChild(el('span',null,'Sants · ticket nº '+String(ticketN).padStart(3,'0'))); t.appendChild(h);
+    t.appendChild(el('h4',null,s.name)); t.appendChild(el('p',null,s.d));
+    s.rows.forEach(function(r){var row=el('div','row');row.appendChild(el('span',null,r[0]));row.appendChild(el('span',null,r[1]));t.appendChild(row);});
+    var tot=el('div','total');tot.appendChild(el('span',null,'PRECIO'));tot.appendChild(el('span',null,s.price));t.appendChild(tot);
+    t.appendChild(el('div','bar'));
+    var a=el('a','cta','▶ Reservar'); a.href='#'; t.appendChild(a);
+    var w=document.getElementById('ticketWrap'); w.innerHTML=''; w.appendChild(t);
+  }
+
+  // lista de palabras = menú de servicios
+  var wl=document.getElementById('words');
+  S.forEach(function(s){var b=document.createElement('button');b.dataset.w=s.w;
+    b.appendChild(document.createTextNode(s.w));b.appendChild(el('small',null,s.price));
+    b.addEventListener('click',function(){markFound(s)});wl.appendChild(b);});
+
+  // seleccionar en la sopa: arrastrar o pulsar inicio y final
+  function posOf(e){var t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!t.classList.contains('cell'))return null;return {r:+t.dataset.r,c:+t.dataset.c};}
+  var moved=false;
+  g.addEventListener('pointerdown',function(e){var p=posOf(e);if(!p)return;e.preventDefault();
+    if(start&&!dragging){check(start,p);start=null;clearSel();return;}
+    start=p;dragging=true;moved=false;showSel(p,p);});
+  g.addEventListener('pointermove',function(e){if(!dragging)return;var p=posOf(e);if(!p)return;if(p.r!==start.r||p.c!==start.c)moved=true;showSel(start,p);});
+  window.addEventListener('pointerup',function(e){if(!dragging)return;dragging=false;var p=posOf(e);
+    if(moved&&p){check(start,p);start=null;clearSel();}  // si no se movió, queda esperando el segundo clic
+  });
+})();
+</script>
+</body>
+</html>
