@@ -3,22 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aprender · Bea</title>
-<meta name="description" content="Talleres, Beavisión y, muy pronto, la academia.">
+<title>Aprender · Salón recreativo de Bea</title>
+<meta name="description" content="Aprende con Bea: cursos online, talleres en Antonia Estudio, mentorías y proyectos para escuelas y entidades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=Silkscreen&family=Space+Mono:wght@400;700&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
 
-.soon{padding:4rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.soon .lvl{font-family:var(--pixel);background:var(--yellow);display:inline-block;padding:.1rem .5rem;margin-bottom:1rem}
-.soon ul{padding-left:1.2rem}
-.soon .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:2rem;text-align:center}
-.soon .box p{font-family:var(--pixel);margin:.5rem 0}
-.bar{height:22px;border:3px solid var(--ink);background:#fff;margin:1rem 0}
-.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 18px);width:var(--w)}
-@media (max-width:900px){.soon{grid-template-columns:1fr}}
+.ap{padding-top:2.2rem;padding-bottom:4rem}
+.ap-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.ap-head h1{font-family:var(--mono);text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.9;margin:0}
+.ap-head h1 small{display:block;font-family:var(--pixel);font-size:.8rem;letter-spacing:.1em;color:var(--red);margin-bottom:.4rem}
+.ap-head p{font-family:var(--marker);color:var(--red);font-size:1.25rem;margin:0;transform:rotate(-1.5deg)}
+/* escalera */
+.ladder{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.ladder li{position:relative;background:#fff;border:3px solid var(--ink);padding:.9rem 1rem .8rem;box-shadow:5px 5px 0 var(--ink)}
+.ladder li:nth-child(1){transform:rotate(-1deg)}.ladder li:nth-child(2){transform:rotate(.8deg) translateY(-10px)}.ladder li:nth-child(3){transform:rotate(-.6deg) translateY(-20px);background:var(--yellow)}
+.ladder li:not(:last-child)::after{content:"→";position:absolute;right:-1.25rem;top:40%;font-family:var(--marker);color:var(--red);font-size:1.6rem}
+.ladder .st{font-family:var(--pixel);font-size:.7rem;color:var(--red)}
+.ladder h2{font-family:var(--mono);text-transform:uppercase;font-size:1.2rem;margin:.15rem 0 .2rem}
+.ladder p{margin:0 0 .4rem;font-size:.95rem}
+.ladder a{font-family:var(--marker);color:var(--ink)}
+.ladder .tag{display:inline-block;font-family:var(--pixel);font-size:.6rem;border:2px solid var(--ink);padding:0 .35rem;background:#fff;margin-left:.3rem}
+/* salón */
+.hall{position:relative;background:#2a2340;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:2.6rem 1.6rem 0;background-image:radial-gradient(circle at 20% 0,rgba(255,210,63,.18),transparent 40%),radial-gradient(circle at 80% 0,rgba(43,88,214,.3),transparent 45%)}
+.hall-sign{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);background:var(--red);color:#fff;font-family:var(--pixel);font-size:.95rem;padding:.35rem 1rem;border:3px solid var(--ink);white-space:nowrap;box-shadow:0 0 18px rgba(230,62,47,.7)}
+.cabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;align-items:end}
+.cab{--k:#333;--lt:#eee;position:relative;display:flex;flex-direction:column;align-items:stretch;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s}
+.cab>span{border:3px solid var(--ink);border-top:0;background:var(--k)}
+.cab-mq{border-top:3px solid var(--ink)!important;border-radius:8px 8px 0 0;padding:.55rem .3rem;min-height:3.2em;display:grid;place-items:center;text-align:center;background:var(--lt)!important;box-shadow:inset 0 0 0 4px var(--k)}
+.cab-mq b{font-family:var(--mono);text-transform:uppercase;font-size:.95rem;line-height:1.05;display:block}
+.cab-scr{padding:12px 12px 14px}
+.cab-crt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;aspect-ratio:4/3;background:#fbfaf5;border:3px solid var(--ink);border-radius:12px/10px;font-family:"VT323",monospace;box-shadow:inset 0 0 18px rgba(0,0,0,.25);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px)}
+.cab-on{font-size:1.4rem;color:var(--red);animation:blink 1.1s steps(2) infinite}
+.cab-n{font-size:1rem;color:#555}
+@keyframes blink{50%{opacity:0}}
+.cab-panel{position:relative;height:44px;background:#1a1a1a!important;border-color:var(--ink);transform:perspective(200px) rotateX(28deg);transform-origin:top}
+.cab-panel .stick{position:absolute;left:22%;top:8px;width:12px;height:22px;background:#333;border-radius:3px}
+.cab-panel .stick::after{content:"";position:absolute;left:-6px;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--red);border:2px solid #000}
+.cab-panel .bt{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;border:2px solid #000}
+.cab-panel .b1{left:58%;background:var(--yellow)}.cab-panel .b2{left:75%;background:var(--blue)}
+.cab-coin{display:flex;align-items:center;gap:.4rem;justify-content:center;padding:.5rem .3rem .4rem;background:#1f1f1f!important}
+.cab-coin i{width:8px;height:26px;background:#000;border:2px solid #ff5a3c;border-radius:2px;box-shadow:0 0 8px #ff5a3c}
+.cab-coin span{font-family:var(--pixel);font-size:.55rem;color:#ff9a7c}
+.cab-sub{padding:.7rem .3rem 1.1rem;text-align:center;font-family:var(--marker);font-size:1rem;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.cab:nth-child(3) .cab-sub{color:var(--ink);text-shadow:none}
+.coin{position:absolute!important;left:50%;bottom:62px;width:22px;height:22px;border-radius:50%;background:#ffd23f!important;border:3px solid var(--ink)!important;opacity:0;pointer-events:none}
+.cab.drop .coin{animation:coin .55s ease-in forwards}
+@keyframes coin{0%{opacity:1;transform:translate(-50%,-90px) scaleX(1)}70%{opacity:1;transform:translate(-50%,-6px) scaleX(.3)}100%{opacity:0;transform:translate(-50%,0) scaleX(.2)}}
+.cab:hover,.cab:focus-visible{transform:translateY(-6px);outline:none}
+.cab:focus-visible .cab-mq{outline:4px solid var(--yellow);outline-offset:3px}
+.cab[aria-pressed="true"] .cab-crt{background-color:var(--lt)}
+.cab[aria-pressed="true"] .cab-on{animation:none;color:var(--ink)}
+.cab[aria-pressed="true"]{transform:translateY(-10px)}
+.floor{height:26px;margin:0 -1.6rem;background:repeating-linear-gradient(90deg,#1a1a1a 0 26px,#3a3355 26px 52px);border-top:3px solid var(--ink)}
+/* selección */
+.sel{margin-top:2.4rem;background:#fbfaf5;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);font-family:"VT323",monospace;font-size:1.35rem}
+.sel[hidden]{display:none}
+.sel-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;background:var(--k,#1a1a1a);color:#fff;padding:.3rem 1rem;border-bottom:4px solid var(--ink)}
+.sel-h b{font-weight:400}
+.sel.dark .sel-h{color:var(--ink)}
+.games{list-style:none;margin:0;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.game{border:3px solid var(--ink);background:#fff;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.35rem;position:relative}
+.game h3{margin:0;font-family:var(--mono);text-transform:uppercase;font-size:1.15rem;line-height:1.1}
+.game .lv{color:var(--red);letter-spacing:.1em}
+.game dl{display:grid;grid-template-columns:auto 1fr;gap:0 .8rem;margin:0}
+.game dt{color:#777}.game dd{margin:0}
+.game p{margin:0;font-family:var(--sans,"DM Sans"),sans-serif;font-size:.95rem;line-height:1.4}
+.game .go{margin-top:.4rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.game .go a.ins{font-family:var(--pixel);font-size:.7rem;background:var(--red);color:#fff;border:3px solid var(--ink);padding:.35rem .7rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.game .go a.tr{font-family:var(--marker);font-size:1rem;color:var(--blue)}
+.sel-f{padding:0 1rem .8rem;color:#777}
+@media (max-width:980px){.cabs{grid-template-columns:repeat(2,1fr);row-gap:2rem}.ladder{grid-template-columns:1fr;gap:1rem}.ladder li{transform:none!important}.ladder li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-1.5rem}}
+@media (max-width:640px){.games{grid-template-columns:1fr}.hall{padding:2.4rem .9rem 0}.floor{margin:0 -.9rem}.cabs{gap:.9rem}.cab-mq b{font-size:.8rem}.cab-on{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){.cab-on{animation:none}.cab.drop .coin{animation:none}}
 
 </style>
 </head>
@@ -30,9 +89,52 @@
   <nav id="menu" aria-label="Principal"><a href="sobre-mi.html">Sobre mí</a><a href="portfolio.html">Portfolio</a><a href="beavision.html">Beavisión</a><a href="aprender.html" aria-current="page">Aprender</a><a href="trabaja-conmigo.html">Trabaja conmigo</a><a href="contacto.html">Contacto</a><a class="to-antonia" href="antonia.html">Antonia Estudio</a></nav>
 </header>
 <main id="main">
-<section class="wrap soon">
-  <div><span class="lvl">Nivel 3: Aprender</span><h1 class="title">Aprender</h1><p>Talleres, Beavisión y, muy pronto, la academia.</p><ul><li>Talleres en Antonia Estudio</li><li>Beavisión, canal gratuito</li><li>Academia online (próximamente)</li></ul><a class="btn" href="antonia.html">Ver un adelanto →</a></div>
-  <div class="box"><p>NIVEL EN CONSTRUCCIÓN</p><div class="bar" role="img" aria-label="Progreso 20%"><i style="--w:20%"></i></div><p class="hand">vuelve pronto ✎</p></div>
+<section class="wrap ap">
+  <div class="ap-head"><h1><small>SALÓN RECREATIVO · APRENDER</small>Aprender</h1><p>elige máquina y mete una ficha ↓</p></div>
+  <ol class="ladder">
+    <li><span class="st">PASO 1 · MIRA</span><h2>Beavisión <span class="tag">GRATIS</span></h2><p>Programas para inspirarte y aprender un poco cada semana.</p><a href="beavision.html">encender la tele →</a></li>
+    <li><span class="st">PASO 2 · PRACTICA</span><h2>Club <span class="tag">GRATIS</span></h2><p>Retos y plantillas en tu email para ponerte a hacer.</p><a href="index.html#club">insert coin →</a></li>
+    <li><span class="st">PASO 3 · CREA</span><h2>Aprender <span class="tag">CONMIGO</span></h2><p>Cursos, talleres y mentorías con acompañamiento de verdad.</p><a href="#salon">al salón ↓</a></li>
+  </ol>
+  <div class="hall" id="salon">
+    <span class="hall-sign">★ SALÓN RECREATIVO BEA ★</span>
+    <div class="cabs" role="group" aria-label="Formatos para aprender">
+<button class="cab" type="button" data-i="0" aria-pressed="false" style="--k:#2b58d6;--lt:#dfe7ff">
+  <span class="cab-mq"><b>Curso online</b></span>
+  <span class="cab-scr"><span class="cab-crt"><span class="cab-on">PRESS START</span><span class="cab-n">2 JUEGOS</span></span></span>
+  <span class="cab-panel" aria-hidden="true"><i class="stick"></i><i class="bt b1"></i><i class="bt b2"></i></span>
+  <span class="cab-coin" aria-hidden="true"><i></i><span>INSERT COIN</span></span>
+  <span class="cab-sub">a tu ritmo</span>
+  <span class="coin" aria-hidden="true"></span>
+</button>
+<button class="cab" type="button" data-i="1" aria-pressed="false" style="--k:#e63e2f;--lt:#ffe3df">
+  <span class="cab-mq"><b>Taller en Antonia</b></span>
+  <span class="cab-scr"><span class="cab-crt"><span class="cab-on">PRESS START</span><span class="cab-n">2 JUEGOS</span></span></span>
+  <span class="cab-panel" aria-hidden="true"><i class="stick"></i><i class="bt b1"></i><i class="bt b2"></i></span>
+  <span class="cab-coin" aria-hidden="true"><i></i><span>INSERT COIN</span></span>
+  <span class="cab-sub">presencial · Sants</span>
+  <span class="coin" aria-hidden="true"></span>
+</button>
+<button class="cab" type="button" data-i="2" aria-pressed="false" style="--k:#ffd23f;--lt:#fff6cc">
+  <span class="cab-mq"><b>Mentoría</b></span>
+  <span class="cab-scr"><span class="cab-crt"><span class="cab-on">PRESS START</span><span class="cab-n">2 JUEGOS</span></span></span>
+  <span class="cab-panel" aria-hidden="true"><i class="stick"></i><i class="bt b1"></i><i class="bt b2"></i></span>
+  <span class="cab-coin" aria-hidden="true"><i></i><span>INSERT COIN</span></span>
+  <span class="cab-sub">tú y yo</span>
+  <span class="coin" aria-hidden="true"></span>
+</button>
+<button class="cab" type="button" data-i="3" aria-pressed="false" style="--k:#3f9a5e;--lt:#e1f3e6">
+  <span class="cab-mq"><b>Escuelas y entidades</b></span>
+  <span class="cab-scr"><span class="cab-crt"><span class="cab-on">PRESS START</span><span class="cab-n">2 JUEGOS</span></span></span>
+  <span class="cab-panel" aria-hidden="true"><i class="stick"></i><i class="bt b1"></i><i class="bt b2"></i></span>
+  <span class="cab-coin" aria-hidden="true"><i></i><span>INSERT COIN</span></span>
+  <span class="cab-sub">a medida</span>
+  <span class="coin" aria-hidden="true"></span>
+</button>
+    </div>
+    <div class="floor"></div>
+  </div>
+  <section class="sel" id="sel" hidden aria-live="polite"><div class="sel-h"><b id="selT"></b><span>SELECCIONA JUEGO · CRÉDITOS <span id="cred">1</span></span></div><ul class="games" id="games"></ul><p class="sel-f">Precios y fechas en borrador.</p></section>
 </section>
 </main>
 <footer class="foot">
@@ -41,6 +143,19 @@
 </footer>
 <script src="js/menu.js"></script>
 <script>document.querySelectorAll('.year').forEach(function(e){e.textContent=new Date().getFullYear()})</script>
-
+<script>
+(function(){
+  var M=[{"id": "online", "n": "Curso online", "sub": "a tu ritmo", "c": "#2b58d6", "lt": "#dfe7ff", "g": [{"t": "Aprender a mirar", "lv": 1, "dur": "a tu ritmo", "pr": "próximamente", "d": "Ejercicios para entrenar la mirada con lo que tienes a mano: el móvil, tu casa, tu calle.", "cta": "Avísame cuando salga", "href": "index.html#club", "tr": true}, {"t": "Pixel y Papel: collage", "lv": 2, "dur": "a tu ritmo", "pr": "próximamente", "d": "Recorta, escanea y anima. El curso del programa de Beavisión.", "cta": "Avísame cuando salga", "href": "index.html#club", "tr": true}]}, {"id": "taller", "n": "Taller en Antonia", "sub": "presencial · Sants", "c": "#e63e2f", "lt": "#ffe3df", "g": [{"t": "Talleres en el estudio", "lv": 1, "dur": "2–3 h · 10 plazas", "pr": "25–35 €", "d": "Grupos pequeños, con aperitivo. Crear con paciencia y con mimo. Con escala solidaria.", "cta": "Apuntarme", "href": "contacto.html?motivo=Taller", "tr": true}, {"t": "Encuentros analógicos", "lv": 1, "dur": "1 vez al mes", "pr": "por definir", "d": "Nos juntamos en el estudio a crear juntas. Prioridad para la comunidad.", "cta": "Quiero venir", "href": "contacto.html?motivo=Taller", "tr": false}]}, {"id": "mentoria", "n": "Mentoría", "sub": "tú y yo", "c": "#ffd23f", "lt": "#fff6cc", "g": [{"t": "Mentoría 1:1", "lv": 2, "dur": "1 h", "pr": "50 € / h", "d": "Una sesión para desbloquear tu mirada o tu proyecto.", "cta": "Reservar", "href": "contacto.html?motivo=Mentor", "tr": false}, {"t": "Pack evolución", "lv": 3, "dur": "5 sesiones · 3 meses", "pr": "a consultar", "d": "Un recorrido con seguimiento para llevar tu proyecto al siguiente nivel.", "cta": "Reservar", "href": "contacto.html?motivo=Mentor", "tr": false}]}, {"id": "escuelas", "n": "Escuelas y entidades", "sub": "a medida", "c": "#3f9a5e", "lt": "#e1f3e6", "g": [{"t": "Proyecto educativo", "lv": 3, "dur": "por fases", "pr": "por presupuesto", "d": "Diseñamos juntas un recurso, taller o sistema gamificado para tu centro.", "cta": "Ver modo exploración", "href": "trabaja-conmigo.html", "tr": false}, {"t": "Formación para equipos", "lv": 2, "dur": "a medida", "pr": "por presupuesto", "d": "Vídeo, foto y comunicación creativa para ajuntaments, centros y entidades.", "cta": "Pedir presupuesto", "href": "contacto.html?motivo=Modo", "tr": false}]}],cabs=[].slice.call(document.querySelectorAll('.cab')),sel=document.getElementById('sel'),games=document.getElementById('games'),cred=0;
+  function el(t,c,tx,p){var e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;if(p)p.appendChild(e);return e;}
+  function open(i){var m=M[i];cabs.forEach(function(c,k){c.setAttribute('aria-pressed',k===i);c.querySelector('.cab-on').textContent=k===i?'¡A JUGAR!':'PRESS START';});
+    var c=cabs[i];c.classList.remove('drop');void c.offsetWidth;c.classList.add('drop');cred++;document.getElementById('cred').textContent=cred;
+    sel.style.setProperty('--k',m.c);sel.classList.toggle('dark',m.id==='mentoria');document.getElementById('selT').textContent='▶ '+m.n.toUpperCase();
+    games.innerHTML='';m.g.forEach(function(g){var li=el('li','game',null,games);el('span','lv','NIVEL '+'★'.repeat(g.lv)+'☆'.repeat(3-g.lv),li);el('h3','',g.t,li);el('p','',g.d,li);
+      var dl=el('dl','',null,li);el('dt','','DURACIÓN',dl);el('dd','',g.dur,dl);el('dt','','PRECIO',dl);el('dd','',g.pr,dl);
+      var go=el('div','go',null,li);var a=el('a','ins','INSERT COIN · '+g.cta,go);a.href=g.href;if(g.tr){var t=el('a','tr','ver tráiler en Beavisión',go);t.href='beavision.html';}});
+    sel.hidden=false;setTimeout(function(){sel.scrollIntoView({behavior:'smooth',block:'nearest'})},350);}
+  cabs.forEach(function(c,i){c.addEventListener('click',function(){open(i)})});
+})();
+</script>
 </body>
 </html>
