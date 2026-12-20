@@ -73,7 +73,7 @@ a { color: inherit; }
 .foot a:hover { color: var(--red); }
 
 /* ---------- Móvil ---------- */
-@media (max-width: 860px) {
+@media (max-width: 1020px) {
   .menu-toggle {
     display: block; font-family: var(--pixel); font-size: .8rem; background: #fff; border: 3px solid var(--ink);
     padding: .35rem .7rem; box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
